@@ -1,0 +1,54 @@
+---
+/** Título de sección reutilizable: naranja con contorno blanco y sombra. */
+interface Props {
+	id?: string;
+	as?: 'h2' | 'h3' | 'p' | 'span';
+	size?: 'xl' | 'lg' | 'sm';
+	class?: string;
+}
+
+const { id, as: Tag = 'h2', size = 'lg', class: className = '' } = Astro.props;
+
+const sizeClasses = {
+	xl: 'text-4xl sm:text-5xl lg:text-6xl',
+	lg: 'text-3xl sm:text-4xl lg:text-5xl',
+	sm: 'text-lg sm:text-xl',
+}[size];
+---
+
+<Tag
+	id={id}
+	class:list={[
+		'title-outline text-center font-display font-black uppercase leading-none tracking-tight text-heading',
+		sizeClasses,
+		className,
+	]}
+>
+	<slot />
+</Tag>
+
+<style>
+	.title-outline {
+		text-shadow:
+			-2px -2px 0 #fff,
+			2px -2px 0 #fff,
+			-2px 2px 0 #fff,
+			2px 2px 0 #fff,
+			0 6px 10px rgb(0 0 0 / 0.22);
+	}
+
+	@media (min-width: 640px) {
+		.title-outline {
+			text-shadow:
+				-3px -3px 0 #fff,
+				3px -3px 0 #fff,
+				-3px 3px 0 #fff,
+				3px 3px 0 #fff,
+				-3px 0 0 #fff,
+				3px 0 0 #fff,
+				0 -3px 0 #fff,
+				0 3px 0 #fff,
+				0 8px 14px rgb(0 0 0 / 0.22);
+		}
+	}
+</style>

@@ -1,0 +1,170 @@
+/** Contratos compartidos de navegación, SEO y secciones de la landing. */
+
+/* --- Navegación, SEO y enlaces globales --- */
+
+export interface NavLink {
+	href: string;
+	label: string;
+}
+
+export interface SeoMeta {
+	title: string;
+	description: string;
+}
+
+export type SocialPlatform = 'youtube' | 'instagram' | 'facebook' | 'tiktok';
+
+/** Enlace a una red social mostrada en la sección institucional de Milcar. */
+export interface SocialLink {
+	platform: SocialPlatform;
+	label: string;
+	href: string;
+}
+
+/* --- Portada --- */
+
+export interface HeroSlide {
+	src: string;
+	alt: string;
+}
+
+/* --- Aprende con Milcar --- */
+
+/** Tarjeta de video que se abre en el modal nativo de YouTube. */
+export interface LearnVideo {
+	id: string;
+	title: string;
+	thumbnail: string;
+	alt: string;
+	/** URL completa de YouTube (`watch`, `youtu.be`, `shorts`) o ID de 11 caracteres. */
+	href: string;
+}
+
+/** Contenido completo de la sección "Aprende con Milcar". */
+export interface LearnContent {
+	title: string;
+	subtitle: string;
+	ctaLabel: string;
+	videos: LearnVideo[];
+}
+
+/* --- Historia / Desde 2021 --- */
+
+/** Bloque institucional "Desde 2021" con la mascota y descripción de la línea. */
+export interface StoryBlock {
+	badgeTitle: string;
+	title: string;
+	paragraphs: string[];
+}
+
+/* --- Pegamentos / Un pegamento para cada necesidad --- */
+
+export type BottleShape = 'pegacola' | 'fixocola' | 'silicona';
+
+export interface GlueProduct {
+	id: string;
+	name: string;
+	subtitle: string;
+	shape: BottleShape;
+	href: string;
+	/** Ruta de la imagen PNG sin fondo o `null` mientras se use el placeholder SVG. */
+	imageSrc: string | null;
+	alt: string;
+}
+
+export interface NeedsContent {
+	title: string;
+	ctaLabel: string;
+	products: GlueProduct[];
+}
+
+/* --- Cierre institucional de Milcar --- */
+
+export interface MilcarSectionContent {
+	description: string;
+	menuTitle: string;
+	socialTitle: string;
+	backToTopLabel: string;
+}
+
+/* --- Portada de `/productos` --- */
+
+export interface ProductCategory {
+	id: string;
+	label: string;
+	href: string;
+}
+
+export interface ProductHeroSideVisual {
+	/** Ruta de la imagen PNG/WebP sin fondo o `null` mientras se use el placeholder SVG. */
+	src: string | null;
+	alt: string;
+	placeholderShape: BottleShape;
+}
+
+export interface ProductsHeroContent {
+	title: string;
+	/** Imagen de fondo fija opcional (`null` usa fondo claro provisional). */
+	backgroundSrc: string | null;
+	backgroundAlt: string;
+	leftVisual: ProductHeroSideVisual;
+	rightVisual: ProductHeroSideVisual;
+	categories: ProductCategory[];
+}
+
+/* --- Tipos de pegamentos en `/productos` --- */
+
+export interface GlueSizeOption {
+	label: string;
+	/** Escala visual relativa (0.65 a 1.15) para el placeholder cuando no hay foto final. */
+	scale: number;
+	imageSrc: string | null;
+	alt: string;
+}
+
+export interface GlueSizesBlock {
+	title: string;
+	subtitle: string;
+	showMascot?: boolean;
+	items: GlueSizeOption[];
+}
+
+export interface GlueIdealForBlock {
+	heading: string;
+	lines: string[];
+	/** Ruta de la foto PNG/WebP sin fondo (manos aplicando el pegamento) o `null` para placeholder. */
+	imageSrc: string | null;
+	alt: string;
+}
+
+export interface GlueTypeItem {
+	id: string;
+	brandName: string;
+	registered?: boolean;
+	subtitle: string;
+	brandColor: 'red' | 'orange';
+	shadowSide: 'left' | 'right';
+	titleAlign: 'center' | 'left';
+	imagePosition: 'left' | 'center' | 'right';
+	/** Ruta de la imagen PNG sin fondo (mano + botella) o `null` mientras se use placeholder. */
+	imageSrc: string | null;
+	alt: string;
+	placeholderShape: BottleShape;
+	whatIs: string;
+	features: string[];
+	/** Sub-bloque opcional de presentaciones/tamaños debajo de la ficha. */
+	sizes?: GlueSizesBlock;
+	/** Sub-bloque opcional de aplicación ("IDEAL PARA...") debajo de los tamaños. */
+	idealFor?: GlueIdealForBlock;
+}
+
+export interface GlueTypesContent {
+	title: string;
+	whatIsHeading: string;
+	items: GlueTypeItem[];
+}
+
+
+
+
+

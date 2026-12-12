@@ -1,0 +1,73 @@
+---
+import type { HeroSlide } from '../../types/content';
+import ArrowIcon from '../ui/ArrowIcon.astro';
+
+interface Props {
+	slides: HeroSlide[];
+	ctaHref: string;
+	ctaLabel?: string;
+	intervalMs?: number;
+}
+
+const { slides, ctaHref, ctaLabel = 'VER MÁS', intervalMs = 5000 } = Astro.props;
+---
+
+<section
+	class="relative overflow-hidden bg-brand-soft"
+	data-hero-carousel
+	data-hero-interval={intervalMs}
+	aria-label="Portada de Milcar Creativa"
+	aria-roledescription="carrusel"
+>
+	<div class="relative h-[58svh] min-h-[360px] w-full sm:h-auto sm:aspect-[16/9] sm:max-h-[760px]">
+		{
+			slides.map((slide, index) => (
+				<img
+					src={slide.src}
+					alt={slide.alt}
+					width="1920"
+					height="1080"
+					loading={index === 0 ? 'eager' : 'lazy'}
+					fetchpriority={index === 0 ? 'high' : undefined}
+					data-hero-slide
+					aria-hidden={index === 0 ? undefined : 'true'}
+					class:list={[
+						'absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-in-out',
+						index === 0 ? 'opacity-100' : 'opacity-0',
+					]}
+				/>
+			))
+		}
+
+		<!-- Flechas circulares verdes -->
+		<button
+			type="button"
+			data-hero-prev
+			aria-label="Imagen anterior"
+			class="absolute left-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-brand-green text-white shadow-lg transition hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-white sm:left-5 sm:h-12 sm:w-12"
+		>
+			<ArrowIcon direction="prev" class="h-5 w-5 sm:h-6 sm:w-6" />
+		</button>
+
+		<button
+			type="button"
+			data-hero-next
+			aria-label="Imagen siguiente"
+			class="absolute right-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-brand-green text-white shadow-lg transition hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-white sm:right-5 sm:h-12 sm:w-12"
+		>
+			<ArrowIcon direction="next" class="h-5 w-5 sm:h-6 sm:w-6" />
+		</button>
+
+		<!-- Botón cuadrado VER MÁS con sombra inferior verde -->
+		<a
+			href={ctaHref}
+			class="absolute bottom-4 left-1/2 z-20 -translate-x-1/2 rounded-[3px] bg-brand-deep px-7 py-2.5 font-sans text-xs font-extrabold uppercase tracking-wider text-white shadow-[0_4px_0_0_var(--color-brand-green)] transition hover:bg-brand hover:translate-y-0.5 focus:outline-none focus-visible:ring-4 focus-visible:ring-white sm:bottom-6 sm:px-9 sm:py-3 sm:text-sm"
+		>
+			{ctaLabel}
+		</a>
+	</div>
+</section>
+
+<script>
+	import '../../scripts/hero-carousel';
+</script>

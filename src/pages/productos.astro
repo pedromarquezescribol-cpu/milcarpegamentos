@@ -1,0 +1,26 @@
+---
+import GlueTypesSection from '../components/sections/GlueTypesSection.astro';
+import LearnSection from '../components/sections/LearnSection.astro';
+import MilcarSection from '../components/sections/MilcarSection.astro';
+import NeedsSection from '../components/sections/NeedsSection.astro';
+import ProductsHero from '../components/sections/ProductsHero.astro';
+import { navLinks, seo, socialLinks } from '../config/site';
+import { learnContent } from '../data/learn';
+import { milcarContent } from '../data/milcar';
+import { glueTypesContent, needsContent, productsHeroContent } from '../data/products';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title={seo.products.title} description={seo.products.description}>
+	<ProductsHero content={productsHeroContent} />
+	<GlueTypesSection content={glueTypesContent} />
+	<NeedsSection content={needsContent} />
+	<LearnSection content={learnContent} />
+
+	<MilcarSection
+		content={milcarContent}
+		navLinks={navLinks}
+		socialLinks={socialLinks}
+		backToTopColor="orange"
+	/>
+</Layout>

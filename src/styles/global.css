@@ -1,1 +1,57 @@
 @import "tailwindcss";
+
+@theme {
+	--font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+	--font-display: "Nunito", ui-sans-serif, system-ui, sans-serif;
+	--font-hand: "Sweetest Cat Ever", "Patrick Hand", cursive;
+	--color-brand: #FE8300;
+	--color-brand-deep: #FE6B00;
+	--color-brand-soft: #FFF1DC;
+	--color-brand-green: #90D500;
+	--color-brand-yellow: #FFC61E;
+	--color-brand-red: #D91E28;
+	--color-heading: #FE6B00;
+	--color-ink: #000000;
+	--color-whatsapp: #25D366;
+}
+
+@layer base {
+	html {
+		scroll-behavior: smooth;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+	}
+}
+
+/* Transiciones nativas entre páginas, solo si el usuario no pidió reducir el movimiento. */
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition {
+		navigation: auto;
+	}
+
+	::view-transition-old(root) {
+		animation: page-out 200ms ease both;
+	}
+
+	::view-transition-new(root) {
+		animation: page-in 240ms ease both;
+	}
+
+	@keyframes page-out {
+		to {
+			opacity: 0;
+			transform: translateY(-6px);
+		}
+	}
+
+	@keyframes page-in {
+		from {
+			opacity: 0;
+			transform: translateY(10px);
+		}
+	}
+}

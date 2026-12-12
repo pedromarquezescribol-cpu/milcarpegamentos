@@ -1,0 +1,148 @@
+---
+import type { ProductsHeroContent } from '../../types/content';
+import BottlePlaceholder from '../ui/BottlePlaceholder.astro';
+import SectionTitle from '../ui/SectionTitle.astro';
+
+interface Props {
+	content: ProductsHeroContent;
+}
+
+const { content } = Astro.props;
+const { leftVisual, rightVisual } = content;
+---
+
+<section
+	class="relative overflow-hidden bg-neutral-50"
+	aria-labelledby="productos-hero-title"
+>
+	<!-- Fondo fijo (imagen definitiva o fondo claro provisional) -->
+	{
+		content.backgroundSrc && (
+			<img
+				src={content.backgroundSrc}
+				alt={content.backgroundAlt}
+				width="1920"
+				height="840"
+				loading="eager"
+				fetchpriority="high"
+				class="pointer-events-none absolute inset-0 h-full w-full object-cover"
+			/>
+		)
+	}
+
+	<div
+		class="relative z-10 mx-auto grid min-h-[380px] max-w-6xl grid-cols-1 items-center gap-6 px-4 py-12 sm:min-h-[440px] sm:px-6 sm:py-14 md:grid-cols-[180px_minmax(0,1fr)_180px] lg:min-h-[500px] lg:grid-cols-[220px_minmax(0,1fr)_220px] lg:px-8"
+	>
+		<!-- Elemento izquierdo: entra desde la izquierda -->
+		<div class="enter-from-left hidden justify-center md:flex">
+			<div class="w-36 drop-shadow-[0_14px_20px_rgba(0,0,0,0.16)] lg:w-44">
+				{
+					leftVisual.src ? (
+						<img
+							src={leftVisual.src}
+							alt={leftVisual.alt}
+							loading="eager"
+							class="h-auto w-full object-contain"
+						/>
+					) : (
+						<BottlePlaceholder shape={leftVisual.placeholderShape} />
+					)
+				}
+			</div>
+		</div>
+
+		<!-- Bloque central: aparece con animación suave -->
+		<div class="enter-center mx-auto flex w-full max-w-xl flex-col items-center text-center">
+			<SectionTitle id="productos-hero-title" size="xl" class="max-w-[12ch] leading-[0.95]">
+				{content.title}
+			</SectionTitle>
+
+			<!-- Botones cuadrados verdes con sombra inferior naranja -->
+			<ul class="mt-7 grid w-full max-w-md grid-cols-1 gap-4 sm:mt-9 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-5">
+				{
+					content.categories.map((category, index) => (
+						<li
+							class:list={[
+								index === 0 ? 'sm:col-span-2 sm:mx-auto sm:w-56' : 'w-full',
+							]}
+						>
+							<a
+								href={category.href}
+								class="flex h-full min-h-12 items-center justify-center rounded-[3px] bg-brand-green px-6 py-2.5 text-center font-sans text-sm font-extrabold uppercase leading-tight tracking-wider text-white shadow-[0_4px_0_0_var(--color-brand-deep)] transition duration-200 hover:-translate-y-0.5 hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-deep sm:text-base"
+							>
+								{category.label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+
+		<!-- Elemento derecho: entra desde la derecha -->
+		<div class="enter-from-right hidden justify-center md:flex">
+			<div class="w-36 drop-shadow-[0_14px_20px_rgba(0,0,0,0.16)] lg:w-44">
+				{
+					rightVisual.src ? (
+						<img
+							src={rightVisual.src}
+							alt={rightVisual.alt}
+							loading="eager"
+							class="h-auto w-full object-contain"
+						/>
+					) : (
+						<BottlePlaceholder shape={rightVisual.placeholderShape} />
+					)
+				}
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	@media (prefers-reduced-motion: no-preference) {
+		.enter-from-left {
+			animation: slide-in-left 1400ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both;
+		}
+
+		.enter-from-right {
+			animation: slide-in-right 1400ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both;
+		}
+
+		.enter-center {
+			animation: fade-scale-in 1350ms cubic-bezier(0.22, 1, 0.36, 1) 280ms both;
+		}
+
+		@keyframes slide-in-left {
+			from {
+				opacity: 0;
+				transform: translateX(-120px);
+			}
+			to {
+				opacity: 1;
+				transform: translateX(0);
+			}
+		}
+
+		@keyframes slide-in-right {
+			from {
+				opacity: 0;
+				transform: translateX(120px);
+			}
+			to {
+				opacity: 1;
+				transform: translateX(0);
+			}
+		}
+
+		@keyframes fade-scale-in {
+			from {
+				opacity: 0;
+				transform: translateY(24px) scale(0.92);
+			}
+			to {
+				opacity: 1;
+				transform: translateY(0) scale(1);
+			}
+		}
+	}
+</style>

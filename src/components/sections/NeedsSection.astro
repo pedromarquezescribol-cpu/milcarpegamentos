@@ -1,0 +1,57 @@
+---
+import type { NeedsContent } from '../../types/content';
+import GlueCard from '../ui/GlueCard.astro';
+import SectionTitle from '../ui/SectionTitle.astro';
+
+interface Props {
+	content: NeedsContent;
+}
+
+const { content } = Astro.props;
+---
+
+<section aria-labelledby="needs-heading" class="bg-white pb-16 pt-8 sm:pb-20 sm:pt-12">
+	<div class="mx-auto max-w-5xl px-6 sm:px-8 lg:px-10">
+		<div
+			class="relative border-2 border-brand-deep bg-white px-5 pb-10 pt-8 shadow-[-10px_10px_0_0_var(--color-brand-green)] sm:px-8 sm:pb-12 sm:pt-10 sm:shadow-[-14px_14px_0_0_var(--color-brand-green)] lg:px-12"
+		>
+			<!-- Título montado sobre el borde superior -->
+			<div class="-mt-14 mb-6 flex justify-center sm:-mt-16 sm:mb-8 lg:-mt-20">
+				<SectionTitle id="needs-heading" size="xl" class="max-w-2xl leading-[0.95]">
+					{content.title}
+				</SectionTitle>
+			</div>
+
+			<!-- Flecha verde decorativa apuntando a Silicona Líquida -->
+			<svg
+				class="pointer-events-none absolute right-14 top-12 hidden h-12 w-12 text-brand-green sm:block lg:right-20 lg:top-14"
+				viewBox="0 0 60 60"
+				fill="none"
+				aria-hidden="true"
+			>
+				<path
+					d="M42 8c2 16-6 30-24 40"
+					stroke="currentColor"
+					stroke-width="3"
+					stroke-linecap="round"
+				/>
+				<path
+					d="M18 36l-2 12 12-2"
+					stroke="currentColor"
+					stroke-width="3"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				/>
+			</svg>
+
+			<!-- Grilla de los 3 pegamentos -->
+			<div class="grid grid-cols-1 items-end gap-8 sm:grid-cols-3 sm:gap-6 lg:gap-8">
+				{
+					content.products.map((product) => (
+						<GlueCard product={product} ctaLabel={content.ctaLabel} />
+					))
+				}
+			</div>
+		</div>
+	</div>
+</section>

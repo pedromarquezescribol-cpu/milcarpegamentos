@@ -1,16 +1,30 @@
 ---
+import HeroCarousel from '../components/sections/HeroCarousel.astro';
+import HistorySection from '../components/sections/HistorySection.astro';
+import LearnSection from '../components/sections/LearnSection.astro';
+import MilcarSection from '../components/sections/MilcarSection.astro';
+import NeedsSection from '../components/sections/NeedsSection.astro';
+import { SITE, heroCarousel, navLinks, seo, socialLinks } from '../config/site';
+import { heroSlides } from '../data/hero';
+import { historyStory } from '../data/history';
+import { learnContent } from '../data/learn';
+import { milcarContent } from '../data/milcar';
+import { needsContent } from '../data/products';
+import Layout from '../layouts/Layout.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title={seo.home.title} description={seo.home.description}>
+	<HeroCarousel
+		slides={heroSlides}
+		ctaHref={SITE.routes.products}
+		intervalMs={heroCarousel.intervalMs}
+	/>
+	<LearnSection content={learnContent} />
+	<HistorySection story={historyStory} />
+	<NeedsSection content={needsContent} />
+	<MilcarSection
+		content={milcarContent}
+		navLinks={navLinks}
+		socialLinks={socialLinks}
+	/>
+</Layout>

@@ -1,0 +1,137 @@
+---
+/**
+ * Mascota provisional de Milcar Creativa.
+ *
+ * SVG inline para escalar nítido en cualquier pantalla. Cuando llegue el arte
+ * oficial (PNG sin fondo o SVG definitivo), reemplazar este componente por la
+ * imagen manteniendo el mismo tamaño externo.
+ */
+interface Props {
+	class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<svg
+	class:list={['h-auto w-full', className]}
+	viewBox="0 0 360 400"
+	fill="none"
+	role="img"
+	aria-label="Mascota de Milcar Creativa"
+>
+	<title>Mascota de Milcar Creativa</title>
+
+	<!-- Sombra inferior -->
+	<ellipse cx="165" cy="384" rx="95" ry="11" fill="#000000" opacity="0.12"></ellipse>
+
+	<!-- Capa naranja ondulante -->
+	<path
+		d="M210 185c54 12 96 42 132 76-26 30-72 44-126 38l-6-114Z"
+		fill="#FE6B00"
+		stroke="#111111"
+		stroke-width="6"
+		stroke-linejoin="round"></path>
+	<path
+		d="M236 226c34 10 62 26 84 42-22 14-50 20-84 18Z"
+		fill="#FF8E2B"
+		opacity="0.7"></path>
+
+	<!-- Piernas -->
+	<rect x="115" y="274" width="26" height="58" rx="10" fill="#FE8300" stroke="#111111" stroke-width="6"></rect>
+	<rect x="182" y="274" width="26" height="58" rx="10" fill="#FE8300" stroke="#111111" stroke-width="6"></rect>
+
+	<!-- Botas rojas -->
+	<path
+		d="M102 324h44v34c0 12-10 20-26 20h-28c-14 0-22-8-22-18 0-10 9-18 22-20l10-16Z"
+		fill="#E01E26"
+		stroke="#111111"
+		stroke-width="6"
+		stroke-linejoin="round"></path>
+	<path
+		d="M174 324h44l10 16c13 2 22 10 22 20 0 10-8 18-22 18h-28c-16 0-26-8-26-20v-34Z"
+		fill="#E01E26"
+		stroke="#111111"
+		stroke-width="6"
+		stroke-linejoin="round"></path>
+
+	<!-- Brazo izquierdo en la cintura -->
+	<path
+		d="M90 198c-26 12-36 32-24 52 8 12 22 18 36 16"
+		stroke="#111111"
+		stroke-width="28"
+		stroke-linecap="round"></path>
+	<path
+		d="M90 198c-26 12-36 32-24 52 8 12 22 18 36 16"
+		stroke="#FE8300"
+		stroke-width="18"
+		stroke-linecap="round"></path>
+	<ellipse cx="98" cy="260" rx="20" ry="17" fill="#FFFFFF" stroke="#111111" stroke-width="5"></ellipse>
+
+	<!-- Brazo derecho señalando arriba -->
+	<path
+		d="M236 184c28-14 44-34 46-66"
+		stroke="#111111"
+		stroke-width="26"
+		stroke-linecap="round"></path>
+	<path
+		d="M236 184c28-14 44-34 46-66"
+		stroke="#FE8300"
+		stroke-width="16"
+		stroke-linecap="round"></path>
+	<!-- Mano señalando -->
+	<path
+		d="M266 112c0-20 4-44 12-44s12 22 12 42c8 2 14 10 12 20-2 12-12 18-24 18s-20-8-20-20c0-8 3-13 8-16Z"
+		fill="#FFFFFF"
+		stroke="#111111"
+		stroke-width="5"
+		stroke-linejoin="round"></path>
+
+	<!-- Cuerpo / cabeza globo -->
+	<circle cx="164" cy="176" r="102" fill="#FFC61E" stroke="#111111" stroke-width="7"></circle>
+	<!-- Sombreado inferior naranja del globo -->
+	<path
+		d="M72 214c22 40 60 64 96 64 48 0 88-34 96-82-22 30-56 46-98 46-38 0-72-10-94-28Z"
+		fill="#FE6B00"
+		opacity="0.85"></path>
+	<!-- Manchas/continentes sutiles -->
+	<path
+		d="M92 130c18-16 40-18 52-4 8 10-4 28-18 34-18 8-42-12-34-30ZM196 106c22 4 40 24 44 46-14 8-32 4-40-10-8-14-14-38-4-36Z"
+		fill="#FE8300"
+		opacity="0.45"></path>
+
+	<!-- Cinturón con hebilla M -->
+	<path
+		d="M76 226c52 24 124 24 176 0v22c-52 24-124 24-176 0Z"
+		fill="#111111"></path>
+	<circle cx="164" cy="248" r="24" fill="#FFFFFF" stroke="#FE6B00" stroke-width="5"></circle>
+	<text
+		x="164"
+		y="256"
+		text-anchor="middle"
+		font-family="var(--font-display)"
+		font-size="24"
+		font-weight="900"
+		fill="#FE6B00">M</text>
+
+	<!-- Cejas -->
+	<path d="M110 100c14-12 32-12 44-4" stroke="#111111" stroke-width="9" stroke-linecap="round"></path>
+	<path d="M180 96c14-8 32-8 44 4" stroke="#111111" stroke-width="9" stroke-linecap="round"></path>
+
+	<!-- Ojos -->
+	<ellipse cx="136" cy="144" rx="20" ry="26" fill="#FFFFFF" stroke="#111111" stroke-width="5"></ellipse>
+	<ellipse cx="192" cy="144" rx="20" ry="26" fill="#FFFFFF" stroke="#111111" stroke-width="5"></ellipse>
+	<circle cx="142" cy="148" r="9" fill="#111111"></circle>
+	<circle cx="186" cy="148" r="9" fill="#111111"></circle>
+	<circle cx="145" cy="143" r="3" fill="#FFFFFF"></circle>
+	<circle cx="189" cy="143" r="3" fill="#FFFFFF"></circle>
+
+	<!-- Boca sonriente -->
+	<path
+		d="M128 182c16 14 54 14 70 0-4 24-18 38-35 38s-31-14-35-38Z"
+		fill="#111111"
+		stroke="#111111"
+		stroke-width="4"
+		stroke-linejoin="round"></path>
+	<path d="M144 206c12-6 26-6 38 0-6 10-12 13-19 13s-13-3-19-13Z" fill="#E01E26"></path>
+</svg>

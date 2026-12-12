@@ -1,43 +1,28 @@
-# Astro Starter Kit: Minimal
+# Milcar Pegamentos (`milcarpegamentos`)
+
+Landing estática para la línea de pegamentos **Milcar Creativa** (**Pegacola**, **Fixocola** y **Silicona Líquida**), construida con **Astro 7**, **Tailwind CSS v4** y **TypeScript**.
+
+## Requisitos y comandos
+
+- Node.js `>=22.23.4`
+- `pnpm install`
 
 ```sh
-pnpm create astro@latest -- --template minimal
+pnpm astro dev --background   # inicia el servidor de desarrollo en segundo plano (puerto 4321)
+pnpm astro dev status         # verifica estado del servidor
+pnpm astro dev stop           # detiene el servidor en segundo plano
+pnpm run check                # verificación de tipos con astro check
+pnpm run build                # genera el sitio estático en dist/
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Estructura principal
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- `src/config/site.ts` — configuración global de marca, rutas, enlaces, SEO e intervalos.
+- `src/styles/global.css` — tokens de color y tipografía (`@theme`) y `@view-transition`.
+- `src/layouts/Layout.astro` — documento base con `Navbar` y `Footer`.
+- `src/components/layout/Navbar.astro` — cabecera naranja con las marcas y botones cuadrados.
+- `src/components/layout/Footer.astro` — pie de página con texto legal y contacto por WhatsApp.
+- `src/components/sections/HeroCarousel.astro` — carrusel de portada con flechas circulares verdes, distintivo Milcar Creativa y botón cuadrado `VER MÁS`.
+- `src/data/hero.ts` — slides del carrusel de portada.
+- `src/pages/index.astro` — página de inicio (`/`).
+- `src/pages/productos.astro` — página de productos (`/productos`).

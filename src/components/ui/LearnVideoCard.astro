@@ -1,0 +1,63 @@
+---
+import { getYouTubeEmbedUrl } from '../../lib/youtube';
+import type { LearnVideo } from '../../types/content';
+
+/** Tarjeta de video vertical con marco blanco, botón cuadrado VER VIDEO y apertura en modal nativo. */
+interface Props {
+	video: LearnVideo;
+	ctaLabel: string;
+}
+
+const { video, ctaLabel } = Astro.props;
+const embedUrl = getYouTubeEmbedUrl(video.href);
+---
+
+<article class="flex flex-col bg-white p-2 pb-3 shadow-md sm:p-3 sm:pb-5">
+	<button
+		type="button"
+		data-video-trigger
+		data-video-title={video.title}
+		data-video-embed={embedUrl ?? ''}
+		data-video-thumb={video.thumbnail}
+		data-video-alt={video.alt}
+		aria-label={`Reproducir video: ${video.title}`}
+		class="group relative block w-full cursor-pointer overflow-hidden focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-deep"
+	>
+		<img
+			src={video.thumbnail}
+			alt={video.alt}
+			width="600"
+			height="800"
+			loading="lazy"
+			class="aspect-[4/5] w-full object-cover transition duration-300 group-hover:scale-[1.03] sm:aspect-[3/4] lg:aspect-[9/14]"
+		/>
+
+		<span
+			class="absolute inset-0 bg-black/10 transition group-hover:bg-black/20"
+			aria-hidden="true"
+		></span>
+
+		<!-- Icono play circular translúcido -->
+		<span
+			class="absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white/95 bg-white/25 text-white shadow-md backdrop-blur-[1px] transition group-hover:scale-105 sm:h-14 sm:w-14"
+			aria-hidden="true"
+		>
+			<svg class="ml-0.5 h-5 w-5 sm:h-6 sm:w-6" viewBox="0 0 24 24" fill="currentColor">
+				<path d="M8 5v14l11-7Z"></path>
+			</svg>
+		</span>
+
+		<!-- Botón cuadrado VER VIDEO con sombra desplazada verde (bottom y right) -->
+		<span
+			class="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-[2px] bg-brand-deep px-3 py-1 font-sans text-[10px] font-extrabold uppercase tracking-wider text-white shadow-[3px_3px_0_0_var(--color-brand-green)] transition group-hover:bg-brand sm:bottom-8 sm:px-4 sm:text-[11px]"
+		>
+			{ctaLabel}
+		</span>
+	</button>
+
+	<div class="mt-2.5 flex min-h-8 items-center justify-center px-1 text-center sm:mt-3 sm:min-h-10">
+		<h3 class="font-display text-sm font-black uppercase leading-tight tracking-tight text-heading sm:text-lg">
+			{video.title}
+		</h3>
+	</div>
+</article>

@@ -1,22 +1,137 @@
-## Development
+# AGENTS.md — reglas para editar este proyecto
 
-When starting the dev server, use background mode:
+Landing estática de **Milcar Creativa / Pegamentos** (Pegacola, Fixocola y Silicona Líquida), una línea de **Milcar**.
+Astro 7 + Tailwind 4 + TypeScript. Sin frameworks de UI y sin librerías de
+animación. Todo el contenido visible y los comentarios de código van en español.
 
-```
-astro dev --background
-```
+> **Estado actual (diciembre 2026):** proyecto inicializado tomando como
+> referencia la arquitectura de `../webexample` (prohibido editar `../webexample`).
+> Hoy existen el **navbar**, el **footer**, el `Layout` con el modal nativo de
+> YouTube, la portada completa con el **carrusel hero** (`HeroCarousel.astro`),
+> **“Aprende con Milcar”** (`LearnSection.astro`), **“Desde 2021”**
+> (`HistorySection.astro` con mascota SVG provisional), **“Un pegamento para
+> cada necesidad”** (`NeedsSection.astro` con botellas SVG provisionales y
+> hover con nombre y `VER MÁS`), el **cierre institucional de Milcar**
+> (`MilcarSection.astro`) y `/productos` con la **portada fija animada**
+> (`ProductsHero.astro`) y las fichas de **“Tipos de Pegamentos”**
+> (`GlueTypesSection.astro`), con botones cuadrados de sombra desplazada
+> según la línea gráfica de pegamentos.
 
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+Leé `README.md` para el mapa general; este archivo contiene las **reglas de
+trabajo** y las decisiones que no conviene revertir sin permiso.
 
-## Documentation
+## 1. Comandos y entorno
 
-Full documentation: https://docs.astro.build
+- Node recomendado: `>=22.23.4` (Astro 7.5.1).
+- pnpm: hay `pnpm-lock.yaml`. Instalación: `pnpm install`.
+- Servidor en segundo plano (obligatorio usar `--background`):
 
-Consult these guides before working on related tasks:
+  ```sh
+  pnpm astro dev --background
+  pnpm astro dev status
+  pnpm astro dev logs
+  pnpm astro dev stop
+  ```
 
+- No levantar un segundo servidor mientras el background siga activo: conflicto
+  en el puerto 4321.
+- Verificación obligatoria antes de dar por terminado un cambio:
+
+  ```sh
+  pnpm run build   # genera dist/ estático
+  pnpm run check   # requiere TypeScript 6 (el proyecto trae TS 7.0.2 por defecto)
+  ```
+
+## 2. Documentación oficial de Astro
+
+- Documentación completa: https://docs.astro.build
 - [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
 - [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
 - [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
 - [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
 - [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
 - [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+
+## 3. Estructura actual
+
+```text
+src/
+├── components/layout/
+│   ├── Navbar.astro         header naranja con marcas y botones cuadrados
+│   └── Footer.astro         footer naranja con texto legal y contacto (idéntico a webexample)
+├── components/sections/
+│   └── HeroCarousel.astro   portada a pantalla completa, auto cada 5 s y flechas verdes
+├── components/ui/
+│   └── ArrowIcon.astro      flecha reutilizable para carruseles
+├── config/site.ts           marca, rutas, navLinks, socialLinks, SEO y tiempos
+├── data/
+│   └── hero.ts              slides de la portada
+├── layouts/Layout.astro     head, navbar, main y footer
+├── lib/
+│   └── navigation.ts        regla pura para marcar la ruta activa
+├── pages/
+│   ├── index.astro          portada principal
+│   └── productos.astro      página base de catálogo
+├── scripts/
+│   └── hero-carousel.ts     avance automático y flechas de la portada
+├── styles/global.css        tokens de color/fuente y transiciones
+└── types/content.ts         contratos compartidos
+public/                      favicon.ico y M.webp
+```
+
+- **Dependencia correcta:** página → sección (props) → tipos/UI. Las páginas son
+  puntos de composición; no deben contener markup largo ni reglas de negocio.
+- Cuando se agreguen secciones, cada una va en `src/components/sections/` y
+  recibe sus datos por props desde `src/pages/*.astro`.
+- Textos largos o reutilizados van en `src/data/`; los textos cortos de una
+  sección pueden vivir en el componente.
+
+## 4. Paleta y tipografía
+
+Todo se centraliza en `@theme` dentro de `src/styles/global.css`:
+
+| Token | Valor | Uso |
+|---|---|---|
+| `--color-brand` | `#FE8300` | primario / navbar |
+| `--color-brand-deep` | `#FE6B00` | primario 2 / footer / botones |
+| `--color-brand-soft` | `#FFF1DC` | fondo suave auxiliar |
+| `--color-brand-green` | `#90D500` | flechas de carrusel / sombra de CTA / hover |
+| `--color-brand-yellow` | `#FFC61E` | franja amarilla de la onda |
+| `--color-brand-red` | `#D91E28` | acento rojo Pegacola |
+| `--color-heading` | `#FE6B00` | títulos |
+| `--color-ink` | `#000000` | texto principal |
+| `--color-whatsapp` | `#25D366` | icono de WhatsApp |
+
+- Usar las utilidades generadas (`bg-brand`, `text-heading`, `bg-brand-green`,
+  etc.). **No hardcodear colores nuevos** en componentes.
+- Tipografías en `Layout.astro` y `global.css`:
+  - `--font-sans` (`font-sans`): **Montserrat** (600, 700, 800, 900) para cuerpo y botones.
+  - `--font-display` (`font-display`): **Nunito** (800, 900) para títulos con contorno.
+  - `--font-hand` (`font-hand`): **Sweetest Cat Ever** con respaldo **Patrick Hand** para detalles manuscritos.
+
+## 5. Decisiones actuales
+
+1. **Botones cuadrados (diferencia clave respecto a `webexample`):** los botones
+   de navegación (`INICIO`, `PRODUCTOS`) y los CTA (`VER MÁS`) son **cuadrados /
+   rectangulares** (`rounded-[3px]`, mayúsculas, `font-sans font-extrabold`) con
+   sombra sólida desplazada:
+   - En Navbar: activo y hover en `bg-white text-brand-deep shadow-[3px_3px_0_0_rgba(0,0,0,0.2)]`,
+     inactivo en `bg-brand-deep text-white shadow-[3px_3px_0_0_#ffffff]`.
+   - En CTA (`VER MÁS`): `bg-brand-deep text-white shadow-[0_4px_0_0_#90D500]`.
+2. **Navbar:** fondo `bg-brand`, marcas `PEGACOLA®`, `FIXOCOLA®` y `SILICONA LÍQUIDA`
+   a la izquierda y botones cuadrados a la derecha.
+3. **Footer:** idéntico al de `webexample` (`bg-brand-deep`, texto legal centrado
+   y bloque de contacto a la derecha en desktop). `body` usa `flex min-h-screen flex-col`
+   y `main` usa `flex-1` para mantenerlo abajo.
+4. **Portada:** `HeroCarousel.astro` ocupa el ancho completo con imágenes
+   (`src/data/hero.ts`, que ya traerán su propio diseño y curvatura), avanza
+   cada **5 s** (`heroCarousel.intervalMs`) y usa flechas circulares verdes
+   (`bg-brand-green`).
+5. **Aprende con Milcar y modal de YouTube:** `LearnSection.astro` muestra el
+   título con contorno, subtítulo y una franja `bg-brand-green` con 4 tarjetas
+   verticales (`LearnVideoCard.astro`). Al pulsar una tarjeta, `VideoModal.astro`
+   abre el reproductor nativo de YouTube (`<iframe>` en `<dialog>`) sin salir de
+   la página. Para cargar el material real, editar `src/data/learn.ts`.
+6. **Favicon y título:** `public/M.webp` + `public/favicon.ico`, título de pestaña
+   `SITE.browserTitle = 'milcarpegamentos'`.
+7. **Transiciones:** solo CSS nativo (`@view-transition` en `global.css`).
