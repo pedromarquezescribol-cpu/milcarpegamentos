@@ -11,10 +11,10 @@ interface Props {
 const { content } = Astro.props;
 ---
 
-<section aria-labelledby="glue-types-heading" class="bg-white py-12 sm:py-16 lg:py-20">
-	<div class="mx-auto max-w-6xl px-6 sm:px-8 lg:px-10">
+<section aria-labelledby="glue-types-heading" class="bg-white py-8 sm:py-14 lg:py-20">
+	<div class="mx-auto max-w-6xl px-4 sm:px-8 lg:px-10">
 		<!-- Encabezado principal -->
-		<div class="mb-14 flex items-center justify-center gap-3 sm:mb-16">
+		<div class="mb-10 flex items-center justify-center gap-3 sm:mb-16">
 			<SectionTitle id="glue-types-heading" size="lg">
 				{content.title}
 			</SectionTitle>
@@ -41,14 +41,14 @@ const { content } = Astro.props;
 		</div>
 
 		<!-- Fichas de cada tipo de pegamento -->
-		<div class="space-y-16 sm:space-y-20">
+		<div class="space-y-10 sm:space-y-16 lg:space-y-20">
 			{
 				content.items.map((item) => {
 					const isRed = item.brandColor === 'red';
 					const shadowClass =
 						item.shadowSide === 'left'
-							? 'shadow-[-10px_10px_0_0_var(--color-brand-green)] sm:shadow-[-12px_12px_0_0_var(--color-brand-green)]'
-							: 'shadow-[10px_10px_0_0_var(--color-brand-green)] sm:shadow-[12px_12px_0_0_var(--color-brand-green)]';
+							? 'shadow-[-7px_7px_0_0_var(--color-brand-green)] sm:shadow-[-12px_12px_0_0_var(--color-brand-green)]'
+							: 'shadow-[7px_7px_0_0_var(--color-brand-green)] sm:shadow-[12px_12px_0_0_var(--color-brand-green)]';
 
 					const visualOrder =
 						item.imagePosition === 'left'
@@ -65,14 +65,14 @@ const { content } = Astro.props;
 							<article
 								id={item.id}
 							class:list={[
-								'relative scroll-mt-24 border-2 border-brand-deep bg-white px-5 pb-8 pt-10 sm:px-8 sm:pb-10 sm:pt-12 lg:px-10',
+								'relative scroll-mt-24 border-2 border-brand-deep bg-white px-4 pb-6 pt-8 sm:px-8 sm:pb-10 sm:pt-12 lg:px-10',
 								shadowClass,
 							]}
 						>
 							<!-- Título de marca montado sobre el borde superior -->
 							<div
 								class:list={[
-									'-mt-16 mb-6 flex flex-col sm:-mt-20',
+									'-mt-13 mb-4 flex flex-col sm:-mt-20 sm:mb-6',
 									item.titleAlign === 'left'
 										? 'items-center lg:items-start lg:pl-14'
 										: 'items-center',
@@ -104,10 +104,10 @@ const { content } = Astro.props;
 							</div>
 
 							<!-- Contenido en 3 columnas en desktop -->
-							<div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_minmax(0,1.1fr)] lg:gap-8">
+							<div class="grid grid-cols-1 items-center gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_minmax(0,1.1fr)] lg:gap-8">
 								<!-- Visual (botella / mano) -->
 								<div class:list={['flex justify-center', visualOrder]}>
-									<div class="w-36 drop-shadow-[0_10px_16px_rgba(0,0,0,0.14)] sm:w-44">
+									<div class="w-28 drop-shadow-[0_10px_16px_rgba(0,0,0,0.14)] sm:w-40 lg:w-44">
 										{
 											item.imageSrc ? (
 												<img
@@ -136,7 +136,7 @@ const { content } = Astro.props;
 								<!-- Cuadrículas de beneficios -->
 								<ul
 									class:list={[
-										'grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4',
+										'grid grid-cols-2 gap-2.5 sm:gap-4',
 										featuresOrder,
 									]}
 								>
@@ -144,9 +144,9 @@ const { content } = Astro.props;
 										item.features.map((feature, featureIndex) => (
 											<li
 												class:list={[
-													'flex items-center justify-center bg-brand-green px-3 py-2.5 text-center font-sans text-xs font-extrabold uppercase leading-tight tracking-wide text-white shadow-[3px_3px_0_0_var(--color-brand-deep)] sm:text-[13px]',
+													'flex items-center justify-center bg-brand-green px-2.5 py-2 text-center font-sans text-[11px] font-extrabold uppercase leading-tight tracking-wide text-white shadow-[3px_3px_0_0_var(--color-brand-deep)] sm:px-3 sm:py-2.5 sm:text-[13px]',
 													item.features.length === 3 && featureIndex === 2
-														? 'sm:col-span-2 sm:mx-auto sm:w-48'
+														? 'col-span-2 mx-auto w-44 sm:w-48'
 														: '',
 												]}
 											>
@@ -159,10 +159,10 @@ const { content } = Astro.props;
 						</article>
 
 						{item.sizes && (
-							<div class="pt-4 sm:pt-6">
-								<div class="mb-8 flex flex-col items-start gap-1 sm:pl-4">
+							<div class="pt-2 sm:pt-6">
+								<div class="mb-5 flex flex-col items-start gap-1 sm:mb-8 sm:pl-4">
 									<div class="flex items-center gap-3">
-										<h4 class="font-display text-2xl font-black uppercase leading-none tracking-tight text-heading sm:text-4xl">
+										<h4 class="font-display text-xl font-black uppercase leading-none tracking-tight text-heading sm:text-4xl">
 											{item.sizes.title}
 										</h4>
 										<svg
@@ -186,17 +186,17 @@ const { content } = Astro.props;
 											/>
 										</svg>
 									</div>
-									<p class="font-sans text-sm font-extrabold text-ink sm:text-base">
+									<p class="font-sans text-xs font-extrabold text-ink sm:text-base">
 										{item.sizes.subtitle}
 									</p>
 								</div>
 
-								<div class="flex flex-wrap items-end justify-center gap-5 sm:gap-8 lg:justify-between lg:gap-6">
+								<div class="flex flex-wrap items-end justify-center gap-3 sm:gap-8 lg:justify-between lg:gap-6">
 									{item.sizes.items.map((size) => (
 										<div class="flex flex-col items-center">
 											<div
-												class="drop-shadow-[0_8px_12px_rgba(0,0,0,0.12)]"
-												style={`width: ${Math.round(size.scale * 110)}px`}
+												class="w-[calc(var(--bottle-w)*0.68)] drop-shadow-[0_8px_12px_rgba(0,0,0,0.12)] sm:w-[var(--bottle-w)]"
+												style={`--bottle-w: ${Math.round(size.scale * 110)}px`}
 											>
 												{size.imageSrc ? (
 													<img
@@ -209,14 +209,14 @@ const { content } = Astro.props;
 													<BottlePlaceholder shape={item.placeholderShape} />
 												)}
 											</div>
-											<span class="mt-2 font-display text-sm font-black text-heading sm:text-base">
+											<span class="mt-1.5 font-display text-xs font-black text-heading sm:mt-2 sm:text-base">
 												{size.label}
 											</span>
 										</div>
 									))}
 
 									{item.sizes.showMascot && (
-										<div class="w-24 shrink-0 sm:w-28 lg:w-32">
+										<div class="w-20 shrink-0 sm:w-28 lg:w-32">
 											<Mascot />
 										</div>
 									)}
@@ -225,15 +225,15 @@ const { content } = Astro.props;
 						)}
 
 						{item.idealFor && (
-							<div class="border-t-2 border-brand-deep bg-neutral-50/80 px-5 pt-8 sm:px-8 sm:pt-10">
-								<div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+							<div class="border-t-2 border-brand-deep bg-neutral-50/80 px-4 pt-6 sm:px-8 sm:pt-10">
+								<div class="grid grid-cols-1 items-center gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-8">
 									<div class="text-center lg:text-left">
 										<SectionTitle size="lg" class="lg:text-left">
 											{item.idealFor.heading}
 										</SectionTitle>
 										<div class="mt-2 space-y-0.5">
 											{item.idealFor.lines.map((line) => (
-												<p class="font-display text-base font-black uppercase leading-snug tracking-tight text-heading sm:text-xl">
+												<p class="font-display text-sm font-black uppercase leading-snug tracking-tight text-heading sm:text-xl">
 													{line}
 												</p>
 											))}
@@ -246,11 +246,11 @@ const { content } = Astro.props;
 												src={item.idealFor.imageSrc}
 												alt={item.idealFor.alt}
 												loading="lazy"
-												class="max-h-64 w-auto object-contain"
+												class="max-h-52 w-auto object-contain sm:max-h-64"
 											/>
 										) : (
 											<svg
-												class="h-44 w-full max-w-md sm:h-56"
+												class="h-36 w-full max-w-md sm:h-56"
 												viewBox="0 0 420 220"
 												fill="none"
 												role="img"

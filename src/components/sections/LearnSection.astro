@@ -12,17 +12,17 @@ const { content } = Astro.props;
 
 <section aria-labelledby="learn-heading" class="relative overflow-hidden bg-white">
 	<!-- Encabezado sobre fondo blanco -->
-	<div class="relative mx-auto max-w-6xl px-4 pb-6 pt-8 text-center sm:px-6 sm:pb-8 sm:pt-10 lg:px-8">
+	<div class="relative mx-auto max-w-6xl px-4 pb-5 pt-6 text-center sm:px-6 sm:pb-8 sm:pt-10 lg:px-8">
 		<SectionTitle id="learn-heading" size="lg">
 			{content.title}
 		</SectionTitle>
-		<p class="mt-2 font-sans text-sm font-extrabold text-ink sm:text-lg lg:text-xl">
+		<p class="mt-1.5 font-sans text-sm font-extrabold text-ink sm:mt-2 sm:text-lg lg:text-xl">
 			{content.subtitle}
 		</p>
 	</div>
 
 	<!-- Franja verde con las 4 tarjetas de video -->
-	<div class="bg-brand-green py-7 sm:py-9 lg:py-11">
+	<div class="bg-brand-green py-6 sm:py-9 lg:py-11">
 		<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
 			<div class="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 lg:gap-6">
 				{

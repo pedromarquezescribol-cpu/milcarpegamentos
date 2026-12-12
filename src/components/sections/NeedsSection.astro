@@ -10,13 +10,13 @@ interface Props {
 const { content } = Astro.props;
 ---
 
-<section aria-labelledby="needs-heading" class="bg-white pb-16 pt-8 sm:pb-20 sm:pt-12">
-	<div class="mx-auto max-w-5xl px-6 sm:px-8 lg:px-10">
+<section aria-labelledby="needs-heading" class="bg-white pb-12 pt-8 sm:pb-20 sm:pt-12">
+	<div class="mx-auto max-w-5xl px-5 sm:px-8 lg:px-10">
 		<div
-			class="relative border-2 border-brand-deep bg-white px-5 pb-10 pt-8 shadow-[-10px_10px_0_0_var(--color-brand-green)] sm:px-8 sm:pb-12 sm:pt-10 sm:shadow-[-14px_14px_0_0_var(--color-brand-green)] lg:px-12"
+			class="relative border-2 border-brand-deep bg-white px-4 pb-7 pt-7 shadow-[-8px_8px_0_0_var(--color-brand-green)] sm:px-8 sm:pb-12 sm:pt-10 sm:shadow-[-14px_14px_0_0_var(--color-brand-green)] lg:px-12"
 		>
 			<!-- Título montado sobre el borde superior -->
-			<div class="-mt-14 mb-6 flex justify-center sm:-mt-16 sm:mb-8 lg:-mt-20">
+			<div class="-mt-11 mb-4 flex justify-center sm:-mt-16 sm:mb-8 lg:-mt-20">
 				<SectionTitle id="needs-heading" size="xl" class="max-w-2xl leading-[0.95]">
 					{content.title}
 				</SectionTitle>
@@ -45,7 +45,7 @@ const { content } = Astro.props;
 			</svg>
 
 			<!-- Grilla de los 3 pegamentos -->
-			<div class="grid grid-cols-1 items-end gap-8 sm:grid-cols-3 sm:gap-6 lg:gap-8">
+			<div class="grid grid-cols-1 items-end gap-5 sm:grid-cols-3 sm:gap-6 lg:gap-8">
 				{
 					content.products.map((product) => (
 						<GlueCard product={product} ctaLabel={content.ctaLabel} />
