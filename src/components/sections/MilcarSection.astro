@@ -2,6 +2,7 @@
 import type { MilcarSectionContent, NavLink, SocialLink } from '../../types/content';
 import MilcarLogo from '../ui/MilcarLogo.astro';
 import SocialIcon from '../ui/SocialIcon.astro';
+import SquareButton from '../ui/SquareButton.astro';
 
 interface Props {
 	content: MilcarSectionContent;
@@ -71,12 +72,9 @@ const { content, navLinks, socialLinks, backToTopColor = 'green' } = Astro.props
 					>
 						{
 							navLinks.map(({ href, label }) => (
-								<a
-									href={href}
-									class="rounded-[3px] bg-brand-deep px-6 py-2 font-sans text-sm font-extrabold uppercase tracking-wider text-white shadow-[3px_3px_0_0_var(--color-brand-green)] transition hover:bg-brand focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-green sm:text-base"
-								>
+								<SquareButton href={href} size="md">
 									{label}
-								</a>
+								</SquareButton>
 							))
 						}
 					</nav>

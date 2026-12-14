@@ -1,0 +1,136 @@
+---
+import type { GlueTypeItem } from '../../types/content';
+import AssetImage from './AssetImage.astro';
+import BottlePlaceholder from './BottlePlaceholder.astro';
+
+/** Ficha individual de un tipo de pegamento con borde naranja, sombra verde y beneficios. */
+interface Props {
+	item: GlueTypeItem;
+	whatIsHeading: string;
+}
+
+const { item, whatIsHeading } = Astro.props;
+
+const isRed = item.brandColor === 'red';
+const shadowClass =
+	item.shadowSide === 'left'
+		? 'shadow-[-7px_7px_0_0_var(--color-brand-green)] sm:shadow-[-12px_12px_0_0_var(--color-brand-green)]'
+		: 'shadow-[7px_7px_0_0_var(--color-brand-green)] sm:shadow-[12px_12px_0_0_var(--color-brand-green)]';
+
+const visualOrder =
+	item.imagePosition === 'left'
+		? 'lg:order-1'
+		: item.imagePosition === 'center'
+			? 'lg:order-2'
+			: 'lg:order-3';
+
+const whatIsOrder = item.imagePosition === 'left' ? 'lg:order-2' : 'lg:order-1';
+const featuresOrder = item.imagePosition === 'right' ? 'lg:order-2' : 'lg:order-3';
+---
+
+<article
+	id={item.id}
+	class:list={[
+		'relative scroll-mt-24 border-2 border-brand-deep bg-white px-4 pb-6 pt-8 sm:px-8 sm:pb-10 sm:pt-12 lg:px-10',
+		shadowClass,
+	]}
+>
+	<!-- Título de marca montado sobre el borde superior -->
+	<div
+		class:list={[
+			'-mt-13 mb-4 flex flex-col sm:-mt-20 sm:mb-6',
+			item.titleAlign === 'left' ? 'items-center lg:items-start lg:pl-14' : 'items-center',
+		]}
+	>
+		<h3
+			class:list={[
+				'brand-badge text-center font-display text-3xl font-black uppercase leading-none tracking-tight sm:text-4xl lg:text-5xl',
+				isRed ? 'text-brand-red' : 'text-heading',
+			]}
+		>
+			{item.brandName}
+			{item.registered && <sup class="ml-0.5 text-[0.45em] font-black">®</sup>}
+		</h3>
+		<span
+			class:list={[
+				'brand-subtitle mt-1 inline-block border-t-2 pt-0.5 font-sans text-xs font-black tracking-tight sm:text-sm',
+				isRed
+					? 'border-brand-red/70 text-ink'
+					: item.id === 'silicona'
+						? 'border-transparent text-[11px] uppercase text-ink sm:text-xs'
+						: 'border-brand-deep/70 text-brand-deep',
+			]}
+		>
+			{item.subtitle}
+		</span>
+	</div>
+
+	<!-- Contenido en 3 columnas en desktop -->
+	<div class="grid grid-cols-1 items-center gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_minmax(0,1.1fr)] lg:gap-8">
+		<div class:list={['flex justify-center', visualOrder]}>
+			<div class="w-28 drop-shadow-[0_10px_16px_rgba(0,0,0,0.14)] sm:w-40 lg:w-44">
+				{
+					item.imageSrc ? (
+						<AssetImage
+							src={item.imageSrc}
+							alt={item.alt}
+							loading="lazy"
+							class="h-auto w-full object-contain"
+						/>
+					) : (
+						<BottlePlaceholder shape={item.placeholderShape} />
+					)
+				}
+			</div>
+		</div>
+
+		<div class:list={['flex flex-col items-center text-center', whatIsOrder]}>
+			<h4 class="font-display text-xl font-black uppercase tracking-tight text-heading sm:text-2xl">
+				{whatIsHeading}
+			</h4>
+			<p class="mt-2 max-w-xs bg-brand-green px-4 py-2.5 font-sans text-xs font-extrabold uppercase leading-snug tracking-wide text-white shadow-[3px_3px_0_0_var(--color-brand-deep)] sm:text-sm">
+				{item.whatIs}
+			</p>
+		</div>
+
+		<ul class:list={['grid grid-cols-2 gap-2.5 sm:gap-4', featuresOrder]}>
+			{
+				item.features.map((feature, featureIndex) => (
+					<li
+						class:list={[
+							'flex items-center justify-center bg-brand-green px-2.5 py-2 text-center font-sans text-[11px] font-extrabold uppercase leading-tight tracking-wide text-white shadow-[3px_3px_0_0_var(--color-brand-deep)] sm:px-3 sm:py-2.5 sm:text-[13px]',
+							item.features.length === 3 && featureIndex === 2
+								? 'col-span-2 mx-auto w-44 sm:w-48'
+								: '',
+						]}
+					>
+						{feature}
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</article>
+
+<style>
+	.brand-badge {
+		text-shadow:
+			-3px -3px 0 #fff,
+			3px -3px 0 #fff,
+			-3px 3px 0 #fff,
+			3px 3px 0 #fff,
+			0 -3px 0 #fff,
+			0 3px 0 #fff,
+			-3px 0 0 #fff,
+			3px 0 0 #fff,
+			0 6px 10px rgb(0 0 0 / 0.14);
+	}
+
+	.brand-subtitle {
+		text-shadow:
+			-2px -2px 0 #fff,
+			2px -2px 0 #fff,
+			-2px 2px 0 #fff,
+			2px 2px 0 #fff;
+	}
+</style>

@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageSource } from '../../types/content';
+
+/**
+ * Renderizador único de imágenes (principio de responsabilidad única):
+ * - Si recibe un asset local (`ImageMetadata` desde `src/assets/images/...`),
+ *   usa `<Image />` de Astro para convertir PNG/JPG a WebP optimizado en build.
+ * - Si recibe una URL/ruta `string` (placeholder remoto o `public/`), renderiza `<img>`.
+ */
+interface Props {
+	src: ImageSource;
+	alt: string;
+	width?: number;
+	height?: number;
+	loading?: 'eager' | 'lazy';
+	fetchpriority?: 'high' | 'low' | 'auto';
+	ariaHidden?: 'true' | undefined;
+	class?: string;
+}
+
+const {
+	src,
+	alt,
+	width,
+	height,
+	loading = 'lazy',
+	fetchpriority,
+	ariaHidden,
+	class: className = '',
+} = Astro.props;
+
+const isAsset = typeof src !== 'string';
+---
+
+{
+	isAsset ? (
+		<Image
+			src={src}
+			alt={alt}
+			format="webp"
+			quality={85}
+			loading={loading}
+			fetchpriority={fetchpriority}
+			aria-hidden={ariaHidden}
+			class={className}
+		/>
+	) : (
+		<img
+			src={src}
+			alt={alt}
+			width={width}
+			height={height}
+			loading={loading}
+			fetchpriority={fetchpriority}
+			aria-hidden={ariaHidden}
+			class={className}
+		/>
+	)
+}

@@ -15,6 +15,10 @@ pnpm run check                # verificación de tipos con astro check
 pnpm run build                # genera el sitio estático en dist/
 ```
 
+## Imágenes y optimización SEO (WebP automático)
+
+Las imágenes finales que entregue marketing (`.png`, `.jpg`, `.webp`) se guardan en `src/assets/images/` (`hero/`, `learn/`, `products/`, `logos/`) y se importan directamente en `src/data/*.ts`. El componente `AssetImage.astro` usa `astro:assets` para convertirlas automáticamente a **WebP** optimizado durante `pnpm run build`.
+
 ## Estructura principal
 
 - `src/config/site.ts` — configuración global de marca, rutas, enlaces, SEO e intervalos.

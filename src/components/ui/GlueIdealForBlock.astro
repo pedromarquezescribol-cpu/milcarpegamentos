@@ -1,0 +1,82 @@
+---
+import type { GlueIdealForBlock } from '../../types/content';
+import AssetImage from './AssetImage.astro';
+import SectionTitle from './SectionTitle.astro';
+
+/** Bloque de superficies recomendadas ("IDEAL PARA...") con foto de aplicación. */
+interface Props {
+	idealFor: GlueIdealForBlock;
+}
+
+const { idealFor } = Astro.props;
+---
+
+<div class="border-t-2 border-brand-deep bg-neutral-50/80 px-4 pt-6 sm:px-8 sm:pt-10">
+	<div class="grid grid-cols-1 items-center gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-8">
+		<div class="text-center lg:text-left">
+			<SectionTitle size="lg" class="lg:text-left">
+				{idealFor.heading}
+			</SectionTitle>
+			<div class="mt-2 space-y-0.5">
+				{
+					idealFor.lines.map((line) => (
+						<p class="font-display text-sm font-black uppercase leading-snug tracking-tight text-heading sm:text-xl">
+							{line}
+						</p>
+					))
+				}
+			</div>
+		</div>
+
+		<div class="flex justify-center lg:justify-end">
+			{
+				idealFor.imageSrc ? (
+					<AssetImage
+						src={idealFor.imageSrc}
+						alt={idealFor.alt}
+						loading="lazy"
+						class="max-h-52 w-auto object-contain sm:max-h-64"
+					/>
+				) : (
+					<svg
+						class="h-36 w-full max-w-md sm:h-56"
+						viewBox="0 0 420 220"
+						fill="none"
+						role="img"
+						aria-label={idealFor.alt}
+					>
+						<polygon points="80,210 250,155 310,210" fill="#0F9D9A" opacity="0.9" />
+						<polygon points="110,210 190,145 255,210" fill="#FFD23F" />
+						<path
+							d="M210 155l86-66c12-9 28-6 36 6 9 12 6 28-6 37l-86 65-30-42Z"
+							fill="#F3F4F6"
+							stroke="#D1D5DB"
+							stroke-width="2"
+						/>
+						<path d="M196 174l16-20 14 18-24 12-6-10Z" fill="#FE3B1F" />
+						<rect
+							x="232"
+							y="112"
+							width="64"
+							height="44"
+							rx="6"
+							transform="rotate(-37 232 112)"
+							fill="#D91E28"
+						/>
+						<text
+							x="248"
+							y="138"
+							transform="rotate(-37 248 138)"
+							font-family="var(--font-display)"
+							font-size="11"
+							font-weight="900"
+							fill="#FFFFFF"
+						>
+							PEGACOLA
+						</text>
+					</svg>
+				)
+			}
+		</div>
+	</div>
+</div>

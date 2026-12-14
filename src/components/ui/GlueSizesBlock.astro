@@ -1,0 +1,82 @@
+---
+import type { BottleShape, GlueSizesBlock } from '../../types/content';
+import AssetImage from './AssetImage.astro';
+import BottlePlaceholder from './BottlePlaceholder.astro';
+import Mascot from './Mascot.astro';
+
+/** Bloque de presentaciones/tamaños escalados debajo de cada ficha de pegamento. */
+interface Props {
+	sizes: GlueSizesBlock;
+	placeholderShape: BottleShape;
+}
+
+const { sizes, placeholderShape } = Astro.props;
+---
+
+<div class="pt-2 sm:pt-6">
+	<div class="mb-5 flex flex-col items-start gap-1 sm:mb-8 sm:pl-4">
+		<div class="flex items-center gap-3">
+			<h4 class="font-display text-xl font-black uppercase leading-none tracking-tight text-heading sm:text-4xl">
+				{sizes.title}
+			</h4>
+			<svg
+				class="hidden h-8 w-8 shrink-0 text-brand-green sm:block"
+				viewBox="0 0 40 40"
+				fill="none"
+				aria-hidden="true"
+			>
+				<path
+					d="M6 12c12 0 20 8 24 20"
+					stroke="currentColor"
+					stroke-width="3"
+					stroke-linecap="round"
+				/>
+				<path
+					d="M22 26l8 7 4-9"
+					stroke="currentColor"
+					stroke-width="3"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				/>
+			</svg>
+		</div>
+		<p class="font-sans text-xs font-extrabold text-ink sm:text-base">
+			{sizes.subtitle}
+		</p>
+	</div>
+
+	<div class="flex flex-wrap items-end justify-center gap-3 sm:gap-8 lg:justify-between lg:gap-6">
+		{
+			sizes.items.map((size) => (
+				<div class="flex flex-col items-center">
+					<div
+						class="w-[calc(var(--bottle-w)*0.68)] drop-shadow-[0_8px_12px_rgba(0,0,0,0.12)] sm:w-[var(--bottle-w)]"
+						style={`--bottle-w: ${Math.round(size.scale * 110)}px`}
+					>
+						{size.imageSrc ? (
+							<AssetImage
+								src={size.imageSrc}
+								alt={size.alt}
+								loading="lazy"
+								class="h-auto w-full object-contain"
+							/>
+						) : (
+							<BottlePlaceholder shape={placeholderShape} />
+						)}
+					</div>
+					<span class="mt-1.5 font-display text-xs font-black text-heading sm:mt-2 sm:text-base">
+						{size.label}
+					</span>
+				</div>
+			))
+		}
+
+		{
+			sizes.showMascot && (
+				<div class="w-20 shrink-0 sm:w-28 lg:w-32">
+					<Mascot />
+				</div>
+			)
+		}
+	</div>
+</div>

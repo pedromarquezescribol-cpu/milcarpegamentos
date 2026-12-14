@@ -1,0 +1,27 @@
+---
+/** Botón cuadrado/rectangular reutilizable con sombra sólida desplazada. */
+interface Props {
+	href: string;
+	size?: 'sm' | 'md' | 'lg';
+	class?: string;
+}
+
+const { href, size = 'md', class: className = '' } = Astro.props;
+
+const sizeClasses = {
+	sm: 'px-4 py-1.5 text-xs',
+	md: 'px-6 py-2 text-sm sm:text-base',
+	lg: 'px-7 py-2.5 text-xs sm:px-9 sm:py-3 sm:text-sm',
+}[size];
+---
+
+<a
+	href={href}
+	class:list={[
+		'inline-block rounded-[3px] bg-brand-deep font-sans font-extrabold uppercase tracking-wider text-white shadow-[0_4px_0_0_var(--color-brand-green)] transition hover:bg-brand focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-green',
+		sizeClasses,
+		className,
+	]}
+>
+	<slot />
+</a>

@@ -1,6 +1,7 @@
 ---
 import { getYouTubeEmbedUrl } from '../../lib/youtube';
 import type { LearnVideo } from '../../types/content';
+import AssetImage from './AssetImage.astro';
 
 /** Tarjeta de video vertical con marco blanco, botón cuadrado VER VIDEO y apertura en modal nativo. */
 interface Props {
@@ -10,6 +11,7 @@ interface Props {
 
 const { video, ctaLabel } = Astro.props;
 const embedUrl = getYouTubeEmbedUrl(video.href);
+const thumbSrc = typeof video.thumbnail === 'string' ? video.thumbnail : video.thumbnail.src;
 ---
 
 <article class="flex flex-col bg-white p-2 pb-3 shadow-md sm:p-3 sm:pb-5">
@@ -18,16 +20,16 @@ const embedUrl = getYouTubeEmbedUrl(video.href);
 		data-video-trigger
 		data-video-title={video.title}
 		data-video-embed={embedUrl ?? ''}
-		data-video-thumb={video.thumbnail}
+		data-video-thumb={thumbSrc}
 		data-video-alt={video.alt}
 		aria-label={`Reproducir video: ${video.title}`}
 		class="group relative block w-full cursor-pointer overflow-hidden focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-deep"
 	>
-		<img
+		<AssetImage
 			src={video.thumbnail}
 			alt={video.alt}
-			width="600"
-			height="800"
+			width={600}
+			height={800}
 			loading="lazy"
 			class="aspect-[4/5] w-full object-cover transition duration-300 group-hover:scale-[1.03] sm:aspect-[3/4] lg:aspect-[9/14]"
 		/>

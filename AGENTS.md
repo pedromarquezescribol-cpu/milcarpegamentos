@@ -56,26 +56,46 @@ trabajo** y las decisiones que no conviene revertir sin permiso.
 
 ```text
 src/
+├── assets/images/           imágenes finales (PNG/JPG → WebP automático en build)
+│   ├── hero/                banners de portada y fondo de /productos
+│   ├── learn/               miniaturas verticales de "Aprende con Milcar"
+│   ├── logos/               logotipo definitivo de Milcar y mascota
+│   └── products/            fotos sin fondo de botellas, manos y tamaños
 ├── components/layout/
 │   ├── Navbar.astro         header naranja con marcas y botones cuadrados
 │   └── Footer.astro         footer naranja con texto legal y contacto (idéntico a webexample)
 ├── components/sections/
-│   └── HeroCarousel.astro   portada a pantalla completa, auto cada 5 s y flechas verdes
+│   ├── HeroCarousel.astro   portada a pantalla completa, auto cada 5 s y flechas verdes
+│   ├── LearnSection.astro   "Aprende con Milcar" con 4 tarjetas de video
+│   ├── HistorySection.astro "Desde 2021" con mascota SVG provisional
+│   ├── NeedsSection.astro   "Un pegamento para cada necesidad"
+│   ├── MilcarSection.astro  cierre institucional de Milcar
+│   ├── ProductsHero.astro   portada fija animada de /productos
+│   └── GlueTypesSection.astro "Tipos de Pegamentos" y sub-bloques opcionales
 ├── components/ui/
-│   └── ArrowIcon.astro      flecha reutilizable para carruseles
+│   ├── ArrowIcon.astro      flecha reutilizable para carruseles
+│   ├── AssetImage.astro     optimiza a WebP (ImageMetadata) o renderiza URL string
+│   ├── BottlePlaceholder.astro botella SVG provisional
+│   ├── BottleVisual.astro   resuelve imagen optimizada o placeholder SVG
+│   ├── GlueCard.astro       tarjeta de producto con contorno naranja y hover
+│   ├── GlueIdealForBlock.astro bloque "IDEAL PARA..." debajo de cada ficha
+│   ├── GlueSizesBlock.astro bloque de presentaciones/tamaños escalados
+│   ├── GlueTypeCard.astro   ficha individual de tipo de pegamento
+│   ├── LearnVideoCard.astro tarjeta vertical de video con modal nativo
+│   ├── Mascot.astro         mascota SVG provisional
+│   ├── MilcarLogo.astro     logotipo vectorial de Milcar
+│   ├── SectionTitle.astro   título naranja reutilizable con contorno blanco
+│   ├── SocialIcon.astro     iconos circulares de redes sociales
+│   ├── SquareButton.astro   botón cuadrado reutilizable con sombra verde
+│   └── VideoModal.astro     modal nativo <dialog> de YouTube
 ├── config/site.ts           marca, rutas, navLinks, socialLinks, SEO y tiempos
-├── data/
-│   └── hero.ts              slides de la portada
-├── layouts/Layout.astro     head, navbar, main y footer
-├── lib/
-│   └── navigation.ts        regla pura para marcar la ruta activa
-├── pages/
-│   ├── index.astro          portada principal
-│   └── productos.astro      página base de catálogo
-├── scripts/
-│   └── hero-carousel.ts     avance automático y flechas de la portada
+├── data/                    datos desacoplados (hero, learn, history, milcar, products)
+├── layouts/Layout.astro     head, navbar, main, footer y modal de video
+├── lib/                     utilidades puras (navigation.ts, youtube.ts)
+├── pages/                   index.astro y productos.astro
+├── scripts/                 interactividad mínima (hero-carousel.ts, video-modal.ts)
 ├── styles/global.css        tokens de color/fuente y transiciones
-└── types/content.ts         contratos compartidos
+└── types/content.ts         contratos compartidos (incluye ImageSource)
 public/                      favicon.ico y M.webp
 ```
 

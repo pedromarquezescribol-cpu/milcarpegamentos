@@ -1,4 +1,12 @@
+import type { ImageMetadata } from 'astro';
+
 /** Contratos compartidos de navegación, SEO y secciones de la landing. */
+
+/**
+ * Fuente de imagen compatible con assets locales optimizados (`ImageMetadata`
+ * convertido a WebP en build) o URLs/rutas string provisionales.
+ */
+export type ImageSource = ImageMetadata | string;
 
 /* --- Navegación, SEO y enlaces globales --- */
 
@@ -24,7 +32,7 @@ export interface SocialLink {
 /* --- Portada --- */
 
 export interface HeroSlide {
-	src: string;
+	src: ImageSource;
 	alt: string;
 }
 
@@ -34,7 +42,7 @@ export interface HeroSlide {
 export interface LearnVideo {
 	id: string;
 	title: string;
-	thumbnail: string;
+	thumbnail: ImageSource;
 	alt: string;
 	/** URL completa de YouTube (`watch`, `youtu.be`, `shorts`) o ID de 11 caracteres. */
 	href: string;
@@ -67,8 +75,8 @@ export interface GlueProduct {
 	subtitle: string;
 	shape: BottleShape;
 	href: string;
-	/** Ruta de la imagen PNG sin fondo o `null` mientras se use el placeholder SVG. */
-	imageSrc: string | null;
+	/** Imagen local optimizada (`ImageMetadata`), URL o `null` mientras se use el placeholder SVG. */
+	imageSrc: ImageSource | null;
 	alt: string;
 }
 
@@ -96,8 +104,8 @@ export interface ProductCategory {
 }
 
 export interface ProductHeroSideVisual {
-	/** Ruta de la imagen PNG/WebP sin fondo o `null` mientras se use el placeholder SVG. */
-	src: string | null;
+	/** Imagen local optimizada (`ImageMetadata`), URL o `null` mientras se use el placeholder SVG. */
+	src: ImageSource | null;
 	alt: string;
 	placeholderShape: BottleShape;
 }
@@ -105,7 +113,7 @@ export interface ProductHeroSideVisual {
 export interface ProductsHeroContent {
 	title: string;
 	/** Imagen de fondo fija opcional (`null` usa fondo claro provisional). */
-	backgroundSrc: string | null;
+	backgroundSrc: ImageSource | null;
 	backgroundAlt: string;
 	leftVisual: ProductHeroSideVisual;
 	rightVisual: ProductHeroSideVisual;
@@ -118,7 +126,7 @@ export interface GlueSizeOption {
 	label: string;
 	/** Escala visual relativa (0.65 a 1.15) para el placeholder cuando no hay foto final. */
 	scale: number;
-	imageSrc: string | null;
+	imageSrc: ImageSource | null;
 	alt: string;
 }
 
@@ -132,8 +140,8 @@ export interface GlueSizesBlock {
 export interface GlueIdealForBlock {
 	heading: string;
 	lines: string[];
-	/** Ruta de la foto PNG/WebP sin fondo (manos aplicando el pegamento) o `null` para placeholder. */
-	imageSrc: string | null;
+	/** Foto optimizada (manos aplicando el pegamento) o `null` para placeholder. */
+	imageSrc: ImageSource | null;
 	alt: string;
 }
 
@@ -146,8 +154,8 @@ export interface GlueTypeItem {
 	shadowSide: 'left' | 'right';
 	titleAlign: 'center' | 'left';
 	imagePosition: 'left' | 'center' | 'right';
-	/** Ruta de la imagen PNG sin fondo (mano + botella) o `null` mientras se use placeholder. */
-	imageSrc: string | null;
+	/** Foto optimizada (mano + botella) o `null` mientras se use placeholder. */
+	imageSrc: ImageSource | null;
 	alt: string;
 	placeholderShape: BottleShape;
 	whatIs: string;

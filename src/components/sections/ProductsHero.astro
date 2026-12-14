@@ -1,5 +1,6 @@
 ---
 import type { ProductsHeroContent } from '../../types/content';
+import AssetImage from '../ui/AssetImage.astro';
 import BottlePlaceholder from '../ui/BottlePlaceholder.astro';
 import SectionTitle from '../ui/SectionTitle.astro';
 
@@ -15,14 +16,14 @@ const { leftVisual, rightVisual } = content;
 	class="relative overflow-hidden bg-neutral-50"
 	aria-labelledby="productos-hero-title"
 >
-	<!-- Fondo fijo (imagen definitiva o fondo claro provisional) -->
+	<!-- Fondo fijo (imagen definitiva optimizada o fondo claro provisional) -->
 	{
 		content.backgroundSrc && (
-			<img
+			<AssetImage
 				src={content.backgroundSrc}
 				alt={content.backgroundAlt}
-				width="1920"
-				height="840"
+				width={1920}
+				height={840}
 				loading="eager"
 				fetchpriority="high"
 				class="pointer-events-none absolute inset-0 h-full w-full object-cover"
@@ -38,7 +39,7 @@ const { leftVisual, rightVisual } = content;
 			<div class="w-36 drop-shadow-[0_14px_20px_rgba(0,0,0,0.16)] lg:w-44">
 				{
 					leftVisual.src ? (
-						<img
+						<AssetImage
 							src={leftVisual.src}
 							alt={leftVisual.alt}
 							loading="eager"
@@ -83,7 +84,7 @@ const { leftVisual, rightVisual } = content;
 			<div class="w-36 drop-shadow-[0_14px_20px_rgba(0,0,0,0.16)] lg:w-44">
 				{
 					rightVisual.src ? (
-						<img
+						<AssetImage
 							src={rightVisual.src}
 							alt={rightVisual.alt}
 							loading="eager"
