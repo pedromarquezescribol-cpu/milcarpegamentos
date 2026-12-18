@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:dev": "astro build --mode dev",
     "check": "astro check",
     "preview": "astro preview",
     "astro": "astro"
@@ -19,6 +20,6 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "typescript": "^7.0.2"
+    "typescript": "^6.0.3"
   }
 }

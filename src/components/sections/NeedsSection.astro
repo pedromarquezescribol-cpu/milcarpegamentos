@@ -44,11 +44,19 @@ const { content } = Astro.props;
 				/>
 			</svg>
 
-			<!-- Grilla de los 3 pegamentos -->
-			<div class="grid grid-cols-1 items-end gap-5 sm:grid-cols-3 sm:gap-6 lg:gap-8">
+			<!-- Grilla de los 3 pegamentos: 2 columnas compactas en móvil, 3 en desktop -->
+			<div class="grid grid-cols-2 items-end gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-6 lg:gap-8">
 				{
-					content.products.map((product) => (
-						<GlueCard product={product} ctaLabel={content.ctaLabel} />
+					content.products.map((product, index) => (
+						<div
+							class:list={[
+								index === content.products.length - 1 && content.products.length % 2 === 1
+									? 'col-span-2 flex justify-center sm:col-span-1'
+									: '',
+							]}
+						>
+							<GlueCard product={product} ctaLabel={content.ctaLabel} />
+						</div>
 					))
 				}
 			</div>

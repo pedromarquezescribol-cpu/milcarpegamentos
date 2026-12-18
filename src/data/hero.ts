@@ -3,9 +3,13 @@ import type { HeroSlide } from '../types/content';
 /**
  * Slides de la portada.
  *
+ * Soporta 3 formatos sin tocar componentes:
+ * 1) Imagen simple (`kind?: 'image'`): `{ src, mobileSrc?, alt }`
+ * 2) Slide compuesto por capas (`kind: 'composed'`): fondo + centro + envases laterales + sello.
+ * 3) Slide destacado (`kind: 'feature'`): envase a un lado + título y lista animada al otro.
+ *
  * Las URLs actuales son placeholders temporales. Reemplazar `src` por las
- * imágenes finales (que ya incluyen su diseño, curvatura y logos) cuando estén
- * disponibles, manteniendo el contrato `HeroSlide`.
+ * imágenes finales (o rutas de `src/assets/images/hero/...`) cuando estén disponibles.
  */
 export const heroSlides: HeroSlide[] = [
 	{

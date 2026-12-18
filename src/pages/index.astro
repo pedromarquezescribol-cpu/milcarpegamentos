@@ -4,6 +4,7 @@ import HistorySection from '../components/sections/HistorySection.astro';
 import LearnSection from '../components/sections/LearnSection.astro';
 import MilcarSection from '../components/sections/MilcarSection.astro';
 import NeedsSection from '../components/sections/NeedsSection.astro';
+import PaintIntroOverlay from '../components/ui/PaintIntroOverlay.astro';
 import { SITE, heroCarousel, navLinks, seo, socialLinks } from '../config/site';
 import { heroSlides } from '../data/hero';
 import { historyStory } from '../data/history';
@@ -14,6 +15,7 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title={seo.home.title} description={seo.home.description}>
+	<PaintIntroOverlay />
 	<HeroCarousel
 		slides={heroSlides}
 		ctaHref={SITE.routes.products}

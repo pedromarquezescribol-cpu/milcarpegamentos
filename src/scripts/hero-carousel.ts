@@ -23,6 +23,10 @@ function setupHeroCarousel(root: HTMLElement) {
 			const isActive = slideIndex === current;
 			slide.classList.toggle('opacity-100', isActive);
 			slide.classList.toggle('opacity-0', !isActive);
+			slide.classList.toggle('z-10', isActive);
+			slide.classList.toggle('z-0', !isActive);
+			slide.classList.toggle('pointer-events-none', !isActive);
+			slide.dataset.active = String(isActive);
 			slide.setAttribute('aria-hidden', String(!isActive));
 		});
 	};

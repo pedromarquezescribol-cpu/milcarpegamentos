@@ -40,7 +40,7 @@ const { sizes, placeholderShape } = Astro.props;
 				/>
 			</svg>
 		</div>
-		<p class="font-sans text-xs font-extrabold text-ink sm:text-base">
+		<p class="font-sans text-xs font-extrabold text-ink [text-shadow:0_0_10px_rgba(255,255,255,0.95),0_0_4px_rgba(255,255,255,0.95)] sm:text-base">
 			{sizes.subtitle}
 		</p>
 	</div>
@@ -73,8 +73,8 @@ const { sizes, placeholderShape } = Astro.props;
 
 		{
 			sizes.showMascot && (
-				<div class="w-20 shrink-0 sm:w-28 lg:w-32">
-					<Mascot />
+				<div class="w-44 shrink-0 sm:w-60 lg:w-72">
+					<Mascot variant="presenting" />
 				</div>
 			)
 		}

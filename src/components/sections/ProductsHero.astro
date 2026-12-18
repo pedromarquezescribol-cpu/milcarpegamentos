@@ -21,6 +21,7 @@ const { leftVisual, rightVisual } = content;
 		content.backgroundSrc && (
 			<AssetImage
 				src={content.backgroundSrc}
+				mobileSrc={content.mobileBackgroundSrc}
 				alt={content.backgroundAlt}
 				width={1920}
 				height={840}
@@ -31,11 +32,22 @@ const { leftVisual, rightVisual } = content;
 		)
 	}
 
+	<!-- Sello Industria Nacional visible arriba a la izquierda también en móvil -->
 	<div
-		class="relative z-10 mx-auto grid min-h-[380px] max-w-6xl grid-cols-1 items-center gap-6 px-4 py-12 sm:min-h-[440px] sm:px-6 sm:py-14 md:grid-cols-[180px_minmax(0,1fr)_180px] lg:min-h-[500px] lg:grid-cols-[220px_minmax(0,1fr)_220px] lg:px-8"
+		class="enter-center pointer-events-none absolute left-3 top-3 z-20 flex items-center gap-1.5 rounded-full border-2 border-brand-deep bg-white/95 px-2.5 py-1 shadow-[0_3px_10px_rgba(0,0,0,0.14)] sm:left-6 sm:top-5 sm:px-3.5 sm:py-1.5"
+		aria-label="Industria Nacional"
 	>
-		<!-- Elemento izquierdo: entra desde la izquierda -->
-		<div class="enter-from-left hidden justify-center md:flex">
+		<span class="h-2.5 w-2.5 rounded-full bg-brand-green sm:h-3 sm:w-3" aria-hidden="true"></span>
+		<span class="font-display text-[10px] font-black uppercase tracking-wider text-brand-deep sm:text-xs">
+			Industria Nacional
+		</span>
+	</div>
+
+	<div
+		class="relative z-10 mx-auto grid min-h-[360px] max-w-6xl grid-cols-1 items-center gap-6 px-4 pb-0 pt-14 sm:min-h-[440px] sm:px-6 sm:pt-16 md:grid-cols-[180px_minmax(0,1fr)_180px] lg:min-h-[500px] lg:grid-cols-[220px_minmax(0,1fr)_220px] lg:px-8"
+	>
+		<!-- Elemento izquierdo: entra desde la izquierda y apoya al ras del borde inferior -->
+		<div class="enter-from-left hidden justify-center self-end md:flex">
 			<div class="w-36 drop-shadow-[0_14px_20px_rgba(0,0,0,0.16)] lg:w-44">
 				{
 					leftVisual.src ? (
@@ -43,7 +55,7 @@ const { leftVisual, rightVisual } = content;
 							src={leftVisual.src}
 							alt={leftVisual.alt}
 							loading="eager"
-							class="h-auto w-full object-contain"
+							class="block h-auto w-full object-contain"
 						/>
 					) : (
 						<BottlePlaceholder shape={leftVisual.placeholderShape} />
@@ -52,24 +64,26 @@ const { leftVisual, rightVisual } = content;
 			</div>
 		</div>
 
-		<!-- Bloque central: aparece con animación suave -->
-		<div class="enter-center mx-auto flex w-full max-w-xl flex-col items-center text-center">
+		<!-- Bloque central: título + botones verdes en 2 columnas compactas en móvil -->
+		<div class="enter-center mx-auto flex w-full max-w-xl flex-col items-center pb-10 text-center sm:pb-14">
 			<SectionTitle id="productos-hero-title" size="xl" class="max-w-[12ch] leading-[0.95]">
 				{content.title}
 			</SectionTitle>
 
-			<!-- Botones cuadrados verdes con sombra inferior naranja -->
-			<ul class="mt-7 grid w-full max-w-md grid-cols-1 gap-4 sm:mt-9 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-5">
+			<!-- Botones cuadrados verdes con sombra inferior naranja y caída escalonada -->
+			<ul class="mt-6 grid w-full max-w-md grid-cols-2 gap-2.5 sm:mt-9 sm:gap-x-6 sm:gap-y-5">
 				{
 					content.categories.map((category, index) => (
 						<li
 							class:list={[
-								index === 0 ? 'sm:col-span-2 sm:mx-auto sm:w-56' : 'w-full',
+								'category-drop',
+								index === 0 ? 'col-span-2 mx-auto w-44 sm:w-56' : 'w-full',
 							]}
+							style={`--drop-delay: ${220 + index * 110}ms;`}
 						>
 							<a
 								href={category.href}
-								class="flex h-full min-h-12 items-center justify-center rounded-[3px] bg-brand-green px-6 py-2.5 text-center font-sans text-sm font-extrabold uppercase leading-tight tracking-wider text-white shadow-[0_4px_0_0_var(--color-brand-deep)] transition duration-200 hover:-translate-y-0.5 hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-deep sm:text-base"
+								class="flex h-full min-h-11 items-center justify-center rounded-[3px] bg-brand-green px-3 py-2 text-center font-sans text-xs font-extrabold uppercase leading-tight tracking-wider text-white shadow-[0_4px_0_0_var(--color-brand-deep)] transition duration-200 hover:-translate-y-0.5 hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-deep sm:min-h-12 sm:px-6 sm:py-2.5 sm:text-base"
 							>
 								{category.label}
 							</a>
@@ -79,8 +93,8 @@ const { leftVisual, rightVisual } = content;
 			</ul>
 		</div>
 
-		<!-- Elemento derecho: entra desde la derecha -->
-		<div class="enter-from-right hidden justify-center md:flex">
+		<!-- Elemento derecho: entra desde la derecha y apoya al ras del borde inferior -->
+		<div class="enter-from-right hidden justify-center self-end md:flex">
 			<div class="w-36 drop-shadow-[0_14px_20px_rgba(0,0,0,0.16)] lg:w-44">
 				{
 					rightVisual.src ? (
@@ -88,7 +102,7 @@ const { leftVisual, rightVisual } = content;
 							src={rightVisual.src}
 							alt={rightVisual.alt}
 							loading="eager"
-							class="h-auto w-full object-contain"
+							class="block h-auto w-full object-contain"
 						/>
 					) : (
 						<BottlePlaceholder shape={rightVisual.placeholderShape} />
@@ -102,21 +116,25 @@ const { leftVisual, rightVisual } = content;
 <style>
 	@media (prefers-reduced-motion: no-preference) {
 		.enter-from-left {
-			animation: slide-in-left 1400ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both;
+			animation: slide-in-left 1100ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
 		}
 
 		.enter-from-right {
-			animation: slide-in-right 1400ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both;
+			animation: slide-in-right 1100ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
 		}
 
 		.enter-center {
-			animation: fade-scale-in 1350ms cubic-bezier(0.22, 1, 0.36, 1) 280ms both;
+			animation: fade-scale-in 950ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+		}
+
+		.category-drop {
+			animation: category-drop 650ms cubic-bezier(0.22, 1, 0.36, 1) var(--drop-delay, 220ms) both;
 		}
 
 		@keyframes slide-in-left {
 			from {
 				opacity: 0;
-				transform: translateX(-120px);
+				transform: translateX(-96px);
 			}
 			to {
 				opacity: 1;
@@ -127,7 +145,7 @@ const { leftVisual, rightVisual } = content;
 		@keyframes slide-in-right {
 			from {
 				opacity: 0;
-				transform: translateX(120px);
+				transform: translateX(96px);
 			}
 			to {
 				opacity: 1;
@@ -138,7 +156,18 @@ const { leftVisual, rightVisual } = content;
 		@keyframes fade-scale-in {
 			from {
 				opacity: 0;
-				transform: translateY(24px) scale(0.92);
+				transform: translateY(20px) scale(0.94);
+			}
+			to {
+				opacity: 1;
+				transform: translateY(0) scale(1);
+			}
+		}
+
+		@keyframes category-drop {
+			from {
+				opacity: 0;
+				transform: translateY(-22px) scale(0.96);
 			}
 			to {
 				opacity: 1;

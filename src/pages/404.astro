@@ -1,0 +1,18 @@
+---
+import SquareButton from '../components/ui/SquareButton.astro';
+import SectionTitle from '../components/ui/SectionTitle.astro';
+import { SITE } from '../config/site';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title={`Página no encontrada | ${SITE.browserTitle}`} description="La página solicitada no existe.">
+	<section class="flex flex-1 flex-col items-center justify-center bg-brand-soft px-4 py-16 text-center">
+		<SectionTitle size="xl">404</SectionTitle>
+		<p class="mt-4 max-w-md font-sans text-base font-bold text-ink sm:text-lg">
+			No encontramos la página que estás buscando.
+		</p>
+		<SquareButton href={SITE.routes.home} size="lg" class="mt-6">
+			VOLVER AL INICIO
+		</SquareButton>
+	</section>
+</Layout>

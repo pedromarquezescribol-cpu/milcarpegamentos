@@ -11,22 +11,34 @@ Landing estática para la línea de pegamentos **Milcar Creativa** (**Pegacola**
 pnpm astro dev --background   # inicia el servidor de desarrollo en segundo plano (puerto 4321)
 pnpm astro dev status         # verifica estado del servidor
 pnpm astro dev stop           # detiene el servidor en segundo plano
-pnpm run check                # verificación de tipos con astro check
-pnpm run build                # genera el sitio estático en dist/
+pnpm run check                # verificación de tipos con astro check (TypeScript 6)
+pnpm run build                # genera el sitio estático de producción en dist/
+pnpm run build:dev            # genera dist/ con PUBLIC_NOINDEX=true (.env.dev)
 ```
 
-## Imágenes y optimización SEO (WebP automático)
+## Dónde colocar los artes finales de marketing
 
-Las imágenes finales que entregue marketing (`.png`, `.jpg`, `.webp`) se guardan en `src/assets/images/` (`hero/`, `learn/`, `products/`, `logos/`) y se importan directamente en `src/data/*.ts`. El componente `AssetImage.astro` usa `astro:assets` para convertirlas automáticamente a **WebP** optimizado durante `pnpm run build`.
+Todas las imágenes que entregue diseño gráfico (`.png`, `.jpg`, `.jpeg`, `.webp`) se guardan dentro de `src/assets/images/` y se referencian por ruta string (ej. `'/src/assets/images/products/pegacola.png'`) o import estático en `src/data/*.ts`. `src/lib/images.ts` + `<AssetImage />` las convierten automáticamente a **WebP** optimizado durante `pnpm run build` (y soportan `mobileSrc` vía `<picture>` nativo sin JS).
+
+| Sección / Uso | Carpeta destino | Archivo de datos a actualizar | Estado actual |
+|---|---|---|---|
+| Portada principal `/` (desktop y `mobileSrc` opcional, `composed` o `feature`) | `src/assets/images/hero/` | `src/data/hero.ts` | Placeholders Unsplash |
+| Miniaturas verticales "Aprende con Milcar" + URLs reales de YouTube | `src/assets/images/learn/` | `src/data/learn.ts` | Placeholders Unsplash + videos demo |
+| Mascota oficial Milcarcito (`milcarcito-1.png` y `milcarcito-2.png`) | `src/assets/images/mascota/` | `src/components/ui/Mascot.astro` | **Ya integrado (WebP en build)** |
+| Envases de "Un pegamento para cada necesidad" | `src/assets/images/products/` | `src/data/products.ts` (`needsContent`) | Placeholders SVG |
+| Portada de `/productos` (fondo, `mobileBackgroundSrc` y visuales laterales) | `src/assets/images/hero/` y `products/` | `src/data/products.ts` (`productsHeroContent`) | Fondo claro + placeholders SVG |
+| Fichas "Tipos de Pegamentos" (mano + botella, 5 tamaños y "IDEAL PARA") | `src/assets/images/products/` | `src/data/products.ts` (`glueTypesContent`) | Placeholders SVG |
+| Logotipo definitivo de Milcar (si reemplaza el vectorial) | `src/assets/images/logos/` | `src/components/ui/MilcarLogo.astro` | Vectorial SVG |
 
 ## Estructura principal
 
 - `src/config/site.ts` — configuración global de marca, rutas, enlaces, SEO e intervalos.
-- `src/styles/global.css` — tokens de color y tipografía (`@theme`) y `@view-transition`.
-- `src/layouts/Layout.astro` — documento base con `Navbar` y `Footer`.
-- `src/components/layout/Navbar.astro` — cabecera naranja con las marcas y botones cuadrados.
-- `src/components/layout/Footer.astro` — pie de página con texto legal y contacto por WhatsApp.
-- `src/components/sections/HeroCarousel.astro` — carrusel de portada con flechas circulares verdes, distintivo Milcar Creativa y botón cuadrado `VER MÁS`.
-- `src/data/hero.ts` — slides del carrusel de portada.
-- `src/pages/index.astro` — página de inicio (`/`).
-- `src/pages/productos.astro` — página de productos (`/productos`).
+- `src/styles/global.css` — tokens de color y tipografía (`@theme`: Montserrat 600–900) y `@view-transition`.
+- `src/layouts/Layout.astro` — documento base con `Navbar`, `Footer`, `PUBLIC_NOINDEX` y `VideoModal`.
+- `src/lib/images.ts` — índice `import.meta.glob` para resolver rutas de `src/assets/` a WebP.
+- `src/components/ui/PaintIntroOverlay.astro` — telón inicial de entrada solo en `/` (primera carga o `reload`).
+- `src/components/sections/HeroCarousel.astro` — carrusel de portada (imagen simple, `composed` o `feature`), 5 s, flechas verdes.
+- `src/components/sections/LearnSection.astro` — slider infinito en bucle continuo con modal nativo `<dialog>` de YouTube.
+- `src/components/sections/ProductsHero.astro` — portada fija animada de `/productos` con sello Industria Nacional y botones `category-drop`.
+- `src/pages/index.astro`, `src/pages/productos.astro`, `src/pages/404.astro` — rutas estáticas.
+- `public/.htaccess` y `.env.dev` — configuración para Hostinger (HTTPS, caché, `404.html` y `noindex` en dev).

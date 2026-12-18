@@ -21,26 +21,142 @@ const { slides, ctaHref, ctaLabel = 'VER MÁS', intervalMs = 5000 } = Astro.prop
 	aria-label="Portada de Milcar Creativa"
 	aria-roledescription="carrusel"
 >
-	<div class="relative h-[58svh] min-h-[360px] w-full sm:h-auto sm:aspect-[16/9] sm:max-h-[760px]">
+	<div class="relative h-[58svh] min-h-[360px] w-full sm:h-[calc(100svh-70px)] sm:min-h-[480px] sm:max-h-[820px]">
 		{
 			slides.map((slide, index) => (
 				<div
 					data-hero-slide
+					data-active={index === 0 ? 'true' : 'false'}
 					aria-hidden={index === 0 ? undefined : 'true'}
 					class:list={[
 						'absolute inset-0 h-full w-full transition-opacity duration-700 ease-in-out',
-						index === 0 ? 'opacity-100' : 'opacity-0',
+						index === 0 ? 'z-10 opacity-100' : 'z-0 opacity-0 pointer-events-none',
 					]}
 				>
-					<AssetImage
-						src={slide.src}
-						alt={slide.alt}
-						width={1920}
-						height={1080}
-						loading={index === 0 ? 'eager' : 'lazy'}
-						fetchpriority={index === 0 ? 'high' : undefined}
-						class="h-full w-full object-cover"
-					/>
+					{slide.kind === 'composed' ? (
+						<div class="relative flex h-full w-full items-center justify-center overflow-hidden">
+							<AssetImage
+								src={slide.backgroundSrc}
+								mobileSrc={slide.mobileBackgroundSrc}
+								alt={slide.alt}
+								width={1920}
+								height={1080}
+								loading={index === 0 ? 'eager' : 'lazy'}
+								fetchpriority={index === 0 ? 'high' : undefined}
+								class="h-full w-full object-cover"
+							/>
+
+							{slide.leftVisualSrc && (
+								<div class="hero-layer-left pointer-events-none absolute bottom-0 left-3 z-10 w-24 sm:left-10 sm:w-44 lg:w-56">
+									<AssetImage
+										src={slide.leftVisualSrc}
+										alt=""
+										ariaHidden="true"
+										loading={index === 0 ? 'eager' : 'lazy'}
+										class="h-auto w-full object-contain drop-shadow-[0_14px_20px_rgba(0,0,0,0.22)]"
+									/>
+								</div>
+							)}
+
+							{slide.centerSrc && (
+								<div class="hero-layer-center pointer-events-none absolute inset-x-0 top-1/2 z-10 mx-auto w-[72%] max-w-xl -translate-y-1/2">
+									<AssetImage
+										src={slide.centerSrc}
+										alt=""
+										ariaHidden="true"
+										loading={index === 0 ? 'eager' : 'lazy'}
+										class="h-auto w-full object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.18)]"
+									/>
+								</div>
+							)}
+
+							{slide.rightVisualSrc && (
+								<div class="hero-layer-right pointer-events-none absolute bottom-0 right-3 z-10 w-24 sm:right-10 sm:w-44 lg:w-56">
+									<AssetImage
+										src={slide.rightVisualSrc}
+										alt=""
+										ariaHidden="true"
+										loading={index === 0 ? 'eager' : 'lazy'}
+										class="h-auto w-full object-contain drop-shadow-[0_14px_20px_rgba(0,0,0,0.22)]"
+									/>
+								</div>
+							)}
+
+							{slide.sealSrc && (
+								<div class="hero-layer-center pointer-events-none absolute left-3 top-3 z-20 w-16 sm:left-6 sm:top-6 sm:w-24">
+									<AssetImage
+										src={slide.sealSrc}
+										alt=""
+										ariaHidden="true"
+										loading={index === 0 ? 'eager' : 'lazy'}
+										class="h-auto w-full object-contain"
+									/>
+								</div>
+							)}
+						</div>
+					) : slide.kind === 'feature' ? (
+						<div class="relative flex h-full w-full items-center justify-center overflow-hidden bg-brand-soft">
+							{slide.backgroundSrc && (
+								<AssetImage
+									src={slide.backgroundSrc}
+									mobileSrc={slide.mobileBackgroundSrc}
+									alt=""
+									ariaHidden="true"
+									width={1920}
+									height={1080}
+									loading={index === 0 ? 'eager' : 'lazy'}
+									class="pointer-events-none absolute inset-0 h-full w-full object-cover"
+								/>
+							)}
+
+							<div class="relative z-10 mx-auto grid w-full max-w-5xl grid-cols-1 items-center gap-4 px-10 pb-14 pt-6 sm:grid-cols-2 sm:gap-8 sm:px-14 sm:pb-16">
+								<div
+									class:list={[
+										'flex justify-center',
+										slide.visualSide === 'right' ? 'sm:order-2 hero-layer-right' : 'hero-layer-left',
+									]}
+								>
+									<div class="w-32 sm:w-56 lg:w-64">
+										<AssetImage
+											src={slide.visualSrc}
+											alt={slide.alt}
+											loading={index === 0 ? 'eager' : 'lazy'}
+											class="h-auto w-full object-contain drop-shadow-[0_16px_22px_rgba(0,0,0,0.22)]"
+										/>
+									</div>
+								</div>
+
+								<div
+									class:list={[
+										'hero-layer-center flex flex-col items-center text-center sm:items-start sm:text-left',
+										slide.visualSide === 'right' ? 'sm:order-1' : '',
+									]}
+								>
+									<h2 class="font-display text-2xl font-black uppercase leading-tight text-heading drop-shadow-[0_2px_0_#ffffff] sm:text-4xl lg:text-5xl">
+										{slide.title}
+									</h2>
+									<ul class="mt-3 flex flex-wrap justify-center gap-2 sm:mt-4 sm:justify-start sm:gap-2.5">
+										{slide.items.map((item) => (
+											<li class="rounded-[3px] bg-brand-green px-3 py-1 font-sans text-xs font-extrabold uppercase tracking-wide text-white shadow-[3px_3px_0_0_var(--color-brand-deep)] sm:px-4 sm:py-1.5 sm:text-sm">
+												{item}
+											</li>
+										))}
+									</ul>
+								</div>
+							</div>
+						</div>
+					) : (
+						<AssetImage
+							src={slide.src}
+							mobileSrc={slide.mobileSrc}
+							alt={slide.alt}
+							width={1920}
+							height={1080}
+							loading={index === 0 ? 'eager' : 'lazy'}
+							fetchpriority={index === 0 ? 'high' : undefined}
+							class="h-full w-full object-cover"
+						/>
+					)}
 				</div>
 			))
 		}
@@ -78,3 +194,52 @@ const { slides, ctaHref, ctaLabel = 'VER MÁS', intervalMs = 5000 } = Astro.prop
 <script>
 	import '../../scripts/hero-carousel';
 </script>
+
+<style>
+	@media (prefers-reduced-motion: no-preference) {
+		[data-hero-slide][data-active='true'] .hero-layer-left {
+			animation: hero-enter-left 750ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+		}
+
+		[data-hero-slide][data-active='true'] .hero-layer-right {
+			animation: hero-enter-right 750ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+		}
+
+		[data-hero-slide][data-active='true'] .hero-layer-center {
+			animation: hero-enter-center 700ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
+		}
+
+		@keyframes hero-enter-left {
+			from {
+				opacity: 0;
+				transform: translateX(-48px);
+			}
+			to {
+				opacity: 1;
+				transform: translateX(0);
+			}
+		}
+
+		@keyframes hero-enter-right {
+			from {
+				opacity: 0;
+				transform: translateX(48px);
+			}
+			to {
+				opacity: 1;
+				transform: translateX(0);
+			}
+		}
+
+		@keyframes hero-enter-center {
+			from {
+				opacity: 0;
+				transform: translateY(18px) scale(0.95);
+			}
+			to {
+				opacity: 1;
+				transform: translateY(0) scale(1);
+			}
+		}
+	}
+</style>

@@ -1,15 +1,17 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
+import { resolveAssetImage } from '../../lib/images';
 import type { ImageSource } from '../../types/content';
 
 /**
  * Renderizador único de imágenes (principio de responsabilidad única):
- * - Si recibe un asset local (`ImageMetadata` desde `src/assets/images/...`),
- *   usa `<Image />` de Astro para convertir PNG/JPG a WebP optimizado en build.
- * - Si recibe una URL/ruta `string` (placeholder remoto o `public/`), renderiza `<img>`.
+ * - Resuelve rutas de `src/assets/` o `ImageMetadata` y las convierte a WebP en build.
+ * - Soporta `mobileSrc` opcional usando `<picture>` nativo (`min-width: 640px`).
+ * - Si recibe una URL externa o ruta de `public/`, renderiza `<img>`.
  */
 interface Props {
 	src: ImageSource;
+	mobileSrc?: ImageSource | null;
 	alt: string;
 	width?: number;
 	height?: number;
@@ -21,6 +23,7 @@ interface Props {
 
 const {
 	src,
+	mobileSrc = null,
 	alt,
 	width,
 	height,
@@ -30,13 +33,54 @@ const {
 	class: className = '',
 } = Astro.props;
 
-const isAsset = typeof src !== 'string';
+const resolvedDesktop = resolveAssetImage(src) ?? src;
+const resolvedMobile = resolveAssetImage(mobileSrc);
+const hasMobileVariant = Boolean(resolvedMobile && resolvedMobile !== resolvedDesktop);
+
+let desktopSrcUrl = '';
+let mobileSrcUrl = '';
+let mobileWidth = width;
+let mobileHeight = height;
+
+if (hasMobileVariant && resolvedMobile) {
+	if (typeof resolvedDesktop === 'string') {
+		desktopSrcUrl = resolvedDesktop;
+	} else {
+		const optimizedDesktop = await getImage({ src: resolvedDesktop, format: 'webp', quality: 85 });
+		desktopSrcUrl = optimizedDesktop.src;
+	}
+
+	if (typeof resolvedMobile === 'string') {
+		mobileSrcUrl = resolvedMobile;
+	} else {
+		const optimizedMobile = await getImage({ src: resolvedMobile, format: 'webp', quality: 85 });
+		mobileSrcUrl = optimizedMobile.src;
+		mobileWidth = mobileWidth ?? optimizedMobile.attributes.width;
+		mobileHeight = mobileHeight ?? optimizedMobile.attributes.height;
+	}
+}
+
+const isAsset = typeof resolvedDesktop !== 'string';
 ---
 
 {
-	isAsset ? (
+	hasMobileVariant ? (
+		<picture class="contents">
+			<source media="(min-width: 640px)" srcset={desktopSrcUrl} />
+			<img
+				src={mobileSrcUrl}
+				alt={alt}
+				width={mobileWidth}
+				height={mobileHeight}
+				loading={loading}
+				fetchpriority={fetchpriority}
+				aria-hidden={ariaHidden}
+				class={className}
+			/>
+		</picture>
+	) : isAsset && typeof resolvedDesktop !== 'string' ? (
 		<Image
-			src={src}
+			src={resolvedDesktop}
 			alt={alt}
 			format="webp"
 			quality={85}
@@ -47,7 +91,7 @@ const isAsset = typeof src !== 'string';
 		/>
 	) : (
 		<img
-			src={src}
+			src={typeof resolvedDesktop === 'string' ? resolvedDesktop : ''}
 			alt={alt}
 			width={width}
 			height={height}

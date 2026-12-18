@@ -38,8 +38,9 @@ trabajo** y las decisiones que no conviene revertir sin permiso.
 - Verificación obligatoria antes de dar por terminado un cambio:
 
   ```sh
-  pnpm run build   # genera dist/ estático
-  pnpm run check   # requiere TypeScript 6 (el proyecto trae TS 7.0.2 por defecto)
+  pnpm run build      # genera dist/ estático
+  pnpm run build:dev  # genera dist/ con PUBLIC_NOINDEX=true (.env.dev)
+  pnpm run check      # verificación de tipos con astro check (TypeScript 6)
   ```
 
 ## 2. Documentación oficial de Astro
@@ -59,44 +60,46 @@ src/
 ├── assets/images/           imágenes finales (PNG/JPG → WebP automático en build)
 │   ├── hero/                banners de portada y fondo de /productos
 │   ├── learn/               miniaturas verticales de "Aprende con Milcar"
-│   ├── logos/               logotipo definitivo de Milcar y mascota
+│   ├── logos/               logotipo definitivo de Milcar
+│   ├── mascota/             milcarcito-1.png (presentando) y milcarcito-2.png (señalando)
 │   └── products/            fotos sin fondo de botellas, manos y tamaños
 ├── components/layout/
 │   ├── Navbar.astro         header naranja con marcas y botones cuadrados
-│   └── Footer.astro         footer naranja con texto legal y contacto (idéntico a webexample)
+│   └── Footer.astro         footer naranja con texto legal y contacto
 ├── components/sections/
-│   ├── HeroCarousel.astro   portada a pantalla completa, auto cada 5 s y flechas verdes
-│   ├── LearnSection.astro   "Aprende con Milcar" con 4 tarjetas de video
-│   ├── HistorySection.astro "Desde 2021" con mascota SVG provisional
-│   ├── NeedsSection.astro   "Un pegamento para cada necesidad"
+│   ├── HeroCarousel.astro   portada (imagen simple, composed o feature), auto cada 5 s y flechas verdes
+│   ├── LearnSection.astro   "Aprende con Milcar" con slider infinito en bucle continuo
+│   ├── HistorySection.astro "Desde 2021" con mascota oficial Milcarcito
+│   ├── NeedsSection.astro   "Un pegamento para cada necesidad" (2 cols móvil, 3 cols desktop)
 │   ├── MilcarSection.astro  cierre institucional de Milcar
-│   ├── ProductsHero.astro   portada fija animada de /productos
+│   ├── ProductsHero.astro   portada fija animada de /productos con sello Industria Nacional
 │   └── GlueTypesSection.astro "Tipos de Pegamentos" y sub-bloques opcionales
 ├── components/ui/
 │   ├── ArrowIcon.astro      flecha reutilizable para carruseles
-│   ├── AssetImage.astro     optimiza a WebP (ImageMetadata) o renderiza URL string
+│   ├── AssetImage.astro     optimiza a WebP (`src/assets/`) y soporta `mobileSrc` vía `<picture>`
 │   ├── BottlePlaceholder.astro botella SVG provisional
 │   ├── BottleVisual.astro   resuelve imagen optimizada o placeholder SVG
-│   ├── GlueCard.astro       tarjeta de producto con contorno naranja y hover
+│   ├── GlueCard.astro       tarjeta de producto con contorno naranja y zoom hover
 │   ├── GlueIdealForBlock.astro bloque "IDEAL PARA..." debajo de cada ficha
 │   ├── GlueSizesBlock.astro bloque de presentaciones/tamaños escalados
 │   ├── GlueTypeCard.astro   ficha individual de tipo de pegamento
 │   ├── LearnVideoCard.astro tarjeta vertical de video con modal nativo
-│   ├── Mascot.astro         mascota SVG provisional
+│   ├── Mascot.astro         mascota oficial (`pointing` / `presenting`)
 │   ├── MilcarLogo.astro     logotipo vectorial de Milcar
+│   ├── PaintIntroOverlay.astro telón inicial de entrada exclusivo de `/`
 │   ├── SectionTitle.astro   título naranja reutilizable con contorno blanco
 │   ├── SocialIcon.astro     iconos circulares de redes sociales
 │   ├── SquareButton.astro   botón cuadrado reutilizable con sombra verde
 │   └── VideoModal.astro     modal nativo <dialog> de YouTube
 ├── config/site.ts           marca, rutas, navLinks, socialLinks, SEO y tiempos
 ├── data/                    datos desacoplados (hero, learn, history, milcar, products)
-├── layouts/Layout.astro     head, navbar, main, footer y modal de video
-├── lib/                     utilidades puras (navigation.ts, youtube.ts)
-├── pages/                   index.astro y productos.astro
-├── scripts/                 interactividad mínima (hero-carousel.ts, video-modal.ts)
+├── layouts/Layout.astro     head, navbar, main, footer, noindex y modal de video
+├── lib/                     utilidades puras (images.ts, navigation.ts, youtube.ts)
+├── pages/                   index.astro, productos.astro y 404.astro
+├── scripts/                 interactividad mínima (hero-carousel.ts, learn-carousel.ts, paint-intro.ts, video-modal.ts)
 ├── styles/global.css        tokens de color/fuente y transiciones
-└── types/content.ts         contratos compartidos (incluye ImageSource)
-public/                      favicon.ico y M.webp
+└── types/content.ts         contratos compartidos (incluye ImageSource y HeroSlide)
+public/                      favicon.ico, M.webp y .htaccess (Hostinger)
 ```
 
 - **Dependencia correcta:** página → sección (props) → tipos/UI. Las páginas son
@@ -125,8 +128,8 @@ Todo se centraliza en `@theme` dentro de `src/styles/global.css`:
 - Usar las utilidades generadas (`bg-brand`, `text-heading`, `bg-brand-green`,
   etc.). **No hardcodear colores nuevos** en componentes.
 - Tipografías en `Layout.astro` y `global.css`:
-  - `--font-sans` (`font-sans`): **Montserrat** (600, 700, 800, 900) para cuerpo y botones.
-  - `--font-display` (`font-display`): **Nunito** (800, 900) para títulos con contorno.
+  - `--font-sans` (`font-sans`): **Montserrat** (600, 700, 800) para cuerpo y botones.
+  - `--font-display` (`font-display`): **Montserrat** (900 Black) para títulos con contorno blanco.
   - `--font-hand` (`font-hand`): **Sweetest Cat Ever** con respaldo **Patrick Hand** para detalles manuscritos.
 
 ## 5. Decisiones actuales

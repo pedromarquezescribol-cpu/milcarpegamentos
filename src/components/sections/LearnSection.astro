@@ -1,5 +1,6 @@
 ---
 import type { LearnContent } from '../../types/content';
+import ArrowIcon from '../ui/ArrowIcon.astro';
 import LearnVideoCard from '../ui/LearnVideoCard.astro';
 import SectionTitle from '../ui/SectionTitle.astro';
 
@@ -8,6 +9,9 @@ interface Props {
 }
 
 const { content } = Astro.props;
+// Duplicamos los videos si hay 4 o menos para que el bucle continuo nunca muestre huecos en desktop.
+const trackVideos =
+	content.videos.length <= 4 ? [...content.videos, ...content.videos] : content.videos;
 ---
 
 <section aria-labelledby="learn-heading" class="relative overflow-hidden bg-white">
@@ -16,21 +20,53 @@ const { content } = Astro.props;
 		<SectionTitle id="learn-heading" size="lg">
 			{content.title}
 		</SectionTitle>
-		<p class="mt-1.5 font-sans text-sm font-extrabold text-ink sm:mt-2 sm:text-lg lg:text-xl">
+		<p
+			class="mt-1.5 font-sans text-sm font-extrabold text-ink [text-shadow:0_0_10px_rgba(255,255,255,0.95),0_0_4px_rgba(255,255,255,0.95)] sm:mt-2 sm:text-lg lg:text-xl"
+		>
 			{content.subtitle}
 		</p>
 	</div>
 
-	<!-- Franja verde con las 4 tarjetas de video -->
+	<!-- Franja verde con slider infinito en bucle continuo -->
 	<div class="bg-brand-green py-6 sm:py-9 lg:py-11">
-		<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-			<div class="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4 lg:gap-6">
-				{
-					content.videos.map((video) => (
-						<LearnVideoCard video={video} ctaLabel={content.ctaLabel} />
-					))
-				}
+		<div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8" data-learn-carousel>
+			<div class="overflow-hidden" data-learn-viewport>
+				<div
+					data-learn-track
+					class="flex gap-3 will-change-transform sm:gap-5 lg:gap-6"
+				>
+					{
+						trackVideos.map((video) => (
+							<div class="w-[calc((100%-0.75rem)/2)] shrink-0 sm:w-[calc((100%-2.5rem)/3)] lg:w-[calc((100%-4.5rem)/4)]">
+								<LearnVideoCard video={video} ctaLabel={content.ctaLabel} />
+							</div>
+						))
+					}
+				</div>
 			</div>
+
+			<!-- Flechas circulares verdes -->
+			<button
+				type="button"
+				data-learn-prev
+				aria-label="Video anterior"
+				class="absolute left-1 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-brand-green text-white shadow-lg ring-2 ring-white transition hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-white sm:-left-1 sm:h-11 sm:w-11"
+			>
+				<ArrowIcon direction="prev" class="h-4 w-4 sm:h-5 sm:w-5" />
+			</button>
+
+			<button
+				type="button"
+				data-learn-next
+				aria-label="Siguiente video"
+				class="absolute right-1 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-brand-green text-white shadow-lg ring-2 ring-white transition hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-white sm:-right-1 sm:h-11 sm:w-11"
+			>
+				<ArrowIcon direction="next" class="h-4 w-4 sm:h-5 sm:w-5" />
+			</button>
 		</div>
 	</div>
 </section>
+
+<script>
+	import '../../scripts/learn-carousel';
+</script>

@@ -31,10 +31,37 @@ export interface SocialLink {
 
 /* --- Portada --- */
 
-export interface HeroSlide {
+export interface HeroImageSlide {
+	kind?: 'image';
 	src: ImageSource;
+	mobileSrc?: ImageSource | null;
 	alt: string;
 }
+
+export interface HeroComposedSlide {
+	kind: 'composed';
+	backgroundSrc: ImageSource;
+	mobileBackgroundSrc?: ImageSource | null;
+	centerSrc?: ImageSource | null;
+	leftVisualSrc?: ImageSource | null;
+	rightVisualSrc?: ImageSource | null;
+	sealSrc?: ImageSource | null;
+	badgeText?: string;
+	alt: string;
+}
+
+export interface HeroFeatureSlide {
+	kind: 'feature';
+	backgroundSrc?: ImageSource | null;
+	mobileBackgroundSrc?: ImageSource | null;
+	visualSrc: ImageSource;
+	visualSide?: 'left' | 'right';
+	title: string;
+	items: string[];
+	alt: string;
+}
+
+export type HeroSlide = HeroImageSlide | HeroComposedSlide | HeroFeatureSlide;
 
 /* --- Aprende con Milcar --- */
 
@@ -114,6 +141,8 @@ export interface ProductsHeroContent {
 	title: string;
 	/** Imagen de fondo fija opcional (`null` usa fondo claro provisional). */
 	backgroundSrc: ImageSource | null;
+	/** Fondo vertical opcional exclusivo para móvil (`< 640px`). */
+	mobileBackgroundSrc?: ImageSource | null;
 	backgroundAlt: string;
 	leftVisual: ProductHeroSideVisual;
 	rightVisual: ProductHeroSideVisual;
