@@ -1,7 +1,10 @@
 ---
+import milcarLogoGrande from '../../assets/images/logos/milcar-logo-grande.png';
+import AssetImage from './AssetImage.astro';
+
 /**
- * Logotipo de Milcar en SVG vectorial transparente.
- * Se integra directamente sobre el fondo verde de la sección institucional.
+ * Logotipo oficial de Milcar (PNG optimizado a WebP en build).
+ * Se muestra sobre el fondo verde de la sección institucional.
  */
 interface Props {
 	class?: string;
@@ -10,42 +13,9 @@ interface Props {
 const { class: className = '' } = Astro.props;
 ---
 
-<svg
-	class:list={['h-auto w-full drop-shadow-[0_4px_8px_rgba(0,0,0,0.18)]', className]}
-	viewBox="0 0 330 112"
-	fill="none"
-	role="img"
-	aria-label="Milcar"
->
-	<title>Milcar</title>
-
-	<!-- Círculo naranja detrás de la M -->
-	<circle cx="58" cy="56" r="46" class="fill-brand-deep"></circle>
-
-	<!-- Marca MILCAR -->
-	<text
-		x="26"
-		y="77"
-		fill="#FFFFFF"
-		font-family="var(--font-sans)"
-		font-size="60"
-		font-weight="900"
-		letter-spacing="1"
-	>
-		MILCAR
-	</text>
-
-	<!-- Símbolo de marca registrada -->
-	<circle cx="300" cy="30" r="10" stroke="#FFFFFF" stroke-width="2.2"></circle>
-	<text
-		x="300"
-		y="34"
-		text-anchor="middle"
-		fill="#FFFFFF"
-		font-family="var(--font-sans)"
-		font-size="12"
-		font-weight="900"
-	>
-		R
-	</text>
-</svg>
+<AssetImage
+	src={milcarLogoGrande}
+	alt="Milcar"
+	loading="lazy"
+	class:list={['h-auto w-full object-contain drop-shadow-[0_4px_8px_rgba(0,0,0,0.18)]', className]}
+/>

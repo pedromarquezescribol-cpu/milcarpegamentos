@@ -1,5 +1,5 @@
 ---
-import { getYouTubeEmbedUrl } from '../../lib/youtube';
+import { getYouTubeEmbedUrl, getYouTubeThumbnailUrl } from '../../lib/youtube';
 import type { LearnVideo } from '../../types/content';
 import AssetImage from './AssetImage.astro';
 
@@ -11,7 +11,8 @@ interface Props {
 
 const { video, ctaLabel } = Astro.props;
 const embedUrl = getYouTubeEmbedUrl(video.href);
-const thumbSrc = typeof video.thumbnail === 'string' ? video.thumbnail : video.thumbnail.src;
+const resolvedThumb = video.thumbnail ?? getYouTubeThumbnailUrl(video.href) ?? '';
+const thumbSrc = typeof resolvedThumb === 'string' ? resolvedThumb : resolvedThumb.src;
 ---
 
 <article class="flex h-full flex-col bg-white p-3 pb-4 shadow-md sm:p-3 sm:pb-5">
@@ -26,7 +27,7 @@ const thumbSrc = typeof video.thumbnail === 'string' ? video.thumbnail : video.t
 		class="group relative block w-full cursor-pointer overflow-hidden focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-deep"
 	>
 		<AssetImage
-			src={video.thumbnail}
+			src={resolvedThumb}
 			alt={video.alt}
 			width={600}
 			height={800}

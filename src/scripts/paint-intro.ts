@@ -1,5 +1,5 @@
 /**
- * Controla la salida rápida del telón inicial en `/`.
+ * Controla la salida suave del telón inicial en `/` (desvanecimiento lento sin subir).
  * Marca la sesión para evitar que aparezca en navegaciones internas.
  */
 function setupPaintIntro() {
@@ -19,12 +19,18 @@ function setupPaintIntro() {
 
 	const startExit = () => {
 		overlay.classList.add('is-leaving');
-		overlay.addEventListener('transitionend', hide, { once: true });
-		window.setTimeout(hide, 650);
+		overlay.addEventListener(
+			'transitionend',
+			(event) => {
+				if (event.target === overlay) hide();
+			},
+			{ once: true },
+		);
+		window.setTimeout(hide, 1550);
 	};
 
 	window.requestAnimationFrame(() => {
-		window.setTimeout(startExit, 220);
+		window.setTimeout(startExit, 750);
 	});
 }
 

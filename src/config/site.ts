@@ -35,12 +35,11 @@ export const navLinks: NavLink[] = [
 	{ href: SITE.routes.products, label: 'PRODUCTOS' },
 ];
 
-/** TODO: reemplazar por los enlaces reales de redes sociales. */
 export const socialLinks: SocialLink[] = [
-	{ platform: 'youtube', label: 'YouTube', href: '#redes' },
-	{ platform: 'instagram', label: 'Instagram', href: '#redes' },
-	{ platform: 'facebook', label: 'Facebook', href: '#redes' },
-	{ platform: 'tiktok', label: 'TikTok', href: '#redes' },
+	{ platform: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@milcarbolivia6879/featured' },
+	{ platform: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/milcar_srl/' },
+	{ platform: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/milcar.srl/?locale=es_LA' },
+	{ platform: 'tiktok', label: 'TikTok', href: 'https://www.tiktok.com/@milcar.srl' },
 ];
 
 export const seo: Record<'default' | 'home' | 'products', SeoMeta> = {

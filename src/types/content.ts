@@ -69,7 +69,8 @@ export type HeroSlide = HeroImageSlide | HeroComposedSlide | HeroFeatureSlide;
 export interface LearnVideo {
 	id: string;
 	title: string;
-	thumbnail: ImageSource;
+	/** Imagen local/URL opcional; si es `null` o se omite, usa la miniatura de YouTube. */
+	thumbnail?: ImageSource | null;
 	alt: string;
 	/** URL completa de YouTube (`watch`, `youtu.be`, `shorts`) o ID de 11 caracteres. */
 	href: string;

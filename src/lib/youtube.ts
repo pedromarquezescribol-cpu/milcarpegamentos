@@ -41,3 +41,9 @@ export function getYouTubeEmbedUrl(input: string): string | null {
 	const id = extractYouTubeId(input);
 	return id ? `https://www.youtube.com/embed/${id}?autoplay=1` : null;
 }
+
+/** Construye la URL de la miniatura oficial de YouTube o `null` si no hay ID todavía. */
+export function getYouTubeThumbnailUrl(input: string): string | null {
+	const id = extractYouTubeId(input);
+	return id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : null;
+}

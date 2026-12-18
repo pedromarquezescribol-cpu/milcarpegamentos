@@ -3,6 +3,7 @@
  * Telón inicial de entrada exclusivo para `/` (Inicio).
  * Solo se muestra en la primera carga de la sesión o al recargar la página (`reload`),
  * nunca al navegar internamente entre pestañas.
+ * Desaparece suavemente en el sitio con un zoom sutil (sin deslizarse hacia arriba).
  */
 ---
 
@@ -12,15 +13,15 @@
 	aria-hidden="true"
 	class="paint-intro-overlay fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-brand"
 >
-	<!-- Ondas decorativas de color -->
-	<div class="pointer-events-none absolute -bottom-16 -left-16 h-56 w-56 rounded-full bg-brand-yellow/90 blur-[1px] sm:h-80 sm:w-80"></div>
-	<div class="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-brand-green/90 blur-[1px] sm:h-80 sm:w-80"></div>
+	<!-- Manchas/ondas decorativas suaves -->
+	<div class="paint-blob-1 pointer-events-none absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-brand-yellow/90 blur-[2px] sm:h-96 sm:w-96"></div>
+	<div class="paint-blob-2 pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-brand-green/90 blur-[2px] sm:h-96 sm:w-96"></div>
 
-	<div class="relative z-10 flex flex-col items-center px-6 text-center">
+	<div class="paint-intro-content relative z-10 flex flex-col items-center px-6 text-center">
 		<span class="font-display text-3xl font-black uppercase tracking-tight text-white drop-shadow-[0_4px_0_var(--color-brand-deep)] sm:text-5xl">
 			MILCAR CREATIVA
 		</span>
-		<span class="mt-2 rounded-[3px] bg-white px-3 py-1 font-sans text-xs font-extrabold uppercase tracking-widest text-brand-deep shadow-[3px_3px_0_0_var(--color-brand-green)] sm:text-sm">
+		<span class="mt-3 rounded-[3px] bg-white px-4 py-1.5 font-sans text-xs font-extrabold uppercase tracking-widest text-brand-deep shadow-[3px_3px_0_0_var(--color-brand-green)] sm:text-sm">
 			Pegamentos
 		</span>
 	</div>
@@ -49,14 +50,52 @@
 <style>
 	.paint-intro-overlay {
 		transition:
-			transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
-			opacity 420ms ease;
+			opacity 1350ms cubic-bezier(0.22, 1, 0.36, 1),
+			transform 1350ms cubic-bezier(0.22, 1, 0.36, 1),
+			filter 1350ms ease;
+	}
+
+	.paint-intro-content {
+		animation: intro-pop 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+		transition:
+			transform 1250ms cubic-bezier(0.22, 1, 0.36, 1),
+			opacity 1150ms ease;
+	}
+
+	.paint-blob-1,
+	.paint-blob-2 {
+		transition: transform 1350ms cubic-bezier(0.22, 1, 0.36, 1);
 	}
 
 	.paint-intro-overlay.is-leaving {
-		transform: translateY(-100%);
 		opacity: 0;
+		transform: scale(1.06);
+		filter: blur(6px);
 		pointer-events: none;
+	}
+
+	.paint-intro-overlay.is-leaving .paint-intro-content {
+		opacity: 0;
+		transform: scale(0.94);
+	}
+
+	.paint-intro-overlay.is-leaving .paint-blob-1 {
+		transform: scale(1.2);
+	}
+
+	.paint-intro-overlay.is-leaving .paint-blob-2 {
+		transform: scale(1.2);
+	}
+
+	@keyframes intro-pop {
+		from {
+			opacity: 0;
+			transform: scale(0.9);
+		}
+		to {
+			opacity: 1;
+			transform: scale(1);
+		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
