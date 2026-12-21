@@ -1,5 +1,7 @@
 ---
+import fondoPapel from '../../assets/images/fondos/FONDO-PAPEL.png';
 import type { NeedsContent } from '../../types/content';
+import AssetImage from '../ui/AssetImage.astro';
 import GlueCard from '../ui/GlueCard.astro';
 import SectionTitle from '../ui/SectionTitle.astro';
 
@@ -15,8 +17,19 @@ const { content } = Astro.props;
 		<div
 			class="relative border-2 border-brand-deep bg-white px-4 pb-7 pt-7 shadow-[-8px_8px_0_0_var(--color-brand-green)] sm:px-8 sm:pb-12 sm:pt-10 sm:shadow-[-14px_14px_0_0_var(--color-brand-green)] lg:px-12"
 		>
+			<!-- Fondo de papel -->
+			<div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+				<AssetImage
+					src={fondoPapel}
+					alt=""
+					ariaHidden="true"
+					loading="lazy"
+					class="h-full w-full object-cover"
+				/>
+			</div>
+
 			<!-- Título montado sobre el borde superior -->
-			<div class="-mt-11 mb-4 flex justify-center sm:-mt-16 sm:mb-8 lg:-mt-20">
+			<div class="relative z-10 -mt-11 mb-4 flex justify-center sm:-mt-16 sm:mb-8 lg:-mt-20">
 				<SectionTitle id="needs-heading" size="xl" class="max-w-2xl leading-[0.95]">
 					{content.title}
 				</SectionTitle>
@@ -24,7 +37,7 @@ const { content } = Astro.props;
 
 			<!-- Flecha verde decorativa apuntando a Silicona Líquida -->
 			<svg
-				class="pointer-events-none absolute right-14 top-12 hidden h-12 w-12 text-brand-green sm:block lg:right-20 lg:top-14"
+				class="pointer-events-none absolute right-14 top-12 z-10 hidden h-12 w-12 text-brand-green sm:block lg:right-20 lg:top-14"
 				viewBox="0 0 60 60"
 				fill="none"
 				aria-hidden="true"
@@ -45,7 +58,7 @@ const { content } = Astro.props;
 			</svg>
 
 			<!-- Grilla de los 3 pegamentos: 2 columnas compactas en móvil, 3 en desktop -->
-			<div class="grid grid-cols-2 items-end gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-6 lg:gap-8">
+			<div class="relative z-10 grid grid-cols-2 items-end gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-6 lg:gap-8">
 				{
 					content.products.map((product, index) => (
 						<div
