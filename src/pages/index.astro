@@ -1,9 +1,11 @@
 ---
+import fondoInicio from '../assets/images/fondos/FONDO-INICIO.png';
 import HeroCarousel from '../components/sections/HeroCarousel.astro';
 import HistorySection from '../components/sections/HistorySection.astro';
 import LearnSection from '../components/sections/LearnSection.astro';
 import MilcarSection from '../components/sections/MilcarSection.astro';
 import NeedsSection from '../components/sections/NeedsSection.astro';
+import AssetImage from '../components/ui/AssetImage.astro';
 import PaintIntroOverlay from '../components/ui/PaintIntroOverlay.astro';
 import { SITE, heroCarousel, navLinks, seo, socialLinks } from '../config/site';
 import { heroSlides } from '../data/hero';
@@ -21,9 +23,20 @@ import Layout from '../layouts/Layout.astro';
 		ctaHref={SITE.routes.products}
 		intervalMs={heroCarousel.intervalMs}
 	/>
-	<LearnSection content={learnContent} />
-	<HistorySection story={historyStory} />
-	<NeedsSection content={needsContent} />
+	<div class="relative overflow-hidden bg-white">
+		<AssetImage
+			src={fondoInicio}
+			alt=""
+			ariaHidden="true"
+			loading="lazy"
+			class="pointer-events-none absolute inset-0 h-full w-full object-cover object-top"
+		/>
+		<div class="relative z-10">
+			<LearnSection content={learnContent} />
+			<HistorySection story={historyStory} />
+			<NeedsSection content={needsContent} />
+		</div>
+	</div>
 	<MilcarSection
 		content={milcarContent}
 		navLinks={navLinks}

@@ -1,19 +1,24 @@
 ---
-/** Icono de flecha direccional reutilizable para los controles de carrusel. */
+import arrowCircleLeft from '../../assets/images/flechas/4.png';
+import AssetImage from './AssetImage.astro';
+
+/** Flecha circular verde reutilizable para carruseles (`prev` normal, `next` rotada 180°). */
 interface Props {
 	direction: 'prev' | 'next';
 	class?: string;
 }
 
-const { direction, class: className = 'h-6 w-6' } = Astro.props;
+const { direction, class: className = 'h-full w-full' } = Astro.props;
 ---
 
-<svg class={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-	{
-		direction === 'prev' ? (
-			<path d="M10 4 2 12l8 8v-5h13V9H10V4Z" />
-		) : (
-			<path d="M14 4l8 8-8 8v-5H1V9h13V4Z" />
-		)
-	}
-</svg>
+<AssetImage
+	src={arrowCircleLeft}
+	alt=""
+	ariaHidden="true"
+	loading="eager"
+	class:list={[
+		'h-full w-full object-contain',
+		direction === 'next' ? 'rotate-180' : '',
+		className,
+	]}
+/>

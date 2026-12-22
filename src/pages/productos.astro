@@ -1,20 +1,35 @@
 ---
-import GlueTypesSection from '../components/sections/GlueTypesSection.astro';
+import fondoProductos from '../assets/images/vistaproductos/FONDO-PRODUCTOS-.png';
+import GlueTypesOverviewSection from '../components/sections/GlueTypesOverviewSection.astro';
 import LearnSection from '../components/sections/LearnSection.astro';
 import MilcarSection from '../components/sections/MilcarSection.astro';
 import NeedsSection from '../components/sections/NeedsSection.astro';
 import ProductsHero from '../components/sections/ProductsHero.astro';
+import AssetImage from '../components/ui/AssetImage.astro';
 import { navLinks, seo, socialLinks } from '../config/site';
 import { learnContent } from '../data/learn';
 import { milcarContent } from '../data/milcar';
-import { glueTypesContent, needsContent, productsHeroContent } from '../data/products';
+import { glueTypesOverviewContent, needsContent, productsHeroContent } from '../data/products';
 import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title={seo.products.title} description={seo.products.description}>
 	<ProductsHero content={productsHeroContent} />
-	<GlueTypesSection content={glueTypesContent} />
-	<NeedsSection content={needsContent} />
+
+	<div class="relative overflow-hidden bg-white">
+		<AssetImage
+			src={fondoProductos}
+			alt=""
+			ariaHidden="true"
+			loading="lazy"
+			class="pointer-events-none absolute inset-0 h-full w-full object-cover object-top"
+		/>
+		<div class="relative z-10">
+			<GlueTypesOverviewSection content={glueTypesOverviewContent} />
+			<NeedsSection content={needsContent} />
+		</div>
+	</div>
+
 	<LearnSection content={learnContent} />
 
 	<MilcarSection

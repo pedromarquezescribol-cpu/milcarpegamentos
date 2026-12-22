@@ -1,27 +1,84 @@
+import fixocolaBottle from '../assets/images/CarrouselInicio/1 FIXOCOLA.png';
+import bgSlide1 from '../assets/images/CarrouselInicio/1-FONDO.png';
+import pegacolaBottle from '../assets/images/CarrouselInicio/1-PEGACOLA.png';
+import siliconaBottle from '../assets/images/CarrouselInicio/1-SILICONA-LÍQUIDA.png';
+import bgSlide2 from '../assets/images/CarrouselInicio/2-FONDO.png';
+import handPegacola from '../assets/images/CarrouselInicio/2-MANO-PEGACOLA.png';
+import bgSlide3 from '../assets/images/CarrouselInicio/3-FONDO.png';
+import handFixocola from '../assets/images/CarrouselInicio/3-MANO-FIXOCOLA.png';
+import bgSlide4 from '../assets/images/CarrouselInicio/4-FONDO-.png';
+import handSilicona from '../assets/images/CarrouselInicio/4-MANO-SILICONA.png';
+import waveOrange from '../assets/images/CarrouselInicio/FRANJA-NARANJA-.png';
+import logoMilcarCreativa from '../assets/images/CarrouselInicio/MILCAR-CREATIVA.png';
+import logoMilcar from '../assets/images/CarrouselInicio/_MILCAR.png';
 import type { HeroSlide } from '../types/content';
 
 /**
- * Slides de la portada.
- *
- * Soporta 3 formatos sin tocar componentes:
- * 1) Imagen simple (`kind?: 'image'`): `{ src, mobileSrc?, alt }`
- * 2) Slide compuesto por capas (`kind: 'composed'`): fondo + centro + envases laterales + sello.
- * 3) Slide destacado (`kind: 'feature'`): envase a un lado + título y lista animada al otro.
- *
- * Las URLs actuales son placeholders temporales. Reemplazar `src` por las
- * imágenes finales (o rutas de `src/assets/images/hero/...`) cuando estén disponibles.
+ * Slides compuestos de la portada principal (`/`), replicando los 4 artes
+ * oficiales de marketing con capas animadas en CSS puro.
  */
 export const heroSlides: HeroSlide[] = [
 	{
-		src: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1920&h=1080&q=80',
-		alt: 'Pegamentos Milcar Creativa: Pegacola, Fixocola y Silicona Líquida',
+		kind: 'overview',
+		backgroundSrc: bgSlide1,
+		waveSrc: waveOrange,
+		cornerLogoSrc: logoMilcar,
+		fixocolaSrc: fixocolaBottle,
+		pegacolaSrc: pegacolaBottle,
+		siliconaSrc: siliconaBottle,
+		alt: 'Línea de pegamentos Milcar: Fixocola, Pegacola y Silicona Líquida',
 	},
 	{
-		src: 'https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=1920&h=1080&q=80',
-		alt: 'Proyectos creativos y manualidades escolares con Milcar Creativa',
+		kind: 'product-feature',
+		backgroundSrc: bgSlide2,
+		waveSrc: waveOrange,
+		cornerLogoSrc: logoMilcarCreativa,
+		handVisualSrc: handPegacola,
+		brandName: 'PEGACOLA',
+		registered: true,
+		brandSubtitle: 'Escolar - Manualidades',
+		brandColor: 'red',
+		subtitleColor: 'red',
+		idealHeading: 'IDEAL PARA',
+		idealLines: ['MATERIALES POROSOS', 'PAPEL - CARTULINA', 'CARTÓN'],
+		arrowVariant: 'striped',
+		alt: 'Pegacola Milcar Creativa ideal para papel, cartulina y cartón',
 	},
 	{
-		src: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1920&h=1080&q=80',
-		alt: 'Útiles escolares y materiales para manualidades',
+		kind: 'product-feature',
+		backgroundSrc: bgSlide3,
+		waveSrc: waveOrange,
+		cornerLogoSrc: logoMilcarCreativa,
+		handVisualSrc: handFixocola,
+		brandName: 'FIXOCOLA',
+		registered: true,
+		brandSubtitle: 'Escolar - Manualidades',
+		brandColor: 'orange',
+		subtitleColor: 'orange',
+		idealHeading: 'IDEAL PARA',
+		idealLines: ['CARTÓN - PLASTOFORMO', 'PAPEL - GOMA EVA'],
+		arrowVariant: 'loop',
+		alt: 'Fixocola Milcar Creativa ideal para cartón, plastoformo, papel y goma eva',
+	},
+	{
+		kind: 'product-feature',
+		backgroundSrc: bgSlide4,
+		waveSrc: waveOrange,
+		cornerLogoSrc: logoMilcar,
+		handVisualSrc: handSilicona,
+		brandName: 'SILICONA LÍQUIDA',
+		registered: false,
+		brandSubtitle: 'PARA SUPERFICIES EXIGENTES',
+		brandColor: 'orange',
+		subtitleColor: 'ink',
+		stackedTitle: true,
+		idealHeading: 'IDEAL PARA',
+		idealLines: [
+			'CARTÓN - PLÁSTICO - VIDRIO',
+			'CUERO - MADERA - TELA',
+			'PAPEL - GOMA EVA',
+		],
+		arrowVariant: 'dashed',
+		alt: 'Silicona Líquida Milcar para superficies exigentes',
 	},
 ];

@@ -58,10 +58,14 @@ trabajo** y las decisiones que no conviene revertir sin permiso.
 ```text
 src/
 ├── assets/images/           imágenes finales (PNG/JPG → WebP automático en build)
-│   ├── hero/                banners de portada y fondo de /productos
-│   ├── learn/               miniaturas verticales de "Aprende con Milcar"
-│   ├── logos/               logotipo definitivo de Milcar
-│   ├── mascota/             milcarcito-1.png (presentando) y milcarcito-2.png (señalando)
+│   ├── CarrouselInicio/     artes compuestos de los 4 slides de portada (`/`)
+│   ├── flechas/             flechas oficiales (`1.png`–`8.png`) usadas en carruseles y secciones
+│   ├── fondos/              textura `FONDO-PAPEL.png` para tarjetas principales
+│   ├── hero/                fondo de `/productos`
+│   ├── learn/               miniaturas verticales de "Aprende con Milcar" (o YouTube automático)
+│   ├── logos/               logotipo definitivo de Milcar (`milcar-logo-grande.png`)
+│   ├── mascota/             `milcarcito-1.png` (presentando) y `milcarcito-2.png` (señalando)
+│   ├── navbar/              logos oficiales del navbar (`PEGACOLA`, `FIXOCOLA`, `SILICONA-LÍQUIDA`)
 │   └── products/            fotos sin fondo de botellas, manos y tamaños
 ├── components/layout/
 │   ├── Navbar.astro         header naranja con marcas y botones cuadrados
@@ -72,8 +76,9 @@ src/
 │   ├── HistorySection.astro "Desde 2021" con mascota oficial Milcarcito
 │   ├── NeedsSection.astro   "Un pegamento para cada necesidad" (2 cols móvil, 3 cols desktop)
 │   ├── MilcarSection.astro  cierre institucional de Milcar
-│   ├── ProductsHero.astro   portada fija animada de /productos con sello Industria Nacional
-│   └── GlueTypesSection.astro "Tipos de Pegamentos" y sub-bloques opcionales
+│   ├── ProductsHero.astro   portada fija animada de /productos
+│   ├── GlueTypesOverviewSection.astro 3 fichas resumidas de tipos de pegamentos en /productos
+│   └── GlueCatalogCarousel.astro carrusel completo de /catalogo (Pegacola, Fixocola, Silicona Líquida)
 ├── components/ui/
 │   ├── ArrowIcon.astro      flecha reutilizable para carruseles
 │   ├── AssetImage.astro     optimiza a WebP (`src/assets/`) y soporta `mobileSrc` vía `<picture>`
@@ -95,8 +100,8 @@ src/
 ├── data/                    datos desacoplados (hero, learn, history, milcar, products)
 ├── layouts/Layout.astro     head, navbar, main, footer, noindex y modal de video
 ├── lib/                     utilidades puras (images.ts, navigation.ts, youtube.ts)
-├── pages/                   index.astro, productos.astro y 404.astro
-├── scripts/                 interactividad mínima (hero-carousel.ts, learn-carousel.ts, paint-intro.ts, video-modal.ts)
+├── pages/                   index.astro, productos.astro, catalogo.astro y 404.astro
+├── scripts/                 interactividad mínima (hero-carousel.ts, learn-carousel.ts, catalog-carousel.ts, paint-intro.ts, video-modal.ts)
 ├── styles/global.css        tokens de color/fuente y transiciones
 └── types/content.ts         contratos compartidos (incluye ImageSource y HeroSlide)
 public/                      favicon.ico, M.webp y .htaccess (Hostinger)
@@ -141,15 +146,14 @@ Todo se centraliza en `@theme` dentro de `src/styles/global.css`:
    - En Navbar: activo y hover en `bg-white text-brand-deep shadow-[3px_3px_0_0_rgba(0,0,0,0.2)]`,
      inactivo en `bg-brand-deep text-white shadow-[3px_3px_0_0_#ffffff]`.
    - En CTA (`VER MÁS`): `bg-brand-deep text-white shadow-[0_4px_0_0_#90D500]`.
-2. **Navbar:** fondo `bg-brand`, marcas `PEGACOLA®`, `FIXOCOLA®` y `SILICONA LÍQUIDA`
-   a la izquierda y botones cuadrados a la derecha.
+2. **Navbar:** fondo `bg-brand`, logos PNG oficiales (`PEGACOLA`, `FIXOCOLA`, `SILICONA-LÍQUIDA`) con halo blanco a la izquierda y botones cuadrados a la derecha.
 3. **Footer:** idéntico al de `webexample` (`bg-brand-deep`, texto legal centrado
    y bloque de contacto a la derecha en desktop). `body` usa `flex min-h-screen flex-col`
-   y `main` usa `flex-1` para mantenerlo abajo.
-4. **Portada:** `HeroCarousel.astro` ocupa el ancho completo con imágenes
-   (`src/data/hero.ts`, que ya traerán su propio diseño y curvatura), avanza
-   cada **5 s** (`heroCarousel.intervalMs`) y usa flechas circulares verdes
-   (`bg-brand-green`).
+   y `main` usa `flex flex-1 flex-col` para mantenerlo abajo.
+4. **Portada:** `HeroCarousel.astro` ocupa el ancho completo con 4 slides compuestos
+   (`src/data/hero.ts` + `src/assets/images/CarrouselInicio/`), animaciones en cola (~1 s
+   alternando orden), responsive con `cqw`/`clamp()`, avanza cada **5 s** (`heroCarousel.intervalMs`)
+   y usa la flecha circular oficial `flechas/4.png` (rotada 180° para siguiente).
 5. **Aprende con Milcar y modal de YouTube:** `LearnSection.astro` muestra el
    título con contorno, subtítulo y una franja `bg-brand-green` con 4 tarjetas
    verticales (`LearnVideoCard.astro`). Al pulsar una tarjeta, `VideoModal.astro`

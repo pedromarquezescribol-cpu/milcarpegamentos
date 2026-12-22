@@ -22,6 +22,7 @@ export const SITE = {
 	routes: {
 		home: '/',
 		products: '/productos',
+		catalog: '/catalogo',
 	},
 } as const;
 
@@ -33,6 +34,7 @@ export const heroCarousel = {
 export const navLinks: NavLink[] = [
 	{ href: SITE.routes.home, label: 'INICIO' },
 	{ href: SITE.routes.products, label: 'PRODUCTOS' },
+	{ href: SITE.routes.catalog, label: 'CATÁLOGO' },
 ];
 
 export const socialLinks: SocialLink[] = [
@@ -42,7 +44,7 @@ export const socialLinks: SocialLink[] = [
 	{ platform: 'tiktok', label: 'TikTok', href: 'https://www.tiktok.com/@milcar.srl' },
 ];
 
-export const seo: Record<'default' | 'home' | 'products', SeoMeta> = {
+export const seo: Record<'default' | 'home' | 'products' | 'catalog', SeoMeta> = {
 	default: {
 		title: SITE.browserTitle,
 		description:
@@ -55,6 +57,10 @@ export const seo: Record<'default' | 'home' | 'products', SeoMeta> = {
 	},
 	products: {
 		title: `Productos | ${SITE.browserTitle}`,
-		description: 'Catálogo de pegamentos Milcar Creativa: Pegacola, Fixocola y Silicona Líquida.',
+		description: 'Líneas de pegamentos Milcar Creativa: Pegacola, Fixocola y Silicona Líquida.',
+	},
+	catalog: {
+		title: `Catálogo | ${SITE.browserTitle}`,
+		description: 'Catálogo detallado de Pegacola, Fixocola y Silicona Líquida: características, presentaciones y usos.',
 	},
 };

@@ -14,7 +14,7 @@ const trackVideos =
 	content.videos.length <= 4 ? [...content.videos, ...content.videos] : content.videos;
 ---
 
-<section aria-labelledby="learn-heading" class="relative overflow-hidden bg-white">
+<section aria-labelledby="learn-heading" class="relative overflow-hidden bg-transparent">
 	<!-- Encabezado sobre fondo blanco -->
 	<div class="relative mx-auto max-w-6xl px-4 pb-5 pt-6 text-center sm:px-6 sm:pb-8 sm:pt-10 lg:px-8">
 		<SectionTitle id="learn-heading" size="lg">
@@ -50,18 +50,18 @@ const trackVideos =
 				type="button"
 				data-learn-prev
 				aria-label="Video anterior"
-				class="absolute left-1 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-brand-green text-white shadow-lg ring-2 ring-white transition hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-white sm:-left-1 sm:h-11 sm:w-11"
+				class="absolute left-1 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full shadow-lg ring-2 ring-white transition hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-white sm:-left-1 sm:h-11 sm:w-11"
 			>
-				<ArrowIcon direction="prev" class="h-4 w-4 sm:h-5 sm:w-5" />
+				<ArrowIcon direction="prev" />
 			</button>
 
 			<button
 				type="button"
 				data-learn-next
 				aria-label="Siguiente video"
-				class="absolute right-1 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-brand-green text-white shadow-lg ring-2 ring-white transition hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-white sm:-right-1 sm:h-11 sm:w-11"
+				class="absolute right-1 top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full shadow-lg ring-2 ring-white transition hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-white sm:-right-1 sm:h-11 sm:w-11"
 			>
-				<ArrowIcon direction="next" class="h-4 w-4 sm:h-5 sm:w-5" />
+				<ArrowIcon direction="next" />
 			</button>
 		</div>
 	</div>

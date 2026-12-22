@@ -38,30 +38,36 @@ export interface HeroImageSlide {
 	alt: string;
 }
 
-export interface HeroComposedSlide {
-	kind: 'composed';
+export interface HeroOverviewSlide {
+	kind: 'overview';
 	backgroundSrc: ImageSource;
-	mobileBackgroundSrc?: ImageSource | null;
-	centerSrc?: ImageSource | null;
-	leftVisualSrc?: ImageSource | null;
-	rightVisualSrc?: ImageSource | null;
-	sealSrc?: ImageSource | null;
-	badgeText?: string;
+	waveSrc: ImageSource;
+	cornerLogoSrc: ImageSource;
+	fixocolaSrc: ImageSource;
+	pegacolaSrc: ImageSource;
+	siliconaSrc: ImageSource;
 	alt: string;
 }
 
-export interface HeroFeatureSlide {
-	kind: 'feature';
-	backgroundSrc?: ImageSource | null;
-	mobileBackgroundSrc?: ImageSource | null;
-	visualSrc: ImageSource;
-	visualSide?: 'left' | 'right';
-	title: string;
-	items: string[];
+export interface HeroProductFeatureSlide {
+	kind: 'product-feature';
+	backgroundSrc: ImageSource;
+	waveSrc: ImageSource;
+	cornerLogoSrc: ImageSource;
+	handVisualSrc: ImageSource;
+	brandName: string;
+	registered?: boolean;
+	brandSubtitle: string;
+	brandColor: 'red' | 'orange';
+	subtitleColor?: 'red' | 'orange' | 'ink';
+	stackedTitle?: boolean;
+	idealHeading: string;
+	idealLines: string[];
+	arrowVariant: 'striped' | 'loop' | 'dashed';
 	alt: string;
 }
 
-export type HeroSlide = HeroImageSlide | HeroComposedSlide | HeroFeatureSlide;
+export type HeroSlide = HeroImageSlide | HeroOverviewSlide | HeroProductFeatureSlide;
 
 /* --- Aprende con Milcar --- */
 
@@ -105,6 +111,10 @@ export interface GlueProduct {
 	href: string;
 	/** Imagen local optimizada (`ImageMetadata`), URL o `null` mientras se use el placeholder SVG. */
 	imageSrc: ImageSource | null;
+	/** Imagen de contorno naranja (`BORDE-*.png`) superpuesta al envase. */
+	borderSrc?: ImageSource | null;
+	/** Logotipo de la línea mostrado al hacer hover sobre el envase. */
+	logoSrc?: ImageSource | null;
 	alt: string;
 }
 
@@ -164,6 +174,7 @@ export interface GlueSizesBlock {
 	title: string;
 	subtitle: string;
 	showMascot?: boolean;
+	mascotSrc?: ImageSource | null;
 	items: GlueSizeOption[];
 }
 
@@ -178,6 +189,8 @@ export interface GlueIdealForBlock {
 export interface GlueTypeItem {
 	id: string;
 	brandName: string;
+	/** Logotipo oficial (`src/assets/images/navbar/*.png`) montado sobre el borde superior. */
+	logoSrc?: ImageSource | null;
 	registered?: boolean;
 	subtitle: string;
 	brandColor: 'red' | 'orange';
@@ -190,6 +203,8 @@ export interface GlueTypeItem {
 	placeholderShape: BottleShape;
 	whatIs: string;
 	features: string[];
+	/** Fondo decorativo opcional detrás del bloque completo del producto. */
+	sectionBackgroundSrc?: ImageSource | null;
 	/** Sub-bloque opcional de presentaciones/tamaños debajo de la ficha. */
 	sizes?: GlueSizesBlock;
 	/** Sub-bloque opcional de aplicación ("IDEAL PARA...") debajo de los tamaños. */

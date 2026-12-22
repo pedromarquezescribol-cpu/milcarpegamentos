@@ -1,0 +1,40 @@
+---
+import arrowOrangeDashed from '../../assets/images/flechas/6.png';
+import type { GlueTypesContent } from '../../types/content';
+import AssetImage from '../ui/AssetImage.astro';
+import GlueTypeCard from '../ui/GlueTypeCard.astro';
+import SectionTitle from '../ui/SectionTitle.astro';
+
+interface Props {
+	content: GlueTypesContent;
+}
+
+const { content } = Astro.props;
+---
+
+<section aria-labelledby="glue-types-overview-heading" class="bg-transparent py-8 sm:py-14 lg:py-16">
+	<div class="mx-auto max-w-6xl px-4 sm:px-8 lg:px-10">
+		<!-- Encabezado principal -->
+		<div class="mb-12 flex items-center justify-center gap-3 sm:mb-16">
+			<SectionTitle id="glue-types-overview-heading" size="lg">
+				{content.title}
+			</SectionTitle>
+			<AssetImage
+				src={arrowOrangeDashed}
+				alt=""
+				ariaHidden="true"
+				loading="lazy"
+				class="hidden h-9 w-auto shrink-0 object-contain sm:block"
+			/>
+		</div>
+
+		<!-- Las 3 fichas resumidas de tipos de pegamentos -->
+		<div class="space-y-16 sm:space-y-24 lg:space-y-28">
+			{
+				content.items.map((item) => (
+					<GlueTypeCard item={item} whatIsHeading={content.whatIsHeading} />
+				))
+			}
+		</div>
+	</div>
+</section>

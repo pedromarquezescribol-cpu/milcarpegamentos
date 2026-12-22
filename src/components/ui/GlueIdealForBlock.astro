@@ -1,9 +1,10 @@
 ---
+import fondoPapel from '../../assets/images/fondos/FONDO-PAPEL.png';
 import type { GlueIdealForBlock } from '../../types/content';
 import AssetImage from './AssetImage.astro';
 import SectionTitle from './SectionTitle.astro';
 
-/** Bloque de superficies recomendadas ("IDEAL PARA...") con foto de aplicación. */
+/** Bloque de superficies recomendadas ("IDEAL PARA...") con foto de aplicación a lo ancho completo. */
 interface Props {
 	idealFor: GlueIdealForBlock;
 }
@@ -11,33 +12,48 @@ interface Props {
 const { idealFor } = Astro.props;
 ---
 
-<div class="border-t-2 border-brand-deep bg-neutral-50/80 px-4 pt-6 sm:px-8 sm:pt-10">
-	<div class="grid grid-cols-1 items-center gap-5 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-8">
-		<div class="text-center lg:text-left">
-			<SectionTitle size="lg" class="lg:text-left">
+<div class="relative w-full border-b-4 border-t-2 border-b-brand-green border-t-brand-deep bg-white">
+	<!-- Fondo de papel en todo el ancho -->
+	<div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+		<AssetImage
+			src={fondoPapel}
+			alt=""
+			ariaHidden="true"
+			loading="lazy"
+			class="h-full w-full object-cover"
+		/>
+	</div>
+
+	<!-- Título IDEAL PARA montado sobre la línea naranja + líneas debajo -->
+	<div class="relative z-20 mx-auto max-w-6xl px-4 pt-2 sm:px-8 lg:px-10">
+		<div class="-mt-6 flex flex-col items-center text-center sm:-mt-8 lg:absolute lg:left-10 lg:top-0 lg:-mt-8">
+			<SectionTitle size="xl" class="leading-none">
 				{idealFor.heading}
 			</SectionTitle>
-			<div class="mt-2 space-y-0.5">
+			<div class="mt-1 space-y-0.5">
 				{
 					idealFor.lines.map((line) => (
-						<p class="font-display text-sm font-black uppercase leading-snug tracking-tight text-heading sm:text-xl">
+						<p class="font-display text-sm font-black uppercase leading-tight tracking-tight text-heading [text-shadow:-2px_-2px_0_#fff,2px_-2px_0_#fff,-2px_2px_0_#fff,2px_2px_0_#fff] sm:text-xl lg:text-2xl">
 							{line}
 						</p>
 					))
 				}
 			</div>
 		</div>
+	</div>
 
-		<div class="flex justify-center lg:justify-end">
-			{
-				idealFor.imageSrc ? (
-					<AssetImage
-						src={idealFor.imageSrc}
-						alt={idealFor.alt}
-						loading="lazy"
-						class="max-h-52 w-auto object-contain sm:max-h-64"
-					/>
-				) : (
+	<!-- Imagen de manos aplicando pegamento a lo ancho completo (100% viewport) para evitar cortes laterales -->
+	<div class="relative z-10 mt-2 w-full lg:mt-0">
+		{
+			idealFor.imageSrc ? (
+				<AssetImage
+					src={idealFor.imageSrc}
+					alt={idealFor.alt}
+					loading="lazy"
+					class="block h-auto w-full object-contain lg:-mt-12 xl:-mt-16"
+				/>
+			) : (
+				<div class="mx-auto flex max-w-6xl justify-center px-4 sm:px-8 lg:justify-end lg:px-10">
 					<svg
 						class="h-36 w-full max-w-md sm:h-56"
 						viewBox="0 0 420 220"
@@ -75,8 +91,8 @@ const { idealFor } = Astro.props;
 							PEGACOLA
 						</text>
 					</svg>
-				)
-			}
-		</div>
+				</div>
+			)
+		}
 	</div>
 </div>

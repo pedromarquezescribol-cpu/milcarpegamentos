@@ -1,0 +1,10 @@
+---
+import GlueCatalogCarousel from '../components/sections/GlueCatalogCarousel.astro';
+import { seo } from '../config/site';
+import { glueTypesContent } from '../data/products';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title={seo.catalog.title} description={seo.catalog.description}>
+	<GlueCatalogCarousel content={glueTypesContent} />
+</Layout>

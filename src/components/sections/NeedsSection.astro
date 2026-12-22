@@ -1,4 +1,5 @@
 ---
+import arrowGreenDashed from '../../assets/images/flechas/1.png';
 import fondoPapel from '../../assets/images/fondos/FONDO-PAPEL.png';
 import type { NeedsContent } from '../../types/content';
 import AssetImage from '../ui/AssetImage.astro';
@@ -12,7 +13,7 @@ interface Props {
 const { content } = Astro.props;
 ---
 
-<section aria-labelledby="needs-heading" class="bg-white pb-12 pt-8 sm:pb-20 sm:pt-12">
+<section aria-labelledby="needs-heading" class="bg-transparent pb-12 pt-8 sm:pb-20 sm:pt-12">
 	<div class="mx-auto max-w-5xl px-5 sm:px-8 lg:px-10">
 		<div
 			class="relative border-2 border-brand-deep bg-white px-4 pb-7 pt-7 shadow-[-8px_8px_0_0_var(--color-brand-green)] sm:px-8 sm:pb-12 sm:pt-10 sm:shadow-[-14px_14px_0_0_var(--color-brand-green)] lg:px-12"
@@ -36,26 +37,13 @@ const { content } = Astro.props;
 			</div>
 
 			<!-- Flecha verde decorativa apuntando a Silicona Líquida -->
-			<svg
-				class="pointer-events-none absolute right-14 top-12 z-10 hidden h-12 w-12 text-brand-green sm:block lg:right-20 lg:top-14"
-				viewBox="0 0 60 60"
-				fill="none"
-				aria-hidden="true"
-			>
-				<path
-					d="M42 8c2 16-6 30-24 40"
-					stroke="currentColor"
-					stroke-width="3"
-					stroke-linecap="round"
-				/>
-				<path
-					d="M18 36l-2 12 12-2"
-					stroke="currentColor"
-					stroke-width="3"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-				/>
-			</svg>
+			<AssetImage
+				src={arrowGreenDashed}
+				alt=""
+				ariaHidden="true"
+				loading="lazy"
+				class="pointer-events-none absolute right-12 top-12 z-10 hidden h-10 w-auto object-contain sm:block lg:right-16 lg:top-14 lg:h-12"
+			/>
 
 			<!-- Grilla de los 3 pegamentos: 2 columnas compactas en móvil, 3 en desktop -->
 			<div class="relative z-10 grid grid-cols-2 items-end gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-6 lg:gap-8">

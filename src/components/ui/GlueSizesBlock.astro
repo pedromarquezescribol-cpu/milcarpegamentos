@@ -1,4 +1,5 @@
 ---
+import arrowGreenLoop from '../../assets/images/flechas/3.png';
 import type { BottleShape, GlueSizesBlock } from '../../types/content';
 import AssetImage from './AssetImage.astro';
 import BottlePlaceholder from './BottlePlaceholder.astro';
@@ -19,26 +20,13 @@ const { sizes, placeholderShape } = Astro.props;
 			<h4 class="font-display text-xl font-black uppercase leading-none tracking-tight text-heading sm:text-4xl">
 				{sizes.title}
 			</h4>
-			<svg
-				class="hidden h-8 w-8 shrink-0 text-brand-green sm:block"
-				viewBox="0 0 40 40"
-				fill="none"
-				aria-hidden="true"
-			>
-				<path
-					d="M6 12c12 0 20 8 24 20"
-					stroke="currentColor"
-					stroke-width="3"
-					stroke-linecap="round"
-				/>
-				<path
-					d="M22 26l8 7 4-9"
-					stroke="currentColor"
-					stroke-width="3"
-					stroke-linecap="round"
-					stroke-linejoin="round"
-				/>
-			</svg>
+			<AssetImage
+				src={arrowGreenLoop}
+				alt=""
+				ariaHidden="true"
+				loading="lazy"
+				class="hidden h-8 w-auto shrink-0 object-contain sm:block"
+			/>
 		</div>
 		<p class="font-sans text-xs font-extrabold text-ink [text-shadow:0_0_10px_rgba(255,255,255,0.95),0_0_4px_rgba(255,255,255,0.95)] sm:text-base">
 			{sizes.subtitle}
@@ -73,8 +61,17 @@ const { sizes, placeholderShape } = Astro.props;
 
 		{
 			sizes.showMascot && (
-				<div class="w-44 shrink-0 sm:w-60 lg:w-72">
-					<Mascot variant="presenting" />
+				<div class="w-44 shrink-0 sm:w-52 lg:w-60">
+					{sizes.mascotSrc ? (
+						<AssetImage
+							src={sizes.mascotSrc}
+							alt="Mascota Milcarcito"
+							loading="lazy"
+							class="h-auto w-full object-contain drop-shadow-[0_10px_16px_rgba(0,0,0,0.14)]"
+						/>
+					) : (
+						<Mascot variant="presenting" />
+					)}
 				</div>
 			)
 		}

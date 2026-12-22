@@ -1,4 +1,8 @@
 ---
+import waveOrange from '../../assets/images/CarrouselInicio/FRANJA-NARANJA-.png';
+import arrowGreenDashed from '../../assets/images/flechas/1.png';
+import arrowOrangeStriped from '../../assets/images/flechas/2.png';
+import arrowOrangeLoop from '../../assets/images/flechas/8.png';
 import type { ProductsHeroContent } from '../../types/content';
 import AssetImage from '../ui/AssetImage.astro';
 import BottlePlaceholder from '../ui/BottlePlaceholder.astro';
@@ -13,10 +17,10 @@ const { leftVisual, rightVisual } = content;
 ---
 
 <section
-	class="relative overflow-hidden bg-neutral-50"
+	class="relative overflow-hidden bg-white [container-type:inline-size]"
 	aria-labelledby="productos-hero-title"
 >
-	<!-- Fondo fijo (imagen definitiva optimizada o fondo claro provisional) -->
+	<!-- Fondo fijo de papel -->
 	{
 		content.backgroundSrc && (
 			<AssetImage
@@ -32,109 +36,133 @@ const { leftVisual, rightVisual } = content;
 		)
 	}
 
-	<!-- Sello Industria Nacional visible arriba a la izquierda también en móvil -->
-	<div
-		class="enter-center pointer-events-none absolute left-3 top-3 z-20 flex items-center gap-1.5 rounded-full border-2 border-brand-deep bg-white/95 px-2.5 py-1 shadow-[0_3px_10px_rgba(0,0,0,0.14)] sm:left-6 sm:top-5 sm:px-3.5 sm:py-1.5"
-		aria-label="Industria Nacional"
-	>
-		<span class="h-2.5 w-2.5 rounded-full bg-brand-green sm:h-3 sm:w-3" aria-hidden="true"></span>
-		<span class="font-display text-[10px] font-black uppercase tracking-wider text-brand-deep sm:text-xs">
-			Industria Nacional
-		</span>
+	<!-- Franja naranja/amarilla inferior -->
+	<div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 w-full">
+		<AssetImage
+			src={waveOrange}
+			alt=""
+			ariaHidden="true"
+			loading="eager"
+			class="h-[68px] w-full object-cover object-top sm:h-[clamp(100px,12cqw,200px)]"
+		/>
 	</div>
 
-	<div
-		class="relative z-10 mx-auto grid min-h-[360px] max-w-6xl grid-cols-1 items-center gap-6 px-4 pb-0 pt-14 sm:min-h-[440px] sm:px-6 sm:pt-16 md:grid-cols-[180px_minmax(0,1fr)_180px] lg:min-h-[500px] lg:grid-cols-[220px_minmax(0,1fr)_220px] lg:px-8"
-	>
-		<!-- Elemento izquierdo: entra desde la izquierda y apoya al ras del borde inferior -->
-		<div class="enter-from-left hidden justify-center self-end md:flex">
-			<div class="w-36 drop-shadow-[0_14px_20px_rgba(0,0,0,0.16)] lg:w-44">
-				{
-					leftVisual.src ? (
-						<AssetImage
-							src={leftVisual.src}
-							alt={leftVisual.alt}
-							loading="eager"
-							class="block h-auto w-full object-contain"
-						/>
-					) : (
-						<BottlePlaceholder shape={leftVisual.placeholderShape} />
-					)
-				}
-			</div>
-		</div>
+	<!-- Mano izquierda (Pegacola) entrando desde el borde izquierdo -->
+	<div class="enter-from-left pointer-events-none absolute bottom-[52px] -left-[6cqw] z-20 w-[48cqw] max-w-[185px] sm:bottom-auto sm:left-0 sm:top-[14%] sm:w-[25cqw] sm:max-w-[440px]">
+		{
+			leftVisual.src ? (
+				<AssetImage
+					src={leftVisual.src}
+					alt={leftVisual.alt}
+					loading="eager"
+					class="block h-auto w-full object-contain object-left drop-shadow-[0_14px_20px_rgba(0,0,0,0.18)]"
+				/>
+			) : (
+				<BottlePlaceholder shape={leftVisual.placeholderShape} />
+			)
+		}
+	</div>
 
-		<!-- Bloque central: título + botones verdes en 2 columnas compactas en móvil -->
-		<div class="enter-center mx-auto flex w-full max-w-xl flex-col items-center pb-10 text-center sm:pb-14">
+	<!-- Mano derecha (Silicona Líquida) entrando desde la derecha y apoyada abajo -->
+	<div class="enter-from-right pointer-events-none absolute bottom-0 right-0 z-20 w-[40cqw] max-w-[160px] sm:w-[22cqw] sm:max-w-[390px]">
+		{
+			rightVisual.src ? (
+				<AssetImage
+					src={rightVisual.src}
+					alt={rightVisual.alt}
+					loading="eager"
+					class="block h-auto w-full object-contain object-right-bottom drop-shadow-[0_14px_20px_rgba(0,0,0,0.18)]"
+				/>
+			) : (
+				<BottlePlaceholder shape={rightVisual.placeholderShape} />
+			)
+		}
+	</div>
+
+	<!-- Flechas decorativas alrededor del bloque central -->
+	<AssetImage
+		src={arrowGreenDashed}
+		alt=""
+		ariaHidden="true"
+		loading="eager"
+		class="pointer-events-none absolute left-[22%] top-[16%] z-20 hidden h-[3.2cqw] w-auto min-h-8 max-h-14 object-contain sm:block"
+	/>
+
+	<AssetImage
+		src={arrowOrangeLoop}
+		alt=""
+		ariaHidden="true"
+		loading="eager"
+		class="pointer-events-none absolute bottom-[18%] left-[14%] z-20 hidden h-[3.5cqw] w-auto min-h-9 max-h-16 rotate-[20deg] object-contain sm:block"
+	/>
+
+	<AssetImage
+		src={arrowOrangeStriped}
+		alt=""
+		ariaHidden="true"
+		loading="eager"
+		class="pointer-events-none absolute right-[23%] top-[44%] z-20 hidden h-[3.2cqw] w-auto min-h-8 max-h-14 rotate-[110deg] object-contain sm:block"
+	/>
+
+	<!-- Bloque central: título + botones caen desde arriba -->
+	<div
+		class="relative z-30 mx-auto flex min-h-[410px] max-w-4xl flex-col items-center justify-start px-4 pb-44 pt-6 text-center sm:min-h-[450px] sm:justify-center sm:px-32 sm:pb-[8cqw] sm:pt-[4cqw] lg:min-h-[540px]"
+	>
+		<div class="title-drop">
 			<SectionTitle id="productos-hero-title" size="xl" class="max-w-[12ch] leading-[0.95]">
 				{content.title}
 			</SectionTitle>
+		</div>
 
-			<!-- Botones cuadrados verdes con sombra inferior naranja y caída escalonada -->
-			<ul class="mt-6 grid w-full max-w-md grid-cols-2 gap-2.5 sm:mt-9 sm:gap-x-6 sm:gap-y-5">
-				{
-					content.categories.map((category, index) => (
-						<li
-							class:list={[
-								'category-drop',
-								index === 0 ? 'col-span-2 mx-auto w-44 sm:w-56' : 'w-full',
-							]}
-							style={`--drop-delay: ${220 + index * 110}ms;`}
+		<!-- Botones cuadrados verdes con sombra inferior naranja y caída escalonada -->
+		<ul class="mt-4 grid w-full max-w-[270px] grid-cols-2 gap-2.5 sm:mt-8 sm:max-w-lg sm:gap-x-8 sm:gap-y-5">
+			{
+				content.categories.map((category, index) => (
+					<li
+						class:list={[
+							'category-drop',
+							index === 0 ? 'col-span-2 mx-auto w-36 sm:w-52' : 'w-full',
+						]}
+						style={`--drop-delay: ${450 + index * 230}ms;`}
+					>
+						<a
+							href={category.href}
+							class="flex h-full min-h-10 items-center justify-center rounded-[3px] bg-brand-green px-2.5 py-1.5 text-center font-sans text-[11px] font-extrabold uppercase leading-tight tracking-wider text-white shadow-[0_4px_0_0_var(--color-brand-deep)] transition duration-200 hover:-translate-y-0.5 hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-deep sm:min-h-12 sm:px-6 sm:py-2.5 sm:text-base"
 						>
-							<a
-								href={category.href}
-								class="flex h-full min-h-11 items-center justify-center rounded-[3px] bg-brand-green px-3 py-2 text-center font-sans text-xs font-extrabold uppercase leading-tight tracking-wider text-white shadow-[0_4px_0_0_var(--color-brand-deep)] transition duration-200 hover:-translate-y-0.5 hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-deep sm:min-h-12 sm:px-6 sm:py-2.5 sm:text-base"
-							>
-								{category.label}
-							</a>
-						</li>
-					))
-				}
-			</ul>
-		</div>
-
-		<!-- Elemento derecho: entra desde la derecha y apoya al ras del borde inferior -->
-		<div class="enter-from-right hidden justify-center self-end md:flex">
-			<div class="w-36 drop-shadow-[0_14px_20px_rgba(0,0,0,0.16)] lg:w-44">
-				{
-					rightVisual.src ? (
-						<AssetImage
-							src={rightVisual.src}
-							alt={rightVisual.alt}
-							loading="eager"
-							class="block h-auto w-full object-contain"
-						/>
-					) : (
-						<BottlePlaceholder shape={rightVisual.placeholderShape} />
-					)
-				}
-			</div>
-		</div>
+							{category.label}
+						</a>
+					</li>
+				))
+			}
+		</ul>
 	</div>
 </section>
 
 <style>
 	@media (prefers-reduced-motion: no-preference) {
-		.enter-from-left {
-			animation: slide-in-left 1100ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
-		}
-
-		.enter-from-right {
-			animation: slide-in-right 1100ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
-		}
-
-		.enter-center {
-			animation: fade-scale-in 950ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+		/* 1.º Título y botones caen desde arriba */
+		.title-drop {
+			animation: drop-down 1300ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
 		}
 
 		.category-drop {
-			animation: category-drop 650ms cubic-bezier(0.22, 1, 0.36, 1) var(--drop-delay, 220ms) both;
+			animation: drop-down 1200ms cubic-bezier(0.22, 1, 0.36, 1) var(--drop-delay, 450ms) both;
+		}
+
+		/* 2.º Mano izquierda entra después */
+		.enter-from-left {
+			animation: slide-in-left 1500ms cubic-bezier(0.22, 1, 0.36, 1) 1350ms both;
+		}
+
+		/* 3.º Mano derecha entra al final */
+		.enter-from-right {
+			animation: slide-in-right 1500ms cubic-bezier(0.22, 1, 0.36, 1) 2100ms both;
 		}
 
 		@keyframes slide-in-left {
 			from {
 				opacity: 0;
-				transform: translateX(-96px);
+				transform: translateX(-80px);
 			}
 			to {
 				opacity: 1;
@@ -145,7 +173,7 @@ const { leftVisual, rightVisual } = content;
 		@keyframes slide-in-right {
 			from {
 				opacity: 0;
-				transform: translateX(96px);
+				transform: translateX(80px);
 			}
 			to {
 				opacity: 1;
@@ -153,21 +181,10 @@ const { leftVisual, rightVisual } = content;
 			}
 		}
 
-		@keyframes fade-scale-in {
+		@keyframes drop-down {
 			from {
 				opacity: 0;
-				transform: translateY(20px) scale(0.94);
-			}
-			to {
-				opacity: 1;
-				transform: translateY(0) scale(1);
-			}
-		}
-
-		@keyframes category-drop {
-			from {
-				opacity: 0;
-				transform: translateY(-22px) scale(0.96);
+				transform: translateY(-34px) scale(0.96);
 			}
 			to {
 				opacity: 1;

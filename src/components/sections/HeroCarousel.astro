@@ -1,4 +1,8 @@
 ---
+import arrowGreenDashed from '../../assets/images/flechas/1.png';
+import arrowOrangeStriped from '../../assets/images/flechas/2.png';
+import arrowGreenLoop from '../../assets/images/flechas/3.png';
+import arrowGreenStriped from '../../assets/images/flechas/5.png';
 import type { HeroSlide } from '../../types/content';
 import ArrowIcon from '../ui/ArrowIcon.astro';
 import AssetImage from '../ui/AssetImage.astro';
@@ -15,133 +19,280 @@ const { slides, ctaHref, ctaLabel = 'VER MÁS', intervalMs = 5000 } = Astro.prop
 ---
 
 <section
-	class="relative overflow-hidden bg-brand-soft"
+	class="relative overflow-hidden bg-white"
 	data-hero-carousel
 	data-hero-interval={intervalMs}
 	aria-label="Portada de Milcar Creativa"
 	aria-roledescription="carrusel"
 >
-	<div class="relative h-[58svh] min-h-[360px] w-full sm:h-[calc(100svh-70px)] sm:min-h-[480px] sm:max-h-[820px]">
+	<div
+		class="hero-stage relative h-[48svh] min-h-[340px] max-h-[395px] w-full [container-type:inline-size] sm:h-[calc(100svh-70px)] sm:min-h-[520px] sm:max-h-[980px]"
+	>
 		{
 			slides.map((slide, index) => (
 				<div
 					data-hero-slide
 					data-active={index === 0 ? 'true' : 'false'}
+					data-order={index % 2 === 0 ? 'text-first' : 'hand-first'}
 					aria-hidden={index === 0 ? undefined : 'true'}
 					class:list={[
-						'absolute inset-0 h-full w-full transition-opacity duration-700 ease-in-out',
+						'absolute inset-0 h-full w-full overflow-hidden transition-opacity duration-700 ease-in-out',
 						index === 0 ? 'z-10 opacity-100' : 'z-0 opacity-0 pointer-events-none',
 					]}
 				>
-					{slide.kind === 'composed' ? (
-						<div class="relative flex h-full w-full items-center justify-center overflow-hidden">
+					{slide.kind === 'overview' ? (
+						<div class="relative h-full w-full overflow-hidden">
+							<!-- Fondo papel -->
 							<AssetImage
 								src={slide.backgroundSrc}
-								mobileSrc={slide.mobileBackgroundSrc}
 								alt={slide.alt}
 								width={1920}
 								height={1080}
 								loading={index === 0 ? 'eager' : 'lazy'}
 								fetchpriority={index === 0 ? 'high' : undefined}
-								class="h-full w-full object-cover"
+								class="pointer-events-none absolute inset-0 h-full w-full object-cover"
 							/>
 
-							{slide.leftVisualSrc && (
-								<div class="hero-layer-left pointer-events-none absolute bottom-0 left-3 z-10 w-24 sm:left-10 sm:w-44 lg:w-56">
-									<AssetImage
-										src={slide.leftVisualSrc}
-										alt=""
-										ariaHidden="true"
-										loading={index === 0 ? 'eager' : 'lazy'}
-										class="h-auto w-full object-contain drop-shadow-[0_14px_20px_rgba(0,0,0,0.22)]"
-									/>
-								</div>
-							)}
-
-							{slide.centerSrc && (
-								<div class="hero-layer-center pointer-events-none absolute inset-x-0 top-1/2 z-10 mx-auto w-[72%] max-w-xl -translate-y-1/2">
-									<AssetImage
-										src={slide.centerSrc}
-										alt=""
-										ariaHidden="true"
-										loading={index === 0 ? 'eager' : 'lazy'}
-										class="h-auto w-full object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.18)]"
-									/>
-								</div>
-							)}
-
-							{slide.rightVisualSrc && (
-								<div class="hero-layer-right pointer-events-none absolute bottom-0 right-3 z-10 w-24 sm:right-10 sm:w-44 lg:w-56">
-									<AssetImage
-										src={slide.rightVisualSrc}
-										alt=""
-										ariaHidden="true"
-										loading={index === 0 ? 'eager' : 'lazy'}
-										class="h-auto w-full object-contain drop-shadow-[0_14px_20px_rgba(0,0,0,0.22)]"
-									/>
-								</div>
-							)}
-
-							{slide.sealSrc && (
-								<div class="hero-layer-center pointer-events-none absolute left-3 top-3 z-20 w-16 sm:left-6 sm:top-6 sm:w-24">
-									<AssetImage
-										src={slide.sealSrc}
-										alt=""
-										ariaHidden="true"
-										loading={index === 0 ? 'eager' : 'lazy'}
-										class="h-auto w-full object-contain"
-									/>
-								</div>
-							)}
-						</div>
-					) : slide.kind === 'feature' ? (
-						<div class="relative flex h-full w-full items-center justify-center overflow-hidden bg-brand-soft">
-							{slide.backgroundSrc && (
+							<!-- Logo esquina superior izquierda -->
+							<div class="hero-layer-corner pointer-events-none absolute left-0 top-0 z-20 w-[46cqw] max-w-[205px] sm:w-[29cqw] sm:max-w-[540px]">
 								<AssetImage
-									src={slide.backgroundSrc}
-									mobileSrc={slide.mobileBackgroundSrc}
+									src={slide.cornerLogoSrc}
 									alt=""
 									ariaHidden="true"
-									width={1920}
-									height={1080}
 									loading={index === 0 ? 'eager' : 'lazy'}
-									class="pointer-events-none absolute inset-0 h-full w-full object-cover"
+									class="h-auto w-full object-contain object-left-top"
 								/>
-							)}
+							</div>
 
-							<div class="relative z-10 mx-auto grid w-full max-w-5xl grid-cols-1 items-center gap-4 px-10 pb-14 pt-6 sm:grid-cols-2 sm:gap-8 sm:px-14 sm:pb-16">
-								<div
-									class:list={[
-										'flex justify-center',
-										slide.visualSide === 'right' ? 'sm:order-2 hero-layer-right' : 'hero-layer-left',
-									]}
-								>
-									<div class="w-32 sm:w-56 lg:w-64">
+							<!-- Franja naranja/amarilla inferior -->
+							<div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 w-full">
+								<AssetImage
+									src={slide.waveSrc}
+									alt=""
+									ariaHidden="true"
+									loading={index === 0 ? 'eager' : 'lazy'}
+									class="h-[88px] w-full object-cover object-top sm:h-[clamp(145px,17cqw,310px)]"
+								/>
+							</div>
+
+							<!-- Botella Fixocola arriba a la derecha -->
+							<div class="hero-layer-top pointer-events-none absolute right-[5%] top-[3%] z-20 w-[24cqw] min-w-[82px] max-w-[125px] sm:right-[15%] sm:top-[2%] sm:w-[13.5cqw] sm:max-w-[260px]">
+								<AssetImage
+									src={slide.fixocolaSrc}
+									alt="Fixocola Milcar"
+									loading={index === 0 ? 'eager' : 'lazy'}
+									class="h-auto w-full object-contain drop-shadow-[0_12px_18px_rgba(0,0,0,0.18)]"
+								/>
+							</div>
+
+							<!-- Botella Pegacola abajo a la izquierda -->
+							<div class="hero-layer-left pointer-events-none absolute bottom-8 left-[2%] z-20 w-[25cqw] min-w-[84px] max-w-[130px] sm:bottom-[4%] sm:left-[4.5%] sm:w-[13.5cqw] sm:max-w-[265px]">
+								<AssetImage
+									src={slide.pegacolaSrc}
+									alt="Pegacola Milcar"
+									loading={index === 0 ? 'eager' : 'lazy'}
+									class="h-auto w-full object-contain drop-shadow-[0_14px_20px_rgba(0,0,0,0.2)]"
+								/>
+							</div>
+
+							<!-- Botella Silicona Líquida abajo a la derecha -->
+							<div class="hero-layer-right pointer-events-none absolute bottom-7 right-[2%] z-20 w-[24cqw] min-w-[80px] max-w-[126px] sm:bottom-[3%] sm:right-[5%] sm:w-[13cqw] sm:max-w-[255px]">
+								<AssetImage
+									src={slide.siliconaSrc}
+									alt="Silicona Líquida Milcar"
+									loading={index === 0 ? 'eager' : 'lazy'}
+									class="h-auto w-full object-contain drop-shadow-[0_14px_20px_rgba(0,0,0,0.2)]"
+								/>
+							</div>
+
+							<!-- Títulos de las 3 líneas + flechas dibujadas -->
+							<div class="relative z-20 mx-auto h-full w-full">
+								<!-- FIXOCOLA arriba centro -->
+								<div class="hero-layer-center absolute left-[46%] top-[23%] -translate-x-1/2 text-center sm:left-[48%] sm:top-[19%]">
+									<div class="relative inline-flex flex-col items-center">
+										<span class="hero-stroke font-display text-[clamp(1.25rem,4.5cqw,4.6rem)] font-black uppercase leading-none tracking-tight text-brand-deep">
+											FIXOCOLA<sup class="ml-0.5 text-[0.42em] font-black">®</sup>
+										</span>
+										<span class="mt-0.5 w-full border-t-2 border-brand-deep pt-0.5 font-sans text-[clamp(0.55rem,1.25cqw,1.35rem)] font-extrabold tracking-tight text-brand-deep sm:border-t-[3px]">
+											Escolar - Manualidades
+										</span>
+										<!-- Flecha naranja rayada hacia arriba-derecha -->
 										<AssetImage
-											src={slide.visualSrc}
-											alt={slide.alt}
-											loading={index === 0 ? 'eager' : 'lazy'}
-											class="h-auto w-full object-contain drop-shadow-[0_16px_22px_rgba(0,0,0,0.22)]"
+											src={arrowOrangeStriped}
+											alt=""
+											ariaHidden="true"
+											loading="eager"
+											class="pointer-events-none absolute -right-[3.8cqw] -top-[2.4cqw] hidden h-[3.6cqw] w-auto min-h-9 max-h-16 object-contain sm:block"
 										/>
 									</div>
 								</div>
 
-								<div
-									class:list={[
-										'hero-layer-center flex flex-col items-center text-center sm:items-start sm:text-left',
-										slide.visualSide === 'right' ? 'sm:order-1' : '',
-									]}
-								>
-									<h2 class="font-display text-2xl font-black uppercase leading-tight text-heading drop-shadow-[0_2px_0_#ffffff] sm:text-4xl lg:text-5xl">
-										{slide.title}
+								<!-- PEGACOLA centro-izquierda -->
+								<div class="hero-layer-center absolute left-[12%] top-[46%] text-center sm:left-[18%] sm:top-[44%]">
+									<div class="relative inline-flex flex-col items-center">
+										<!-- Flecha verde punteada hacia abajo-izquierda -->
+										<AssetImage
+											src={arrowGreenDashed}
+											alt=""
+											ariaHidden="true"
+											loading="eager"
+											class="pointer-events-none -ml-[10cqw] mb-0.5 hidden h-[3.2cqw] w-auto min-h-8 max-h-14 object-contain sm:block"
+										/>
+										<span class="hero-stroke font-display text-[clamp(1.1rem,3.8cqw,4rem)] font-black uppercase leading-none tracking-tight text-brand-red">
+											PEGACOLA<sup class="ml-0.5 text-[0.42em] font-black">®</sup>
+										</span>
+										<span class="mt-0.5 w-full border-t-2 border-brand-red pt-0.5 font-sans text-[clamp(0.5rem,1.2cqw,1.25rem)] font-extrabold tracking-tight text-brand-red sm:border-t-[3px]">
+											Escolar - Manualidades
+										</span>
+									</div>
+								</div>
+
+								<!-- SILICONA LÍQUIDA centro-derecha -->
+								<div class="hero-layer-center absolute right-[12%] top-[45%] text-center sm:right-[18%] sm:top-[43%]">
+									<div class="relative inline-flex flex-col items-center">
+										<span class="hero-stroke font-display text-[clamp(1.1rem,3.8cqw,4rem)] font-black uppercase leading-[0.9] tracking-tight text-brand-deep">
+											SILICONA<br />LÍQUIDA
+										</span>
+										<span class="hero-stroke-sm mt-1 font-sans text-[clamp(0.45rem,0.95cqw,1rem)] font-black uppercase tracking-tight text-ink">
+											PARA SUPERFICIES EXIGENTES
+										</span>
+										<!-- Flecha verde con rulo hacia abajo-derecha -->
+										<AssetImage
+											src={arrowGreenLoop}
+											alt=""
+											ariaHidden="true"
+											loading="eager"
+											class="pointer-events-none ml-[8cqw] mt-1 hidden h-[3.6cqw] w-auto min-h-9 max-h-16 object-contain sm:block"
+										/>
+									</div>
+								</div>
+							</div>
+						</div>
+					) : slide.kind === 'product-feature' ? (
+						<div class="relative h-full w-full overflow-hidden">
+							<!-- Fondo papel -->
+							<AssetImage
+								src={slide.backgroundSrc}
+								alt={slide.alt}
+								width={1920}
+								height={1080}
+								loading={index === 0 ? 'eager' : 'lazy'}
+								fetchpriority={index === 0 ? 'high' : undefined}
+								class="pointer-events-none absolute inset-0 h-full w-full object-cover"
+							/>
+
+							<!-- Logo esquina superior izquierda -->
+							<div class="hero-layer-corner pointer-events-none absolute left-0 top-0 z-20 w-[46cqw] max-w-[205px] sm:w-[31cqw] sm:max-w-[560px]">
+								<AssetImage
+									src={slide.cornerLogoSrc}
+									alt=""
+									ariaHidden="true"
+									loading={index === 0 ? 'eager' : 'lazy'}
+									class="h-auto w-full object-contain object-left-top"
+								/>
+							</div>
+
+							<!-- Franja naranja/amarilla inferior -->
+							<div class="pointer-events-none absolute inset-x-0 bottom-0 z-10 w-full">
+								<AssetImage
+									src={slide.waveSrc}
+									alt=""
+									ariaHidden="true"
+									loading={index === 0 ? 'eager' : 'lazy'}
+									class="h-[88px] w-full object-cover object-top sm:h-[clamp(145px,17cqw,310px)]"
+								/>
+							</div>
+
+							<!-- Mano sosteniendo el envase: en móvil se desplaza a la izquierda (recortado por overflow-hidden) para no chocar con el texto -->
+							<div class="hero-layer-left pointer-events-none absolute bottom-[44px] -left-[14cqw] z-20 w-[72cqw] max-w-[300px] sm:bottom-auto sm:left-0 sm:top-[15%] sm:w-[46cqw] sm:max-w-[820px]">
+								<AssetImage
+									src={slide.handVisualSrc}
+									alt={slide.alt}
+									loading={index === 0 ? 'eager' : 'lazy'}
+									class="h-auto w-full object-contain object-left drop-shadow-[0_14px_22px_rgba(0,0,0,0.2)]"
+								/>
+							</div>
+
+							<!-- Columna derecha: marca + IDEAL PARA + líneas + flecha -->
+							<div class="hero-layer-center relative z-30 ml-auto flex h-full w-[50%] flex-col items-center justify-start pr-3 pt-4 text-center sm:z-20 sm:w-[50%] sm:justify-center sm:pb-[6cqw] sm:pr-[6cqw] sm:pt-[2cqw]">
+								<div class="flex flex-col items-center">
+									<h2
+										class:list={[
+											'hero-stroke font-display font-black uppercase tracking-tight',
+											slide.stackedTitle
+												? 'text-[clamp(1.25rem,3.6cqw,3.8rem)] leading-[0.9]'
+												: 'text-[clamp(1.35rem,3.8cqw,4rem)] leading-none',
+											slide.brandColor === 'red' ? 'text-brand-red' : 'text-brand-deep',
+										]}
+									>
+										{slide.stackedTitle ? (
+											<>
+												SILICONA<br />LÍQUIDA
+											</>
+										) : (
+											<>
+												{slide.brandName}
+												{slide.registered && <sup class="ml-0.5 text-[0.42em] font-black">®</sup>}
+											</>
+										)}
 									</h2>
-									<ul class="mt-3 flex flex-wrap justify-center gap-2 sm:mt-4 sm:justify-start sm:gap-2.5">
-										{slide.items.map((item) => (
-											<li class="rounded-[3px] bg-brand-green px-3 py-1 font-sans text-xs font-extrabold uppercase tracking-wide text-white shadow-[3px_3px_0_0_var(--color-brand-deep)] sm:px-4 sm:py-1.5 sm:text-sm">
-												{item}
-											</li>
-										))}
-									</ul>
+									<span
+										class:list={[
+											'hero-stroke-sm mt-1 inline-block pt-0.5 font-sans font-black tracking-tight',
+											slide.stackedTitle
+												? 'border-t-0 text-[clamp(0.5rem,0.9cqw,0.95rem)] uppercase'
+												: 'border-t-2 text-[clamp(0.6rem,1.15cqw,1.25rem)] sm:border-t-[3px]',
+											slide.subtitleColor === 'red'
+												? 'border-brand-red text-brand-red'
+												: slide.subtitleColor === 'ink'
+													? 'border-transparent text-ink'
+													: 'border-brand-deep text-brand-deep',
+										]}
+									>
+										{slide.brandSubtitle}
+									</span>
+								</div>
+
+								<div class="hero-layer-list relative mt-2.5 flex flex-col items-center sm:mt-[2.4cqw]">
+									<p class="hero-stroke font-display text-[clamp(1.15rem,3.5cqw,3.7rem)] font-black uppercase leading-none tracking-tight text-heading">
+										{slide.idealHeading}
+									</p>
+									<div class="mt-1 space-y-0.5 sm:mt-[0.8cqw]">
+										{
+											slide.idealLines.map((line) => (
+												<p class="hero-stroke-sm font-display text-[clamp(0.7rem,1.65cqw,1.8rem)] font-black uppercase leading-tight tracking-tight text-heading">
+													{line}
+												</p>
+											))
+										}
+									</div>
+
+									<!-- Flecha verde apuntando hacia la botella -->
+									{slide.arrowVariant === 'striped' ? (
+										<AssetImage
+											src={arrowGreenStriped}
+											alt=""
+											ariaHidden="true"
+											loading="lazy"
+											class="pointer-events-none mt-2 -ml-[4cqw] hidden h-[6.8cqw] w-auto min-h-14 max-h-28 object-contain sm:block"
+										/>
+									) : slide.arrowVariant === 'loop' ? (
+										<AssetImage
+											src={arrowGreenLoop}
+											alt=""
+											ariaHidden="true"
+											loading="lazy"
+											class="pointer-events-none mt-2 -ml-[4cqw] hidden h-[7.2cqw] w-auto min-h-14 max-h-28 -scale-x-100 object-contain sm:block"
+										/>
+									) : (
+										<AssetImage
+											src={arrowGreenDashed}
+											alt=""
+											ariaHidden="true"
+											loading="lazy"
+											class="pointer-events-none mt-2 -ml-[4cqw] hidden h-[6.4cqw] w-auto min-h-14 max-h-28 -scale-x-100 object-contain sm:block"
+										/>
+									)}
 								</div>
 							</div>
 						</div>
@@ -166,25 +317,25 @@ const { slides, ctaHref, ctaLabel = 'VER MÁS', intervalMs = 5000 } = Astro.prop
 			type="button"
 			data-hero-prev
 			aria-label="Imagen anterior"
-			class="absolute left-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-brand-green text-white shadow-lg transition hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-white sm:left-5 sm:h-12 sm:w-12"
+			class="absolute left-2.5 top-1/2 z-30 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full shadow-lg transition hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-white sm:left-5 sm:h-12 sm:w-12 xl:h-14 xl:w-14"
 		>
-			<ArrowIcon direction="prev" class="h-5 w-5 sm:h-6 sm:w-6" />
+			<ArrowIcon direction="prev" />
 		</button>
 
 		<button
 			type="button"
 			data-hero-next
 			aria-label="Imagen siguiente"
-			class="absolute right-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-brand-green text-white shadow-lg transition hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-white sm:right-5 sm:h-12 sm:w-12"
+			class="absolute right-2.5 top-1/2 z-30 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full shadow-lg transition hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-white sm:right-5 sm:h-12 sm:w-12 xl:h-14 xl:w-14"
 		>
-			<ArrowIcon direction="next" class="h-5 w-5 sm:h-6 sm:w-6" />
+			<ArrowIcon direction="next" />
 		</button>
 
 		<!-- Botón cuadrado VER MÁS con sombra inferior verde -->
 		<SquareButton
 			href={ctaHref}
 			size="lg"
-			class="absolute bottom-4 left-1/2 z-20 -translate-x-1/2 hover:translate-y-0.5 focus-visible:ring-white sm:bottom-6"
+			class="absolute bottom-3.5 left-1/2 z-30 -translate-x-1/2 hover:translate-y-0.5 focus-visible:ring-white sm:bottom-[2.4cqw] xl:px-10 xl:py-3 xl:text-lg"
 		>
 			{ctaLabel}
 		</SquareButton>
@@ -196,23 +347,97 @@ const { slides, ctaHref, ctaLabel = 'VER MÁS', intervalMs = 5000 } = Astro.prop
 </script>
 
 <style>
+	.hero-stroke {
+		text-shadow:
+			-2px -2px 0 #fff,
+			2px -2px 0 #fff,
+			-2px 2px 0 #fff,
+			2px 2px 0 #fff,
+			0 -2px 0 #fff,
+			0 2px 0 #fff,
+			-2px 0 0 #fff,
+			2px 0 0 #fff,
+			0 4px 8px rgb(0 0 0 / 0.16);
+	}
+
+	.hero-stroke-sm {
+		text-shadow:
+			-1.5px -1.5px 0 #fff,
+			1.5px -1.5px 0 #fff,
+			-1.5px 1.5px 0 #fff,
+			1.5px 1.5px 0 #fff,
+			0 2px 6px rgb(0 0 0 / 0.12);
+	}
+
+	@media (min-width: 640px) {
+		.hero-stroke {
+			text-shadow:
+				-3px -3px 0 #fff,
+				3px -3px 0 #fff,
+				-3px 3px 0 #fff,
+				3px 3px 0 #fff,
+				0 -3px 0 #fff,
+				0 3px 0 #fff,
+				-3px 0 0 #fff,
+				3px 0 0 #fff,
+				0 6px 12px rgb(0 0 0 / 0.18);
+		}
+	}
+
 	@media (prefers-reduced-motion: no-preference) {
-		[data-hero-slide][data-active='true'] .hero-layer-left {
-			animation: hero-enter-left 750ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+		[data-hero-slide][data-active='true'] .hero-layer-corner {
+			animation: hero-enter-corner 650ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
 		}
 
-		[data-hero-slide][data-active='true'] .hero-layer-right {
-			animation: hero-enter-right 750ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+		/* Cola de ~1s: primero mano/envases y luego textos (slides impares) */
+		[data-hero-slide][data-active='true'][data-order='hand-first'] .hero-layer-left {
+			animation: hero-enter-left 850ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
 		}
 
-		[data-hero-slide][data-active='true'] .hero-layer-center {
-			animation: hero-enter-center 700ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
+		[data-hero-slide][data-active='true'][data-order='hand-first'] .hero-layer-center {
+			animation: hero-enter-center 750ms cubic-bezier(0.22, 1, 0.36, 1) 950ms both;
+		}
+
+		[data-hero-slide][data-active='true'][data-order='hand-first'] .hero-layer-list {
+			animation: hero-enter-center 700ms cubic-bezier(0.22, 1, 0.36, 1) 1300ms both;
+		}
+
+		/* Cola inversa de ~1s: primero textos y luego mano/envases (slides pares) */
+		[data-hero-slide][data-active='true'][data-order='text-first'] .hero-layer-center {
+			animation: hero-enter-center 750ms cubic-bezier(0.22, 1, 0.36, 1) 220ms both;
+		}
+
+		[data-hero-slide][data-active='true'][data-order='text-first'] .hero-layer-list {
+			animation: hero-enter-center 700ms cubic-bezier(0.22, 1, 0.36, 1) 500ms both;
+		}
+
+		[data-hero-slide][data-active='true'][data-order='text-first'] .hero-layer-top {
+			animation: hero-enter-top 800ms cubic-bezier(0.22, 1, 0.36, 1) 850ms both;
+		}
+
+		[data-hero-slide][data-active='true'][data-order='text-first'] .hero-layer-left {
+			animation: hero-enter-left 850ms cubic-bezier(0.22, 1, 0.36, 1) 1050ms both;
+		}
+
+		[data-hero-slide][data-active='true'][data-order='text-first'] .hero-layer-right {
+			animation: hero-enter-right 850ms cubic-bezier(0.22, 1, 0.36, 1) 1250ms both;
+		}
+
+		@keyframes hero-enter-corner {
+			from {
+				opacity: 0;
+				transform: translate(-18px, -18px);
+			}
+			to {
+				opacity: 1;
+				transform: translate(0, 0);
+			}
 		}
 
 		@keyframes hero-enter-left {
 			from {
 				opacity: 0;
-				transform: translateX(-48px);
+				transform: translateX(-64px);
 			}
 			to {
 				opacity: 1;
@@ -223,11 +448,22 @@ const { slides, ctaHref, ctaLabel = 'VER MÁS', intervalMs = 5000 } = Astro.prop
 		@keyframes hero-enter-right {
 			from {
 				opacity: 0;
-				transform: translateX(48px);
+				transform: translateX(64px);
 			}
 			to {
 				opacity: 1;
 				transform: translateX(0);
+			}
+		}
+
+		@keyframes hero-enter-top {
+			from {
+				opacity: 0;
+				transform: translateY(-44px);
+			}
+			to {
+				opacity: 1;
+				transform: translateY(0);
 			}
 		}
 
