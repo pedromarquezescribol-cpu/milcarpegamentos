@@ -2,7 +2,7 @@ import manoFixocolaHero from '../assets/images/CarrouselInicio/3-MANO-FIXOCOLA.p
 import manoSiliconaLeft from '../assets/images/CarrouselInicio/4-MANO-SILICONA.png';
 import fixocolaNavLogo from '../assets/images/navbar/FIXOCOLA.png';
 import pegacolaNavLogo from '../assets/images/navbar/PEGACOLA.png';
-import siliconaNavLogo from '../assets/images/navbar/SILICONA-LÍQUIDA.png';
+import siliconaNavLogo from '../assets/images/navbar/SILICONA-LIQUIDA.png';
 import fixocolaBorderImg from '../assets/images/products/BORDE-FIXOCOLA.png';
 import pegacolaBorderImg from '../assets/images/products/BORDE-PEGACOLA.png';
 import siliconaBorderImg from '../assets/images/products/BORDE-SILICONA-.png';
@@ -15,9 +15,9 @@ import manoFixocolaTop from '../assets/images/vistaproductos/MANO-FIXOCOLA-ARRIB
 import manoSiliconaHero from '../assets/images/vistaproductos/MANO-SILICONA-DERECHA.png';
 import fixocola250ml from '../assets/images/vistaproductos/fixocola/FIXOCOLA-250-ML.png';
 import fixocola40ml from '../assets/images/vistaproductos/fixocola/FIXOCOLA-40-ML.png';
-import fixocola455ml from '../assets/images/vistaproductos/fixocola/FIXOCOLA-455 ML.png';
+import fixocola455ml from '../assets/images/vistaproductos/fixocola/FIXOCOLA-455-ML.png';
 import fixocola80ml from '../assets/images/vistaproductos/fixocola/FIXOCOLA-80-ML.png';
-import fixocola950ml from '../assets/images/vistaproductos/fixocola/FIXOCOLA-950 ML.png';
+import fixocola950ml from '../assets/images/vistaproductos/fixocola/FIXOCOLA-950-ML.png';
 import fondoFixocola from '../assets/images/vistaproductos/fixocola/FONDO-FIXOCOLA.png';
 import milcarcitoFixocola from '../assets/images/vistaproductos/fixocola/MILCARCITO-FIXOCOLA.png';
 import usandoFixocola from '../assets/images/vistaproductos/fixocola/USANDO-FIXOCOLA.png';
@@ -29,14 +29,14 @@ import pegacola40ml from '../assets/images/vistaproductos/pegacola/PEGACOLA-40-M
 import pegacola500ml from '../assets/images/vistaproductos/pegacola/PEGACOLA-500-ML.png';
 import pegacola80ml from '../assets/images/vistaproductos/pegacola/PEGACOLA-80-ML.png';
 import usandoPegacola from '../assets/images/vistaproductos/pegacola/USANDO-PEGACOLA.png';
-import fondoSilicona from '../assets/images/vistaproductos/siliconaLiquida/FONDO-SILICONA-LÍQUIDA.png';
-import milcarcitoSilicona from '../assets/images/vistaproductos/siliconaLiquida/MILCARCITO-SILICONA-LÍQUIDA.png';
+import fondoSilicona from '../assets/images/vistaproductos/siliconaLiquida/FONDO-SILICONA-LIQUIDA.png';
+import milcarcitoSilicona from '../assets/images/vistaproductos/siliconaLiquida/MILCARCITO-SILICONA-LIQUIDA.png';
 import silicona1L from '../assets/images/vistaproductos/siliconaLiquida/SILICONA-1-L.png';
 import silicona100ml from '../assets/images/vistaproductos/siliconaLiquida/SILICONA-100-ML.png';
 import silicona250ml from '../assets/images/vistaproductos/siliconaLiquida/SILICONA-250-ML.png';
 import silicona30ml from '../assets/images/vistaproductos/siliconaLiquida/SILICONA-30-ML.png';
 import silicona500ml from '../assets/images/vistaproductos/siliconaLiquida/SILICONA-500-ML.png';
-import usandoSilicona from '../assets/images/vistaproductos/siliconaLiquida/USANDO-SILICONA-LÍQUIDA.png';
+import usandoSilicona from '../assets/images/vistaproductos/siliconaLiquida/USANDO-SILICONA-LIQUIDA.png';
 import { SITE } from '../config/site';
 import type { GlueTypesContent, NeedsContent, ProductsHeroContent } from '../types/content';
 

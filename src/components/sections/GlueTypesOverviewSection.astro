@@ -15,7 +15,7 @@ const { content } = Astro.props;
 <section aria-labelledby="glue-types-overview-heading" class="bg-transparent py-8 sm:py-14 lg:py-16">
 	<div class="mx-auto max-w-6xl px-4 sm:px-8 lg:px-10">
 		<!-- Encabezado principal -->
-		<div class="mb-12 flex items-center justify-center gap-3 sm:mb-16">
+		<div class="mb-16 flex items-center justify-center gap-3 sm:mb-24">
 			<SectionTitle id="glue-types-overview-heading" size="lg">
 				{content.title}
 			</SectionTitle>
@@ -29,7 +29,7 @@ const { content } = Astro.props;
 		</div>
 
 		<!-- Las 3 fichas resumidas de tipos de pegamentos -->
-		<div class="space-y-16 sm:space-y-24 lg:space-y-28">
+		<div class="space-y-20 sm:space-y-28 lg:space-y-32">
 			{
 				content.items.map((item) => (
 					<GlueTypeCard item={item} whatIsHeading={content.whatIsHeading} />

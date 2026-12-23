@@ -1,7 +1,7 @@
-import fixocolaBottle from '../assets/images/CarrouselInicio/1 FIXOCOLA.png';
+import fixocolaBottle from '../assets/images/CarrouselInicio/1-FIXOCOLA.png';
 import bgSlide1 from '../assets/images/CarrouselInicio/1-FONDO.png';
 import pegacolaBottle from '../assets/images/CarrouselInicio/1-PEGACOLA.png';
-import siliconaBottle from '../assets/images/CarrouselInicio/1-SILICONA-LÍQUIDA.png';
+import siliconaBottle from '../assets/images/CarrouselInicio/1-SILICONA-LIQUIDA.png';
 import bgSlide2 from '../assets/images/CarrouselInicio/2-FONDO.png';
 import handPegacola from '../assets/images/CarrouselInicio/2-MANO-PEGACOLA.png';
 import bgSlide3 from '../assets/images/CarrouselInicio/3-FONDO.png';
