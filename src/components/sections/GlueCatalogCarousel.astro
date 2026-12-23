@@ -17,35 +17,14 @@ const { content } = Astro.props;
 	aria-label="Catálogo de pegamentos"
 	aria-roledescription="carrusel"
 	data-catalog-carousel
-	class="relative flex-1 bg-white pt-6 sm:pt-8 xl:pt-12"
+	class="relative flex-1 bg-white pt-10 sm:pt-12 xl:pt-12"
 >
-	<!-- Flechas en móvil/tablet/laptop compacta (< xl): arriba del card para no pisar el contenido -->
-	<div class="mx-auto mb-4 flex max-w-6xl items-center justify-between px-4 sm:mb-6 sm:px-8 xl:hidden">
-		<button
-			type="button"
-			data-catalog-prev
-			aria-label="Pegamento anterior"
-			class="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full shadow-lg ring-2 ring-white transition hover:scale-105 hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-deep sm:h-11 sm:w-11"
-		>
-			<ArrowIcon direction="prev" />
-		</button>
-
-		<button
-			type="button"
-			data-catalog-next
-			aria-label="Siguiente pegamento"
-			class="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full shadow-lg ring-2 ring-white transition hover:scale-105 hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-deep sm:h-11 sm:w-11"
-		>
-			<ArrowIcon direction="next" />
-		</button>
-	</div>
-
-	<!-- Flechas en escritorio amplio (xl+): centradas a los costados fuera de la tarjeta -->
+	<!-- Flechas fijas centradas verticalmente a la mitad de la pantalla en todas las vistas -->
 	<button
 		type="button"
 		data-catalog-prev
 		aria-label="Pegamento anterior"
-		class="hidden xl:flex xl:fixed xl:left-[max(1rem,calc(50%-39.5rem))] xl:top-[220px] xl:z-40 xl:h-12 xl:w-12 xl:cursor-pointer xl:items-center xl:justify-center xl:rounded-full xl:shadow-lg xl:ring-2 xl:ring-white xl:transition xl:hover:scale-105 xl:hover:brightness-95 xl:focus:outline-none xl:focus-visible:ring-4 xl:focus-visible:ring-brand-deep"
+		class="fixed left-1.5 top-1/2 z-40 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white shadow-[0_4px_12px_rgba(0,0,0,0.22)] ring-2 ring-white transition hover:scale-105 hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-deep sm:left-3 sm:h-11 sm:w-11 xl:left-[max(1rem,calc(50%-39.5rem))] xl:h-12 xl:w-12"
 	>
 		<ArrowIcon direction="prev" />
 	</button>
@@ -54,7 +33,7 @@ const { content } = Astro.props;
 		type="button"
 		data-catalog-next
 		aria-label="Siguiente pegamento"
-		class="hidden xl:flex xl:fixed xl:right-[max(1rem,calc(50%-39.5rem))] xl:top-[220px] xl:z-40 xl:h-12 xl:w-12 xl:cursor-pointer xl:items-center xl:justify-center xl:rounded-full xl:shadow-lg xl:ring-2 xl:ring-white xl:transition xl:hover:scale-105 xl:hover:brightness-95 xl:focus:outline-none xl:focus-visible:ring-4 xl:focus-visible:ring-brand-deep"
+		class="fixed right-1.5 top-1/2 z-40 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white shadow-[0_4px_12px_rgba(0,0,0,0.22)] ring-2 ring-white transition hover:scale-105 hover:brightness-95 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-deep sm:right-3 sm:h-11 sm:w-11 xl:right-[max(1rem,calc(50%-39.5rem))] xl:h-12 xl:w-12"
 	>
 		<ArrowIcon direction="next" />
 	</button>

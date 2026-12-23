@@ -1,5 +1,5 @@
 ---
-import arrowGreenDashed from '../../assets/images/flechas/1.png';
+import arrowGreenStriped from '../../assets/images/flechas/5.png';
 import fondoPapel from '../../assets/images/fondos/FONDO-PAPEL.png';
 import type { NeedsContent } from '../../types/content';
 import AssetImage from '../ui/AssetImage.astro';
@@ -36,13 +36,13 @@ const { content } = Astro.props;
 				</SectionTitle>
 			</div>
 
-			<!-- Flecha verde decorativa apuntando a Silicona Líquida -->
+			<!-- Flecha verde decorativa (5.png rotada hacia abajo) apuntando a Silicona Líquida -->
 			<AssetImage
-				src={arrowGreenDashed}
+				src={arrowGreenStriped}
 				alt=""
 				ariaHidden="true"
 				loading="lazy"
-				class="pointer-events-none absolute right-12 top-12 z-10 hidden h-10 w-auto object-contain sm:block lg:right-16 lg:top-14 lg:h-12"
+				class="pointer-events-none absolute right-10 top-10 z-10 hidden h-20 w-auto -rotate-45 object-contain sm:block lg:right-14 lg:top-12 lg:h-24"
 			/>
 
 			<!-- Grilla de los 3 pegamentos: 2 columnas compactas en móvil, 3 en desktop -->

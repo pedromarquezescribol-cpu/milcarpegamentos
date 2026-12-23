@@ -1,5 +1,5 @@
 ---
-import arrowOrangeDashed from '../../assets/images/flechas/6.png';
+import arrowOrangeStriped from '../../assets/images/flechas/2.png';
 import type { GlueTypesContent } from '../../types/content';
 import AssetImage from '../ui/AssetImage.astro';
 import GlueTypeCard from '../ui/GlueTypeCard.astro';
@@ -20,11 +20,11 @@ const { content } = Astro.props;
 				{content.title}
 			</SectionTitle>
 			<AssetImage
-				src={arrowOrangeDashed}
+				src={arrowOrangeStriped}
 				alt=""
 				ariaHidden="true"
 				loading="lazy"
-				class="hidden h-9 w-auto shrink-0 object-contain sm:block"
+				class="hidden h-9 w-auto shrink-0 rotate-90 object-contain sm:block"
 			/>
 		</div>
 

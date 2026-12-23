@@ -149,7 +149,7 @@ export const glueTypesContent: GlueTypesContent = {
 			features: ['FÁCIL DE APLICAR', 'NO TÓXICO', 'LAVABLE'],
 			sectionBackgroundSrc: fondoPegacola,
 			sizes: {
-				title: '5 TAMAÑOS PARA ELEGIR',
+				title: '5 TAMAÑOS\nPARA ELEGIR',
 				subtitle: 'la cantidad ideal para cada proyecto.',
 				showMascot: true,
 				mascotSrc: milcarcitoPegacola,
@@ -185,7 +185,7 @@ export const glueTypesContent: GlueTypesContent = {
 			features: ['NO TÓXICO', 'FÁCIL DE APLICAR', 'LIBRE DE METANOL', 'SECADO PRÁCTICO'],
 			sectionBackgroundSrc: fondoFixocola,
 			sizes: {
-				title: 'TENEMOS 5 PRESENTACIONES',
+				title: 'TENEMOS 5\nPRESENTACIONES',
 				subtitle: 'para cada necesidad.',
 				showMascot: true,
 				mascotSrc: milcarcitoFixocola,
@@ -226,7 +226,7 @@ export const glueTypesContent: GlueTypesContent = {
 			],
 			sectionBackgroundSrc: fondoSilicona,
 			sizes: {
-				title: '5 TAMAÑOS PARA ADAPTARSE',
+				title: '5 TAMAÑOS\nPARA ADAPTARSE',
 				subtitle: 'a tus necesidades.',
 				showMascot: true,
 				mascotSrc: milcarcitoSilicona,

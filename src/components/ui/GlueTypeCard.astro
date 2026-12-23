@@ -1,12 +1,11 @@
 ---
-import arrowGreenDashed from '../../assets/images/flechas/1.png';
-import arrowOrangeDashed from '../../assets/images/flechas/6.png';
-import arrowOrangeCorner from '../../assets/images/flechas/7.png';
-import arrowOrangeLoop from '../../assets/images/flechas/8.png';
-import fondoPapel from '../../assets/images/fondos/FONDO-PAPEL.png';
-import type { GlueTypeItem } from '../../types/content';
-import AssetImage from './AssetImage.astro';
-import BottlePlaceholder from './BottlePlaceholder.astro';
+import arrowGreenLoop from "../../assets/images/flechas/3.png";
+import arrowOrangeDashed from "../../assets/images/flechas/6.png";
+import arrowOrangeCorner from "../../assets/images/flechas/7.png";
+import fondoPapel from "../../assets/images/fondos/FONDO-PAPEL.png";
+import type { GlueTypeItem } from "../../types/content";
+import AssetImage from "./AssetImage.astro";
+import BottlePlaceholder from "./BottlePlaceholder.astro";
 
 /** Ficha individual de un tipo de pegamento con borde naranja, sombra verde y beneficios. */
 interface Props {
@@ -16,32 +15,36 @@ interface Props {
 
 const { item, whatIsHeading } = Astro.props;
 
-const isRed = item.brandColor === 'red';
+const isRed = item.brandColor === "red";
 const shadowClass =
-	item.shadowSide === 'left'
-		? 'shadow-[-7px_7px_0_0_var(--color-brand-green)] sm:shadow-[-12px_12px_0_0_var(--color-brand-green)]'
-		: 'shadow-[7px_7px_0_0_var(--color-brand-green)] sm:shadow-[12px_12px_0_0_var(--color-brand-green)]';
+	item.shadowSide === "left"
+		? "shadow-[-7px_7px_0_0_var(--color-brand-green)] sm:shadow-[-12px_12px_0_0_var(--color-brand-green)]"
+		: "shadow-[7px_7px_0_0_var(--color-brand-green)] sm:shadow-[12px_12px_0_0_var(--color-brand-green)]";
 
 const visualOrder =
-	item.imagePosition === 'left'
-		? 'lg:order-1'
-		: item.imagePosition === 'center'
-			? 'lg:order-2'
-			: 'lg:order-3';
+	item.imagePosition === "left"
+		? "lg:order-1"
+		: item.imagePosition === "center"
+			? "lg:order-2"
+			: "lg:order-3";
 
-const whatIsOrder = item.imagePosition === 'left' ? 'lg:order-2' : 'lg:order-1';
-const featuresOrder = item.imagePosition === 'right' ? 'lg:order-2' : 'lg:order-3';
+const whatIsOrder = item.imagePosition === "left" ? "lg:order-2" : "lg:order-1";
+const featuresOrder =
+	item.imagePosition === "right" ? "lg:order-2" : "lg:order-3";
 ---
 
 <article
 	id={item.id}
 	class:list={[
-		'relative scroll-mt-24 border-2 border-brand-deep bg-white px-4 pb-5 pt-6 sm:px-8 sm:pb-7 sm:pt-8 lg:px-10 lg:pb-8 lg:pt-9',
+		"relative scroll-mt-24 border-2 border-brand-deep bg-white px-4 pb-5 pt-6 sm:px-8 sm:pb-7 sm:pt-8 lg:px-10 lg:pb-8 lg:pt-9",
 		shadowClass,
 	]}
 >
 	<!-- Fondo de papel -->
-	<div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+	<div
+		class="pointer-events-none absolute inset-0 overflow-hidden"
+		aria-hidden="true"
+	>
 		<AssetImage
 			src={fondoPapel}
 			alt=""
@@ -54,177 +57,190 @@ const featuresOrder = item.imagePosition === 'right' ? 'lg:order-2' : 'lg:order-
 	<!-- Logo oficial o título de marca montado sobre el borde superior -->
 	<div
 		class:list={[
-			'relative z-20 -mt-12 mb-3 flex flex-col sm:-mt-16 sm:mb-4',
-			item.titleAlign === 'left' ? 'items-center lg:items-start lg:pl-12' : 'items-center',
+			"relative z-20 -mt-14 mb-3 flex flex-col sm:-mt-20 sm:mb-4 lg:-mt-24",
+			item.titleAlign === "left"
+				? "items-center lg:items-start lg:pl-12"
+				: "items-center",
 		]}
 	>
-		{
-			item.logoSrc ? (
-				<>
-					<h3 class="sr-only">{item.brandName}</h3>
-					<AssetImage
-						src={item.logoSrc}
-						alt={item.brandName}
-						loading="lazy"
-						class="h-13 w-auto object-contain drop-shadow-[0_0_3px_#ffffff] drop-shadow-[0_0_3px_#ffffff] sm:h-18 lg:h-20"
-					/>
-				</>
-			) : (
-				<>
-					<h3
-						class:list={[
-							'brand-badge text-center font-display text-3xl font-black uppercase leading-none tracking-tight sm:text-4xl lg:text-5xl',
-							isRed ? 'text-brand-red' : 'text-heading',
-						]}
-					>
-						{item.brandName}
-						{item.registered && <sup class="ml-0.5 text-[0.45em] font-black">®</sup>}
-					</h3>
-					<span
-						class:list={[
-							'brand-subtitle mt-1 inline-block border-t-2 pt-0.5 font-sans text-xs font-black tracking-tight sm:text-sm',
-							isRed
-								? 'border-brand-red/70 text-ink'
-								: item.id === 'silicona'
-									? 'border-transparent text-[11px] uppercase text-ink sm:text-xs'
-									: 'border-brand-deep/70 text-brand-deep',
-						]}
-					>
-						{item.subtitle}
-					</span>
-				</>
-			)
-		}
+		{item.logoSrc ? (
+			<>
+				<h3 class="sr-only">{item.brandName}</h3>
+				<AssetImage
+					src={item.logoSrc}
+					alt={item.brandName}
+					loading="lazy"
+					class="h-16 w-auto object-contain drop-shadow-[0_0_3px_#ffffff] drop-shadow-[0_0_3px_#ffffff] sm:h-24 lg:h-28"
+				/>
+			</>
+		) : (
+			<>
+				<h3
+					class:list={[
+						"brand-badge text-center font-display text-3xl font-black uppercase leading-none tracking-tight sm:text-4xl lg:text-5xl",
+						isRed ? "text-brand-red" : "text-heading",
+					]}
+				>
+					{item.brandName}
+					{item.registered && (
+						<sup class="ml-0.5 text-[0.45em] font-black">®</sup>
+					)}
+				</h3>
+				<span
+					class:list={[
+						"brand-subtitle mt-1 inline-block border-t-2 pt-0.5 font-sans text-xs font-black tracking-tight sm:text-sm",
+						isRed
+							? "border-brand-red/70 text-ink"
+							: item.id === "silicona"
+								? "border-transparent text-[11px] uppercase text-ink sm:text-xs"
+								: "border-brand-deep/70 text-brand-deep",
+					]}
+				>
+					{item.subtitle}
+				</span>
+			</>
+		)}
 	</div>
 
 	<!-- Contenido en 3 columnas en desktop -->
 	<div
 		class:list={[
-			'relative z-10 grid grid-cols-1 items-center gap-5 lg:gap-6',
-			item.imagePosition === 'center'
-				? 'lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)_minmax(0,1.2fr)]'
-				: item.imagePosition === 'right'
-					? 'lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1.15fr)_minmax(0,0.95fr)]'
-					: 'lg:grid-cols-[minmax(0,1.45fr)_minmax(0,0.9fr)_minmax(0,0.95fr)]',
+			"relative z-10 grid grid-cols-1 items-center gap-5 lg:gap-6",
+			item.imagePosition === "center"
+				? "lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)_minmax(0,1.2fr)]"
+				: item.imagePosition === "right"
+					? "lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.4fr)_minmax(0,0.85fr)]"
+					: "lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.95fr)_minmax(0,1.2fr)]",
 		]}
 	>
 		<div
 			class:list={[
-				'flex',
+				"flex",
 				visualOrder,
-				item.imageSrc && item.imagePosition === 'left'
-					? '-ml-4 justify-start sm:-ml-8 lg:-ml-10'
-					: item.imageSrc && item.imagePosition === 'right'
-						? '-mr-4 -mb-5 items-end justify-end sm:-mr-8 sm:-mb-7 lg:-mr-10 lg:-mb-8'
-						: 'justify-center',
+				item.imageSrc && item.imagePosition === "left"
+					? "-ml-4 justify-start sm:-ml-8 lg:-ml-10"
+					: item.imageSrc && item.imagePosition === "right"
+						? "-mr-4 -mb-5 items-end justify-end sm:-mr-8 sm:-mb-7 lg:-mr-10 lg:-mb-8"
+						: "justify-center",
 			]}
 		>
 			<div
 				class:list={[
-					'drop-shadow-[0_10px_16px_rgba(0,0,0,0.14)]',
-					item.imageSrc && item.imagePosition === 'left'
-						? 'w-64 sm:w-80 lg:w-full lg:max-w-[360px]'
-						: item.imageSrc && item.imagePosition === 'center'
-							? '-mt-8 w-40 sm:-mt-12 sm:w-48 lg:-mt-20 lg:w-56'
-							: item.imageSrc && item.imagePosition === 'right'
-								? 'w-44 sm:w-52 lg:w-full lg:max-w-[240px]'
-								: 'w-28 sm:w-36 lg:w-40',
+					"drop-shadow-[0_10px_16px_rgba(0,0,0,0.14)]",
+					item.imageSrc && item.imagePosition === "left"
+						? "w-80 sm:w-[440px] lg:w-full lg:max-w-[500px]"
+						: item.imageSrc && item.imagePosition === "center"
+							? "-mt-8 w-52 sm:-mt-12 sm:w-64 lg:-mt-24 lg:w-80"
+							: item.imageSrc && item.imagePosition === "right"
+								? "w-56 sm:w-72 lg:w-full lg:max-w-[350px]"
+								: "w-28 sm:w-36 lg:w-40",
 				]}
 			>
-				{
-					item.imageSrc ? (
-						<AssetImage
-							src={item.imageSrc}
-							alt={item.alt}
-							loading="lazy"
-							class:list={[
-								'w-full object-contain',
-								item.imagePosition === 'left'
-									? 'max-h-52 object-left sm:max-h-60 lg:max-h-64'
-									: item.imagePosition === 'right'
-										? 'max-h-56 object-right-bottom sm:max-h-64 lg:max-h-72'
-										: 'max-h-56 object-top sm:max-h-64 lg:max-h-72',
-							]}
-						/>
-					) : (
-						<BottlePlaceholder shape={item.placeholderShape} />
-					)
-				}
+				{item.imageSrc ? (
+					<AssetImage
+						src={item.imageSrc}
+						alt={item.alt}
+						loading="lazy"
+						class:list={[
+							"w-full object-contain",
+							item.imagePosition === "left"
+								? "max-h-72 object-left sm:max-h-80 lg:max-h-[380px]"
+								: item.imagePosition === "right"
+									? "max-h-72 object-right-bottom sm:max-h-80 lg:max-h-[380px]"
+									: "max-h-72 object-top sm:max-h-80 lg:max-h-[380px]",
+						]}
+					/>
+				) : (
+					<BottlePlaceholder shape={item.placeholderShape} />
+				)}
 			</div>
 		</div>
 
-		<div class:list={['relative flex flex-col items-center text-center', whatIsOrder]}>
-			{item.imagePosition === 'left' && (
+		<div
+			class:list={[
+				"relative flex flex-col items-center text-center",
+				item.imagePosition === "right" ? "lg:-mt-8" : "",
+				whatIsOrder,
+			]}
+		>
+			{item.imagePosition === "left" && (
 				<AssetImage
-					src={arrowGreenDashed}
+					src={arrowGreenLoop}
 					alt=""
 					ariaHidden="true"
 					loading="lazy"
-					class="pointer-events-none absolute -left-8 top-6 hidden h-8 w-auto object-contain lg:block"
+					class="pointer-events-none absolute -left-24 top-10 z-20 hidden h-14 w-auto object-contain lg:block lg:h-16"
 				/>
 			)}
-			{item.imagePosition === 'center' && (
+			{item.imagePosition === "center" && (
 				<AssetImage
 					src={arrowOrangeDashed}
 					alt=""
 					ariaHidden="true"
 					loading="lazy"
-					class="pointer-events-none absolute -right-7 top-4 hidden h-7 w-auto object-contain lg:block"
+					class="pointer-events-none absolute -right-12 top-2 z-20 hidden h-12 w-auto object-contain lg:block lg:h-14"
 				/>
 			)}
-			{item.imagePosition === 'right' && (
+			{item.imagePosition === "right" && (
 				<AssetImage
-					src={arrowOrangeLoop}
+					src={arrowGreenLoop}
 					alt=""
 					ariaHidden="true"
 					loading="lazy"
-					class="pointer-events-none absolute -right-7 -top-4 hidden h-8 w-auto object-contain lg:block"
+					class="pointer-events-none absolute -right-24 -top-16 z-20 hidden h-12 w-auto -scale-y-100 -rotate-12 object-contain lg:block lg:h-14"
 				/>
 			)}
-			<h4 class="font-display text-xl font-black uppercase tracking-tight text-heading sm:text-2xl">
+			<h4 class="font-display text-2xl font-black uppercase tracking-tight text-heading sm:text-3xl lg:text-4xl">
 				{whatIsHeading}
 			</h4>
-			<p class="mt-2 max-w-sm bg-brand-green px-4 py-2.5 font-sans text-sm font-extrabold uppercase leading-snug tracking-wide text-white shadow-[3px_3px_0_0_var(--color-brand-deep)] sm:px-5 sm:py-3 sm:text-base lg:text-lg">
+			<p class="mt-2 max-w-md bg-brand-green px-5 py-3 font-sans text-base font-extrabold uppercase leading-snug tracking-wide text-white shadow-[3px_3px_0_0_var(--color-brand-deep)] sm:px-6 sm:py-3.5 sm:text-lg lg:text-xl">
 				{item.whatIs}
 			</p>
 		</div>
 
-		{
-			item.features.length === 3 ? (
-				<div class:list={['grid grid-cols-2 items-center gap-2.5 sm:gap-3.5', featuresOrder]}>
-					<div class="flex flex-col items-center gap-1.5">
-						<AssetImage
-							src={arrowOrangeCorner}
-							alt=""
-							ariaHidden="true"
-							loading="lazy"
-							class="hidden h-7 w-auto object-contain sm:block"
-						/>
-						<span class="flex w-full items-center justify-center bg-brand-green px-3 py-2 text-center font-sans text-xs font-extrabold uppercase leading-tight tracking-wide text-white shadow-[3px_3px_0_0_var(--color-brand-deep)] sm:px-4 sm:py-2.5 sm:text-sm lg:text-base">
-							{item.features[1]}
-						</span>
-					</div>
-					<div class="flex flex-col gap-2.5 sm:gap-3.5">
-						<span class="flex items-center justify-center bg-brand-green px-3 py-2 text-center font-sans text-xs font-extrabold uppercase leading-tight tracking-wide text-white shadow-[3px_3px_0_0_var(--color-brand-deep)] sm:px-4 sm:py-2.5 sm:text-sm lg:text-base">
-							{item.features[0]}
-						</span>
-						<span class="flex items-center justify-center bg-brand-green px-3 py-2 text-center font-sans text-xs font-extrabold uppercase leading-tight tracking-wide text-white shadow-[3px_3px_0_0_var(--color-brand-deep)] sm:px-4 sm:py-2.5 sm:text-sm lg:text-base">
-							{item.features[2]}
-						</span>
-					</div>
+		{item.features.length === 3 ? (
+			<div
+				class:list={[
+					"grid grid-cols-2 items-center gap-x-4 gap-y-4 sm:gap-x-6 lg:gap-x-8",
+					featuresOrder,
+				]}
+			>
+				<div class="flex flex-col items-center gap-2">
+					<AssetImage
+						src={arrowOrangeCorner}
+						alt=""
+						ariaHidden="true"
+						loading="lazy"
+						class="hidden h-14 w-auto self-end object-contain sm:block lg:h-16"
+					/>
+					<span class="flex w-full items-center justify-center bg-brand-green px-4 py-2.5 text-center font-sans text-sm font-extrabold uppercase leading-tight tracking-wide text-white shadow-[3px_3px_0_0_var(--color-brand-deep)] sm:px-5 sm:py-3 sm:text-base lg:text-lg">
+						{item.features[1]}
+					</span>
 				</div>
-			) : (
-				<ul class:list={['grid grid-cols-2 gap-2.5 sm:gap-3.5', featuresOrder]}>
-					{
-						item.features.map((feature) => (
-							<li class="flex items-center justify-center bg-brand-green px-3 py-2 text-center font-sans text-xs font-extrabold uppercase leading-tight tracking-wide text-white shadow-[3px_3px_0_0_var(--color-brand-deep)] sm:px-4 sm:py-2.5 sm:text-sm lg:text-base">
-								{feature}
-							</li>
-						))
-					}
-				</ul>
-			)
-		}
+				<div class="flex flex-col gap-6 sm:gap-8 lg:gap-10">
+					<span class="flex items-center justify-center bg-brand-green px-4 py-2.5 text-center font-sans text-sm font-extrabold uppercase leading-tight tracking-wide text-white shadow-[3px_3px_0_0_var(--color-brand-deep)] sm:px-5 sm:py-3 sm:text-base lg:text-lg">
+						{item.features[0]}
+					</span>
+					<span class="flex items-center justify-center bg-brand-green px-4 py-2.5 text-center font-sans text-sm font-extrabold uppercase leading-tight tracking-wide text-white shadow-[3px_3px_0_0_var(--color-brand-deep)] sm:px-5 sm:py-3 sm:text-base lg:text-lg">
+						{item.features[2]}
+					</span>
+				</div>
+			</div>
+		) : (
+			<ul
+				class:list={[
+					"grid grid-cols-2 gap-x-4 gap-y-4 sm:gap-x-6 sm:gap-y-6",
+					item.imagePosition === "right" ? "lg:pl-8 lg:-mr-6" : "",
+					featuresOrder,
+				]}
+			>
+				{item.features.map((feature) => (
+					<li class="flex items-center justify-center bg-brand-green px-2.5 py-2.5 text-center font-sans text-xs font-extrabold uppercase leading-tight tracking-wide text-white shadow-[3px_3px_0_0_var(--color-brand-deep)] sm:px-4 sm:py-3.5 sm:text-sm lg:px-3.5 lg:py-4 lg:text-[15px]">
+						{feature}
+					</li>
+				))}
+			</ul>
+		)}
 	</div>
 </article>
 
